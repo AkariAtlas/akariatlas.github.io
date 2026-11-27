@@ -11,8 +11,8 @@ document.head.insertAdjacentHTML('beforeend', `<style id="artint">
 body.dark .scene .artScrim{background:linear-gradient(180deg,#0003 0%,#000a)}
 nav button .artNav{width:24px;height:24px;display:block}
 .artEmpty{display:block;margin:0 auto 6px;width:120px;height:auto}
-.artBuddy{position:absolute;right:12px;bottom:-4px;width:66px;height:77px;background-repeat:no-repeat;background-size:auto 77px;pointer-events:none;z-index:2}
-@media (max-width:599px){.artBuddy{display:none}}
+.artBuddy{position:absolute;left:50%;bottom:-4px;width:66px;height:77px;background-repeat:no-repeat;background-size:auto 77px;pointer-events:none;z-index:2}
+@media (max-width:899px){.artBuddy{display:none}}
 </style>`);
 
 /* 1. nav: line icons (labels kept) */
