@@ -22,13 +22,13 @@ async function artNav() { for (const [v, ic] of Object.entries(NAVMAP)) { const 
 setTimeout(artNav, 400); on('today:render', () => setTimeout(artNav, 300));
 
 /* 2. season header (Settings → Header art) */
-const SEASONS = { spring: 'spring_sakura', summer: 'summer_green', autumn: 'autumn_maple', winter: 'winter_snow' };
+const ART_SEASONS = { spring: 'spring_sakura', summer: 'summer_green', autumn: 'autumn_maple', winter: 'winter_snow' };
 function artSeason() { const p = localStorage.getItem('ak_season') || 'auto'; if (p === 'classic') return null; if (p !== 'auto') return p;
   const t = trip(), d = t?.start ? new Date(t.start) : new Date(), m = d.getMonth() + 1, south = (t?.base?.lat || 25) < 0;
   let s = m <= 2 || m === 12 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn';
   if (south) s = { winter: 'summer', summer: 'winter', spring: 'autumn', autumn: 'spring' }[s]; return s }
 function artHeader() { const sc = document.querySelector('.scene'); if (!sc) return; const s = artSeason(); sc.querySelector('.artScene')?.remove(); sc.querySelector('.artScrim')?.remove(); sc.classList.toggle('artOn', !!s); if (!s) return;
-  const n = SEASONS[s]; sc.insertAdjacentHTML('afterbegin', `<picture><source type="image/avif" srcset="${ART}env/web/${n}_16x9.avif"><img class="artScene" src="${ART}env/web/${n}_16x9.webp" alt="" aria-hidden="true" decoding="async"></picture><div class="artScrim"></div>`) }
+  const n = ART_SEASONS[s]; sc.insertAdjacentHTML('afterbegin', `<picture><source type="image/avif" srcset="${ART}env/web/${n}_16x9.avif"><img class="artScene" src="${ART}env/web/${n}_16x9.webp" alt="" aria-hidden="true" decoding="async"></picture><div class="artScrim"></div>`) }
 setTimeout(artHeader, 300); on('today:render', () => setTimeout(artHeader, 200));
 function artSettings() { const v = document.getElementById('voicePick')?.closest('.card'); if (!v || document.getElementById('artSeason')) return;
   v.insertAdjacentHTML('beforeend', `<label class="muted" style="display:block;margin-top:10px">Header art<select id="artSeason" style="width:100%">${[['auto', 'Auto (season of my trip)'], ['spring', 'Spring · sakura'], ['summer', 'Summer · green'], ['autumn', 'Autumn · maple'], ['winter', 'Winter · snow'], ['classic', 'Classic (original)']].map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>`);
