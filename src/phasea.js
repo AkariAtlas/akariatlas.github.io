@@ -5,6 +5,7 @@ html,body{max-width:100%;overflow-x:hidden}
 img,svg,video,canvas,iframe,table{max-width:100%}
 .wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
 button,.pill,.act,select,input{min-height:var(--tap)}
+.act,.pill,#itBtn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media (max-width:599px){
  .scene{height:112px}
  .hero{bottom:8px;left:12px}.hero h1{font-size:20px;margin:2px 0}
