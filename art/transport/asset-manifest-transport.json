@@ -1,0 +1,622 @@
+{
+ "source": "ref_transport.png (Akari_Atlas_Transportation_Sprites.png, 1536x1024, untouched)",
+ "sha1": "550354c3df1f23bfacdad43d7b6b7c6db8419ac0",
+ "policy": "Decorative only. Never drawn on map geometry or live route overlays; never implies arrival times, vehicle positions or availability.",
+ "sheets": [
+  {
+   "file": "tr_bike_ride.png",
+   "frame_w": 145,
+   "frame_h": 154,
+   "frames": 4,
+   "layout": "horizontal strip",
+   "loop": true,
+   "fps": 8,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "f1",
+     "file": "frames/tr_bike_ride_01_f1.png",
+     "x": 0,
+     "y": 0,
+     "w": 145,
+     "h": 154
+    },
+    {
+     "index": 1,
+     "name": "f2",
+     "file": "frames/tr_bike_ride_02_f2.png",
+     "x": 145,
+     "y": 0,
+     "w": 145,
+     "h": 154
+    },
+    {
+     "index": 2,
+     "name": "f3",
+     "file": "frames/tr_bike_ride_03_f3.png",
+     "x": 290,
+     "y": 0,
+     "w": 145,
+     "h": 154
+    },
+    {
+     "index": 3,
+     "name": "f4",
+     "file": "frames/tr_bike_ride_04_f4.png",
+     "x": 435,
+     "y": 0,
+     "w": 145,
+     "h": 154
+    }
+   ]
+  },
+  {
+   "file": "tr_bike_states.png",
+   "frame_w": 153,
+   "frame_h": 130,
+   "frames": 3,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "idle_stop",
+     "file": "frames/tr_bike_states_01_idle_stop.png",
+     "x": 0,
+     "y": 0,
+     "w": 153,
+     "h": 130
+    },
+    {
+     "index": 1,
+     "name": "mount",
+     "file": "frames/tr_bike_states_02_mount.png",
+     "x": 153,
+     "y": 0,
+     "w": 153,
+     "h": 130
+    },
+    {
+     "index": 2,
+     "name": "park",
+     "file": "frames/tr_bike_states_03_park.png",
+     "x": 306,
+     "y": 0,
+     "w": 153,
+     "h": 130
+    }
+   ]
+  },
+  {
+   "file": "tr_mrt_move.png",
+   "frame_w": 236,
+   "frame_h": 101,
+   "frames": 4,
+   "layout": "horizontal strip",
+   "loop": true,
+   "fps": 6,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "f1",
+     "file": "frames/tr_mrt_move_01_f1.png",
+     "x": 0,
+     "y": 0,
+     "w": 236,
+     "h": 101
+    },
+    {
+     "index": 1,
+     "name": "f2",
+     "file": "frames/tr_mrt_move_02_f2.png",
+     "x": 236,
+     "y": 0,
+     "w": 236,
+     "h": 101
+    },
+    {
+     "index": 2,
+     "name": "f3",
+     "file": "frames/tr_mrt_move_03_f3.png",
+     "x": 472,
+     "y": 0,
+     "w": 236,
+     "h": 101
+    },
+    {
+     "index": 3,
+     "name": "f4",
+     "file": "frames/tr_mrt_move_04_f4.png",
+     "x": 708,
+     "y": 0,
+     "w": 236,
+     "h": 101
+    }
+   ]
+  },
+  {
+   "file": "tr_mrt_states.png",
+   "frame_w": 188,
+   "frame_h": 99,
+   "frames": 3,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "station_idle",
+     "file": "frames/tr_mrt_states_01_station_idle.png",
+     "x": 0,
+     "y": 0,
+     "w": 188,
+     "h": 99
+    },
+    {
+     "index": 1,
+     "name": "doors_open",
+     "file": "frames/tr_mrt_states_02_doors_open.png",
+     "x": 188,
+     "y": 0,
+     "w": 188,
+     "h": 99
+    },
+    {
+     "index": 2,
+     "name": "doors_close",
+     "file": "frames/tr_mrt_states_03_doors_close.png",
+     "x": 376,
+     "y": 0,
+     "w": 188,
+     "h": 99
+    }
+   ]
+  },
+  {
+   "file": "tr_bus_move.png",
+   "frame_w": 230,
+   "frame_h": 109,
+   "frames": 4,
+   "layout": "horizontal strip",
+   "loop": true,
+   "fps": 6,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "f1",
+     "file": "frames/tr_bus_move_01_f1.png",
+     "x": 0,
+     "y": 0,
+     "w": 230,
+     "h": 109
+    },
+    {
+     "index": 1,
+     "name": "f2",
+     "file": "frames/tr_bus_move_02_f2.png",
+     "x": 230,
+     "y": 0,
+     "w": 230,
+     "h": 109
+    },
+    {
+     "index": 2,
+     "name": "f3",
+     "file": "frames/tr_bus_move_03_f3.png",
+     "x": 460,
+     "y": 0,
+     "w": 230,
+     "h": 109
+    },
+    {
+     "index": 3,
+     "name": "f4",
+     "file": "frames/tr_bus_move_04_f4.png",
+     "x": 690,
+     "y": 0,
+     "w": 230,
+     "h": 109
+    }
+   ]
+  },
+  {
+   "file": "tr_bus_states.png",
+   "frame_w": 185,
+   "frame_h": 91,
+   "frames": 3,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "stop_idle",
+     "file": "frames/tr_bus_states_01_stop_idle.png",
+     "x": 0,
+     "y": 0,
+     "w": 185,
+     "h": 91
+    },
+    {
+     "index": 1,
+     "name": "board_open",
+     "file": "frames/tr_bus_states_02_board_open.png",
+     "x": 185,
+     "y": 0,
+     "w": 185,
+     "h": 91
+    },
+    {
+     "index": 2,
+     "name": "depart_close",
+     "file": "frames/tr_bus_states_03_depart_close.png",
+     "x": 370,
+     "y": 0,
+     "w": 185,
+     "h": 91
+    }
+   ]
+  },
+  {
+   "file": "tr_hsr_move.png",
+   "frame_w": 227,
+   "frame_h": 86,
+   "frames": 4,
+   "layout": "horizontal strip",
+   "loop": true,
+   "fps": 8,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "f1",
+     "file": "frames/tr_hsr_move_01_f1.png",
+     "x": 0,
+     "y": 0,
+     "w": 227,
+     "h": 86
+    },
+    {
+     "index": 1,
+     "name": "f2",
+     "file": "frames/tr_hsr_move_02_f2.png",
+     "x": 227,
+     "y": 0,
+     "w": 227,
+     "h": 86
+    },
+    {
+     "index": 2,
+     "name": "f3",
+     "file": "frames/tr_hsr_move_03_f3.png",
+     "x": 454,
+     "y": 0,
+     "w": 227,
+     "h": 86
+    },
+    {
+     "index": 3,
+     "name": "f4",
+     "file": "frames/tr_hsr_move_04_f4.png",
+     "x": 681,
+     "y": 0,
+     "w": 227,
+     "h": 86
+    }
+   ]
+  },
+  {
+   "file": "tr_hsr_states.png",
+   "frame_w": 187,
+   "frame_h": 89,
+   "frames": 3,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "station_idle",
+     "file": "frames/tr_hsr_states_01_station_idle.png",
+     "x": 0,
+     "y": 0,
+     "w": 187,
+     "h": 89
+    },
+    {
+     "index": 1,
+     "name": "depart",
+     "file": "frames/tr_hsr_states_02_depart.png",
+     "x": 187,
+     "y": 0,
+     "w": 187,
+     "h": 89
+    },
+    {
+     "index": 2,
+     "name": "arrive_scene",
+     "file": "frames/tr_hsr_states_03_arrive_scene.png",
+     "x": 374,
+     "y": 0,
+     "w": 187,
+     "h": 89
+    }
+   ]
+  },
+  {
+   "file": "tr_taxi_move.png",
+   "frame_w": 206,
+   "frame_h": 102,
+   "frames": 4,
+   "layout": "horizontal strip",
+   "loop": true,
+   "fps": 6,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "f1",
+     "file": "frames/tr_taxi_move_01_f1.png",
+     "x": 0,
+     "y": 0,
+     "w": 206,
+     "h": 102
+    },
+    {
+     "index": 1,
+     "name": "f2",
+     "file": "frames/tr_taxi_move_02_f2.png",
+     "x": 206,
+     "y": 0,
+     "w": 206,
+     "h": 102
+    },
+    {
+     "index": 2,
+     "name": "f3",
+     "file": "frames/tr_taxi_move_03_f3.png",
+     "x": 412,
+     "y": 0,
+     "w": 206,
+     "h": 102
+    },
+    {
+     "index": 3,
+     "name": "f4",
+     "file": "frames/tr_taxi_move_04_f4.png",
+     "x": 618,
+     "y": 0,
+     "w": 206,
+     "h": 102
+    }
+   ]
+  },
+  {
+   "file": "tr_taxi_states.png",
+   "frame_w": 181,
+   "frame_h": 93,
+   "frames": 3,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "idle_stop",
+     "file": "frames/tr_taxi_states_01_idle_stop.png",
+     "x": 0,
+     "y": 0,
+     "w": 181,
+     "h": 93
+    },
+    {
+     "index": 1,
+     "name": "pickup_arrive",
+     "file": "frames/tr_taxi_states_02_pickup_arrive.png",
+     "x": 181,
+     "y": 0,
+     "w": 181,
+     "h": 93
+    },
+    {
+     "index": 2,
+     "name": "depart",
+     "file": "frames/tr_taxi_states_03_depart.png",
+     "x": 362,
+     "y": 0,
+     "w": 181,
+     "h": 93
+    }
+   ]
+  },
+  {
+   "file": "tr_icons.png",
+   "frame_w": 94,
+   "frame_h": 96,
+   "frames": 5,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "bike",
+     "file": "frames/tr_icons_01_bike.png",
+     "x": 0,
+     "y": 0,
+     "w": 94,
+     "h": 96
+    },
+    {
+     "index": 1,
+     "name": "mrt",
+     "file": "frames/tr_icons_02_mrt.png",
+     "x": 94,
+     "y": 0,
+     "w": 94,
+     "h": 96
+    },
+    {
+     "index": 2,
+     "name": "bus",
+     "file": "frames/tr_icons_03_bus.png",
+     "x": 188,
+     "y": 0,
+     "w": 94,
+     "h": 96
+    },
+    {
+     "index": 3,
+     "name": "hsr",
+     "file": "frames/tr_icons_04_hsr.png",
+     "x": 282,
+     "y": 0,
+     "w": 94,
+     "h": 96
+    },
+    {
+     "index": 4,
+     "name": "taxi",
+     "file": "frames/tr_icons_05_taxi.png",
+     "x": 376,
+     "y": 0,
+     "w": 94,
+     "h": 96
+    }
+   ]
+  },
+  {
+   "file": "tr_objects.png",
+   "frame_w": 195,
+   "frame_h": 117,
+   "frames": 6,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "station_shelter",
+     "file": "frames/tr_objects_01_station_shelter.png",
+     "x": 0,
+     "y": 0,
+     "w": 195,
+     "h": 117
+    },
+    {
+     "index": 1,
+     "name": "mrt_sign",
+     "file": "frames/tr_objects_02_mrt_sign.png",
+     "x": 195,
+     "y": 0,
+     "w": 195,
+     "h": 117
+    },
+    {
+     "index": 2,
+     "name": "route_board",
+     "file": "frames/tr_objects_03_route_board.png",
+     "x": 390,
+     "y": 0,
+     "w": 195,
+     "h": 117
+    },
+    {
+     "index": 3,
+     "name": "ticket_machine",
+     "file": "frames/tr_objects_04_ticket_machine.png",
+     "x": 585,
+     "y": 0,
+     "w": 195,
+     "h": 117
+    },
+    {
+     "index": 4,
+     "name": "fare_gates",
+     "file": "frames/tr_objects_05_fare_gates.png",
+     "x": 780,
+     "y": 0,
+     "w": 195,
+     "h": 117
+    },
+    {
+     "index": 5,
+     "name": "transit_card",
+     "file": "frames/tr_objects_06_transit_card.png",
+     "x": 975,
+     "y": 0,
+     "w": 195,
+     "h": 117
+    }
+   ]
+  },
+  {
+   "file": "tr_markers.png",
+   "frame_w": 111,
+   "frame_h": 114,
+   "frames": 5,
+   "layout": "horizontal strip",
+   "loop": false,
+   "fps": null,
+   "use": "decorative",
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "signpost",
+     "file": "frames/tr_markers_01_signpost.png",
+     "x": 0,
+     "y": 0,
+     "w": 111,
+     "h": 114
+    },
+    {
+     "index": 1,
+     "name": "pin_place",
+     "file": "frames/tr_markers_02_pin_place.png",
+     "x": 111,
+     "y": 0,
+     "w": 111,
+     "h": 114
+    },
+    {
+     "index": 2,
+     "name": "pin_bus",
+     "file": "frames/tr_markers_03_pin_bus.png",
+     "x": 222,
+     "y": 0,
+     "w": 111,
+     "h": 114
+    },
+    {
+     "index": 3,
+     "name": "pin_bike",
+     "file": "frames/tr_markers_04_pin_bike.png",
+     "x": 333,
+     "y": 0,
+     "w": 111,
+     "h": 114
+    },
+    {
+     "index": 4,
+     "name": "pin_taxi",
+     "file": "frames/tr_markers_05_pin_taxi.png",
+     "x": 444,
+     "y": 0,
+     "w": 111,
+     "h": 114
+    }
+   ]
+  }
+ ]
+}
