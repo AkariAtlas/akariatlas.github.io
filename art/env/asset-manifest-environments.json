@@ -1,0 +1,612 @@
+{
+ "source": "ref_env.png (Akari_Atlas__Scenic_Environment_Collection.png, 1536x1024, untouched)",
+ "sha1": "d59d458e73262c7304a2388675fe9940686c1301",
+ "resolution_note": "Each scene exists only at its sheet size (about 230-400 px wide). Exported at native size; nothing upscaled. Fine for card headers and blurred backdrops, not for sharp full-screen 16:9 on phones.",
+ "scenes": [
+  {
+   "name": "spring_sakura",
+   "kind": "season",
+   "source": "src/spring_sakura.png",
+   "size": [
+    310,
+    133
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/spring_sakura_16x9.webp",
+     "web/spring_sakura_16x9.avif"
+    ],
+    "soft": "web/spring_sakura_soft.webp"
+   },
+   "16x9_size": [
+    236,
+    133
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "summer_green",
+   "kind": "season",
+   "source": "src/summer_green.png",
+   "size": [
+    286,
+    150
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/summer_green_16x9.webp",
+     "web/summer_green_16x9.avif"
+    ],
+    "soft": "web/summer_green_soft.webp"
+   },
+   "16x9_size": [
+    266,
+    150
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "autumn_maple",
+   "kind": "season",
+   "source": "src/autumn_maple.png",
+   "size": [
+    276,
+    162
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/autumn_maple_16x9.webp",
+     "web/autumn_maple_16x9.avif"
+    ],
+    "soft": "web/autumn_maple_soft.webp"
+   },
+   "16x9_size": [
+    276,
+    155
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "winter_snow",
+   "kind": "season",
+   "source": "src/winter_snow.png",
+   "size": [
+    270,
+    167
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/winter_snow_16x9.webp",
+     "web/winter_snow_16x9.avif"
+    ],
+    "soft": "web/winter_snow_soft.webp"
+   },
+   "16x9_size": [
+    270,
+    151
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "train_station",
+   "kind": "transit",
+   "source": "src/train_station.png",
+   "size": [
+    396,
+    113
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/train_station_16x9.webp",
+     "web/train_station_16x9.avif"
+    ],
+    "soft": "web/train_station_soft.webp"
+   },
+   "16x9_size": [
+    200,
+    113
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "decorative header or empty state only"
+  },
+  {
+   "name": "mrt_station",
+   "kind": "transit",
+   "source": "src/mrt_station.png",
+   "size": [
+    323,
+    113
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/mrt_station_16x9.webp",
+     "web/mrt_station_16x9.avif"
+    ],
+    "soft": "web/mrt_station_soft.webp"
+   },
+   "16x9_size": [
+    200,
+    113
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "decorative header or empty state only"
+  },
+  {
+   "name": "hsr_station",
+   "kind": "transit",
+   "source": "src/hsr_station.png",
+   "size": [
+    359,
+    113
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/hsr_station_16x9.webp",
+     "web/hsr_station_16x9.avif"
+    ],
+    "soft": "web/hsr_station_soft.webp"
+   },
+   "16x9_size": [
+    200,
+    113
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "decorative header or empty state only"
+  },
+  {
+   "name": "airport_terminal",
+   "kind": "transit",
+   "source": "src/airport_terminal.png",
+   "size": [
+    351,
+    134
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/airport_terminal_16x9.webp",
+     "web/airport_terminal_16x9.avif"
+    ],
+    "soft": "web/airport_terminal_soft.webp"
+   },
+   "16x9_size": [
+    238,
+    134
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "decorative header or empty state only"
+  },
+  {
+   "name": "city_street",
+   "kind": "place",
+   "source": "src/city_street.png",
+   "size": [
+    249,
+    122
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/city_street_16x9.webp",
+     "web/city_street_16x9.avif"
+    ],
+    "soft": "web/city_street_soft.webp"
+   },
+   "16x9_size": [
+    216,
+    122
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "shopping_arcade",
+   "kind": "place",
+   "source": "src/shopping_arcade.png",
+   "size": [
+    215,
+    94
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/shopping_arcade_16x9.webp",
+     "web/shopping_arcade_16x9.avif"
+    ],
+    "soft": "web/shopping_arcade_soft.webp"
+   },
+   "16x9_size": [
+    167,
+    94
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "night_market",
+   "kind": "place",
+   "source": "src/night_market.png",
+   "size": [
+    231,
+    107
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/night_market_16x9.webp",
+     "web/night_market_16x9.avif"
+    ],
+    "soft": "web/night_market_soft.webp"
+   },
+   "16x9_size": [
+    190,
+    107
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "traditional_town",
+   "kind": "place",
+   "source": "src/traditional_town.png",
+   "size": [
+    241,
+    97
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/traditional_town_16x9.webp",
+     "web/traditional_town_16x9.avif"
+    ],
+    "soft": "web/traditional_town_soft.webp"
+   },
+   "16x9_size": [
+    172,
+    97
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "riverside",
+   "kind": "place",
+   "source": "src/riverside.png",
+   "size": [
+    223,
+    93
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/riverside_16x9.webp",
+     "web/riverside_16x9.avif"
+    ],
+    "soft": "web/riverside_soft.webp"
+   },
+   "16x9_size": [
+    165,
+    93
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "bridge_canal",
+   "kind": "place",
+   "source": "src/bridge_canal.png",
+   "size": [
+    222,
+    101
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/bridge_canal_16x9.webp",
+     "web/bridge_canal_16x9.avif"
+    ],
+    "soft": "web/bridge_canal_soft.webp"
+   },
+   "16x9_size": [
+    179,
+    101
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "mountain_view",
+   "kind": "nature",
+   "source": "src/mountain_view.png",
+   "size": [
+    248,
+    128
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/mountain_view_16x9.webp",
+     "web/mountain_view_16x9.avif"
+    ],
+    "soft": "web/mountain_view_soft.webp"
+   },
+   "16x9_size": [
+    227,
+    128
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "lakeside",
+   "kind": "nature",
+   "source": "src/lakeside.png",
+   "size": [
+    236,
+    97
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/lakeside_16x9.webp",
+     "web/lakeside_16x9.avif"
+    ],
+    "soft": "web/lakeside_soft.webp"
+   },
+   "16x9_size": [
+    172,
+    97
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "waterfall",
+   "kind": "nature",
+   "source": "src/waterfall.png",
+   "size": [
+    220,
+    121
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/waterfall_16x9.webp",
+     "web/waterfall_16x9.avif"
+    ],
+    "soft": "web/waterfall_soft.webp"
+   },
+   "16x9_size": [
+    215,
+    121
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "forest_trail",
+   "kind": "nature",
+   "source": "src/forest_trail.png",
+   "size": [
+    221,
+    119
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/forest_trail_16x9.webp",
+     "web/forest_trail_16x9.avif"
+    ],
+    "soft": "web/forest_trail_soft.webp"
+   },
+   "16x9_size": [
+    211,
+    119
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "onsen",
+   "kind": "nature",
+   "source": "src/onsen.png",
+   "size": [
+    237,
+    127
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/onsen_16x9.webp",
+     "web/onsen_16x9.avif"
+    ],
+    "soft": "web/onsen_soft.webp"
+   },
+   "16x9_size": [
+    225,
+    127
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "beach_coast",
+   "kind": "nature",
+   "source": "src/beach_coast.png",
+   "size": [
+    222,
+    128
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/beach_coast_16x9.webp",
+     "web/beach_coast_16x9.avif"
+    ],
+    "soft": "web/beach_coast_soft.webp"
+   },
+   "16x9_size": [
+    222,
+    124
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "ryokan_hotel",
+   "kind": "place",
+   "source": "src/ryokan_hotel.png",
+   "size": [
+    246,
+    151
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/ryokan_hotel_16x9.webp",
+     "web/ryokan_hotel_16x9.avif"
+    ],
+    "soft": "web/ryokan_hotel_soft.webp"
+   },
+   "16x9_size": [
+    246,
+    138
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "cafe_street",
+   "kind": "place",
+   "source": "src/cafe_street.png",
+   "size": [
+    217,
+    130
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/cafe_street_16x9.webp",
+     "web/cafe_street_16x9.avif"
+    ],
+    "soft": "web/cafe_street_soft.webp"
+   },
+   "16x9_size": [
+    217,
+    122
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "park_garden",
+   "kind": "nature",
+   "source": "src/park_garden.png",
+   "size": [
+    253,
+    124
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/park_garden_16x9.webp",
+     "web/park_garden_16x9.avif"
+    ],
+    "soft": "web/park_garden_soft.webp"
+   },
+   "16x9_size": [
+    220,
+    124
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  },
+  {
+   "name": "scenic_overlook",
+   "kind": "nature",
+   "source": "src/scenic_overlook.png",
+   "size": [
+    235,
+    160
+   ],
+   "label_removed": true,
+   "web": {
+    "16x9": [
+     "web/scenic_overlook_16x9.webp",
+     "web/scenic_overlook_16x9.avif"
+    ],
+    "soft": "web/scenic_overlook_soft.webp"
+   },
+   "16x9_size": [
+    235,
+    132
+   ],
+   "safe_text_area": "bottom-left 45% x 40% is busiest in most scenes; overlay text on a scrim, never on the raw art",
+   "usage": "trip header / destination detail"
+  }
+ ],
+ "surfaces": [
+  {
+   "name": "sakura",
+   "source": "src/surface_sakura.png",
+   "size": [
+    82,
+    102
+   ],
+   "web": "web/surface_sakura.webp",
+   "usage": "subtle low-detail dashboard / app background, tile or cover with blur"
+  },
+  {
+   "name": "green",
+   "source": "src/surface_green.png",
+   "size": [
+    81,
+    139
+   ],
+   "web": "web/surface_green.webp",
+   "usage": "subtle low-detail dashboard / app background, tile or cover with blur"
+  },
+  {
+   "name": "maple",
+   "source": "src/surface_maple.png",
+   "size": [
+    82,
+    139
+   ],
+   "web": "web/surface_maple.webp",
+   "usage": "subtle low-detail dashboard / app background, tile or cover with blur"
+  },
+  {
+   "name": "snow",
+   "source": "src/surface_snow.png",
+   "size": [
+    81,
+    139
+   ],
+   "web": "web/surface_snow.webp",
+   "usage": "subtle low-detail dashboard / app background, tile or cover with blur"
+  },
+  {
+   "name": "night",
+   "source": "src/surface_night.png",
+   "size": [
+    80,
+    141
+   ],
+   "web": "web/surface_night.webp",
+   "usage": "subtle low-detail dashboard / app background, tile or cover with blur"
+  }
+ ],
+ "palette_note": "Soft variants are washed toward Akari --bg3 #F7F2E8 (55%) so cards and text stay readable; dark mode should overlay --bg3 dark #151f27 at ~70%."
+}
