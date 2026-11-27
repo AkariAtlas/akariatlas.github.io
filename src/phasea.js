@@ -43,7 +43,7 @@ on('today:render', () => setTimeout(paCollapse, 700)); setTimeout(paCollapse, 15
 /* full-screen map toggle for any Leaflet map */
 function paMaps() { document.querySelectorAll('.leaflet-container').forEach(m => { if (m.querySelector('.paFs')) return; const b = document.createElement('button'); b.className = 'paFs'; b.type = 'button'; b.setAttribute('aria-label', 'Full-screen map'); b.textContent = '⤢';
   ['click', 'dblclick', 'mousedown', 'touchstart', 'pointerdown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
-  b.addEventListener('click', () => { const on = m.classList.toggle('paMapFull'); b.textContent = on ? '✕' : '⤢'; b.setAttribute('aria-label', on ? 'Exit full-screen map' : 'Full-screen map'); document.body.style.overflow = on ? 'hidden' : ''; document.body.classList.toggle('paFull', on);
+  b.addEventListener('click', () => { const on = !m.classList.contains('paMapFull'); if (on) { m._paHome = document.createComment('map'); m.parentNode.insertBefore(m._paHome, m); document.body.appendChild(m) } else if (m._paHome) { m._paHome.parentNode.insertBefore(m, m._paHome); m._paHome.remove(); m._paHome = null } m.classList.toggle('paMapFull', on); b.textContent = on ? '✕' : '⤢'; b.setAttribute('aria-label', on ? 'Exit full-screen map' : 'Full-screen map'); document.body.style.overflow = on ? 'hidden' : ''; document.body.classList.toggle('paFull', on);
     setTimeout(() => { try { (window.map || window.MAP)?.invalidateSize?.(); m._leaflet_map?.invalidateSize?.() } catch (e) { } window.dispatchEvent(new Event('resize')) }, 80) });
   m.appendChild(b) }) }
 addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.paMapFull .paFs')?.click() });
