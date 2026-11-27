@@ -1,0 +1,568 @@
+{
+ "source": "ref_landmarks.png (Akari_Atlas_Destination_Asset_Sheet.png, 1536x1024, untouched)",
+ "sha1": "89486178a24984e214479715a5558dab11619958",
+ "policy": "Illustrative category art only. Shown next to real place data; never placed as a map location and never implies a specific real place unless the place record matches the category.",
+ "groups": [
+  {
+   "group": "lm_hubs",
+   "items": [
+    {
+     "name": "train_station",
+     "w": 230,
+     "h": 114,
+     "files": {
+      "m": "frames/lm_hubs_train_station.png",
+      "s": "frames/lm_hubs_train_station_s.png"
+     }
+    },
+    {
+     "name": "mrt_station",
+     "w": 186,
+     "h": 113,
+     "files": {
+      "m": "frames/lm_hubs_mrt_station.png",
+      "s": "frames/lm_hubs_mrt_station_s.png"
+     }
+    },
+    {
+     "name": "hsr_station",
+     "w": 184,
+     "h": 98,
+     "files": {
+      "m": "frames/lm_hubs_hsr_station.png",
+      "s": "frames/lm_hubs_hsr_station_s.png"
+     }
+    },
+    {
+     "name": "airport_terminal",
+     "w": 188,
+     "h": 115,
+     "files": {
+      "m": "frames/lm_hubs_airport_terminal.png",
+      "s": "frames/lm_hubs_airport_terminal_s.png"
+     }
+    },
+    {
+     "name": "bus_terminal",
+     "w": 192,
+     "h": 105,
+     "files": {
+      "m": "frames/lm_hubs_bus_terminal.png",
+      "s": "frames/lm_hubs_bus_terminal_s.png"
+     }
+    },
+    {
+     "name": "bike_dock",
+     "w": 170,
+     "h": 106,
+     "files": {
+      "m": "frames/lm_hubs_bike_dock.png",
+      "s": "frames/lm_hubs_bike_dock_s.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "lm_heritage",
+   "items": [
+    {
+     "name": "shrine_torii",
+     "w": 169,
+     "h": 107,
+     "files": {
+      "m": "frames/lm_heritage_shrine_torii.png",
+      "s": "frames/lm_heritage_shrine_torii_s.png"
+     }
+    },
+    {
+     "name": "temple",
+     "w": 173,
+     "h": 111,
+     "files": {
+      "m": "frames/lm_heritage_temple.png",
+      "s": "frames/lm_heritage_temple_s.png"
+     }
+    },
+    {
+     "name": "pagoda",
+     "w": 89,
+     "h": 115,
+     "files": {
+      "m": "frames/lm_heritage_pagoda.png",
+      "s": "frames/lm_heritage_pagoda_s.png"
+     }
+    },
+    {
+     "name": "castle",
+     "w": 133,
+     "h": 114,
+     "files": {
+      "m": "frames/lm_heritage_castle.png",
+      "s": "frames/lm_heritage_castle_s.png"
+     }
+    },
+    {
+     "name": "machiya_town",
+     "w": 145,
+     "h": 112,
+     "files": {
+      "m": "frames/lm_heritage_machiya_town.png",
+      "s": "frames/lm_heritage_machiya_town_s.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "lm_city",
+   "items": [
+    {
+     "name": "city_street",
+     "w": 149,
+     "h": 109,
+     "files": {
+      "m": "frames/lm_city_city_street.png",
+      "s": "frames/lm_city_city_street_s.png"
+     }
+    },
+    {
+     "name": "shopping_arcade",
+     "w": 159,
+     "h": 109,
+     "files": {
+      "m": "frames/lm_city_shopping_arcade.png",
+      "s": "frames/lm_city_shopping_arcade_s.png"
+     }
+    },
+    {
+     "name": "night_market",
+     "w": 149,
+     "h": 113,
+     "files": {
+      "m": "frames/lm_city_night_market.png",
+      "s": "frames/lm_city_night_market_s.png"
+     }
+    },
+    {
+     "name": "riverside",
+     "w": 147,
+     "h": 112,
+     "files": {
+      "m": "frames/lm_city_riverside.png",
+      "s": "frames/lm_city_riverside_s.png"
+     }
+    },
+    {
+     "name": "bridge",
+     "w": 148,
+     "h": 110,
+     "files": {
+      "m": "frames/lm_city_bridge.png",
+      "s": "frames/lm_city_bridge_s.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "lm_stay",
+   "items": [
+    {
+     "name": "hotel",
+     "w": 177,
+     "h": 110,
+     "files": {
+      "m": "frames/lm_stay_hotel.png",
+      "s": "frames/lm_stay_hotel_s.png"
+     }
+    },
+    {
+     "name": "ryokan",
+     "w": 172,
+     "h": 119,
+     "files": {
+      "m": "frames/lm_stay_ryokan.png",
+      "s": "frames/lm_stay_ryokan_s.png"
+     }
+    },
+    {
+     "name": "guesthouse",
+     "w": 136,
+     "h": 115,
+     "files": {
+      "m": "frames/lm_stay_guesthouse.png",
+      "s": "frames/lm_stay_guesthouse_s.png"
+     }
+    },
+    {
+     "name": "capsule_hotel",
+     "w": 117,
+     "h": 112,
+     "files": {
+      "m": "frames/lm_stay_capsule_hotel.png",
+      "s": "frames/lm_stay_capsule_hotel_s.png"
+     }
+    },
+    {
+     "name": "onsen",
+     "w": 158,
+     "h": 119,
+     "files": {
+      "m": "frames/lm_stay_onsen.png",
+      "s": "frames/lm_stay_onsen_s.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "lm_food",
+   "items": [
+    {
+     "name": "cafe",
+     "w": 162,
+     "h": 107,
+     "files": {
+      "m": "frames/lm_food_cafe.png",
+      "s": "frames/lm_food_cafe_s.png"
+     }
+    },
+    {
+     "name": "restaurant",
+     "w": 138,
+     "h": 112,
+     "files": {
+      "m": "frames/lm_food_restaurant.png",
+      "s": "frames/lm_food_restaurant_s.png"
+     }
+    },
+    {
+     "name": "tea_house",
+     "w": 141,
+     "h": 118,
+     "files": {
+      "m": "frames/lm_food_tea_house.png",
+      "s": "frames/lm_food_tea_house_s.png"
+     }
+    },
+    {
+     "name": "sweets_shop",
+     "w": 126,
+     "h": 118,
+     "files": {
+      "m": "frames/lm_food_sweets_shop.png",
+      "s": "frames/lm_food_sweets_shop_s.png"
+     }
+    },
+    {
+     "name": "bakery",
+     "w": 132,
+     "h": 110,
+     "files": {
+      "m": "frames/lm_food_bakery.png",
+      "s": "frames/lm_food_bakery_s.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "lm_nature",
+   "items": [
+    {
+     "name": "sakura_spot",
+     "w": 166,
+     "h": 106,
+     "files": {
+      "m": "frames/lm_nature_sakura_spot.png",
+      "s": "frames/lm_nature_sakura_spot_s.png"
+     }
+    },
+    {
+     "name": "autumn_foliage",
+     "w": 139,
+     "h": 106,
+     "files": {
+      "m": "frames/lm_nature_autumn_foliage.png",
+      "s": "frames/lm_nature_autumn_foliage_s.png"
+     }
+    },
+    {
+     "name": "mountains",
+     "w": 117,
+     "h": 108,
+     "files": {
+      "m": "frames/lm_nature_mountains.png",
+      "s": "frames/lm_nature_mountains_s.png"
+     }
+    },
+    {
+     "name": "lakeside",
+     "w": 136,
+     "h": 104,
+     "files": {
+      "m": "frames/lm_nature_lakeside.png",
+      "s": "frames/lm_nature_lakeside_s.png"
+     }
+    },
+    {
+     "name": "waterfall",
+     "w": 112,
+     "h": 109,
+     "files": {
+      "m": "frames/lm_nature_waterfall.png",
+      "s": "frames/lm_nature_waterfall_s.png"
+     }
+    },
+    {
+     "name": "forest_trail",
+     "w": 111,
+     "h": 105,
+     "files": {
+      "m": "frames/lm_nature_forest_trail.png",
+      "s": "frames/lm_nature_forest_trail_s.png"
+     }
+    },
+    {
+     "name": "beach_coast",
+     "w": 130,
+     "h": 103,
+     "files": {
+      "m": "frames/lm_nature_beach_coast.png",
+      "s": "frames/lm_nature_beach_coast_s.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "lm_services",
+   "items": [
+    {
+     "name": "convenience_store",
+     "w": 126,
+     "h": 100,
+     "files": {
+      "m": "frames/lm_services_convenience_store.png",
+      "s": "frames/lm_services_convenience_store_s.png"
+     }
+    },
+    {
+     "name": "department_store",
+     "w": 109,
+     "h": 99,
+     "files": {
+      "m": "frames/lm_services_department_store.png",
+      "s": "frames/lm_services_department_store_s.png"
+     }
+    },
+    {
+     "name": "tourist_info",
+     "w": 97,
+     "h": 93,
+     "files": {
+      "m": "frames/lm_services_tourist_info.png",
+      "s": "frames/lm_services_tourist_info_s.png"
+     }
+    },
+    {
+     "name": "hospital_clinic",
+     "w": 114,
+     "h": 96,
+     "files": {
+      "m": "frames/lm_services_hospital_clinic.png",
+      "s": "frames/lm_services_hospital_clinic_s.png"
+     }
+    },
+    {
+     "name": "police_koban",
+     "w": 92,
+     "h": 104,
+     "files": {
+      "m": "frames/lm_services_police_koban.png",
+      "s": "frames/lm_services_police_koban_s.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "poi_pins",
+   "items": [
+    {
+     "name": "attraction",
+     "w": 61,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_attraction.png"
+     }
+    },
+    {
+     "name": "food",
+     "w": 59,
+     "h": 70,
+     "files": {
+      "m": "frames/poi_pins_food.png"
+     }
+    },
+    {
+     "name": "cafe",
+     "w": 59,
+     "h": 70,
+     "files": {
+      "m": "frames/poi_pins_cafe.png"
+     }
+    },
+    {
+     "name": "stay",
+     "w": 59,
+     "h": 70,
+     "files": {
+      "m": "frames/poi_pins_stay.png"
+     }
+    },
+    {
+     "name": "onsen",
+     "w": 59,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_onsen.png"
+     }
+    },
+    {
+     "name": "shopping",
+     "w": 59,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_shopping.png"
+     }
+    },
+    {
+     "name": "nature",
+     "w": 58,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_nature.png"
+     }
+    },
+    {
+     "name": "shrine",
+     "w": 58,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_shrine.png"
+     }
+    },
+    {
+     "name": "airport",
+     "w": 58,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_airport.png"
+     }
+    },
+    {
+     "name": "train",
+     "w": 59,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_train.png"
+     }
+    },
+    {
+     "name": "bus",
+     "w": 59,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_bus.png"
+     }
+    },
+    {
+     "name": "taxi",
+     "w": 60,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_taxi.png"
+     }
+    },
+    {
+     "name": "saved",
+     "w": 59,
+     "h": 71,
+     "files": {
+      "m": "frames/poi_pins_saved.png"
+     }
+    }
+   ]
+  },
+  {
+   "group": "decor",
+   "items": [
+    {
+     "name": "sakura_branch",
+     "w": 127,
+     "h": 114,
+     "files": {
+      "m": "frames/decor_sakura_branch.png"
+     }
+    },
+    {
+     "name": "paper_lantern",
+     "w": 69,
+     "h": 108,
+     "files": {
+      "m": "frames/decor_paper_lantern.png"
+     }
+    },
+    {
+     "name": "signpost",
+     "w": 85,
+     "h": 113,
+     "files": {
+      "m": "frames/decor_signpost.png"
+     }
+    },
+    {
+     "name": "stone_lantern",
+     "w": 80,
+     "h": 120,
+     "files": {
+      "m": "frames/decor_stone_lantern.png"
+     }
+    },
+    {
+     "name": "stone_steps",
+     "w": 105,
+     "h": 114,
+     "files": {
+      "m": "frames/decor_stone_steps.png"
+     }
+    }
+   ]
+  }
+ ],
+ "svg_pins": {
+  "dir": "svg",
+  "note": "Simple map pins drawn in Akari tokens (--leaf, --sky, --moss, --gold, --rose, --sun, cream) for readability at 24-40 px; use these on the map, the watercolor poi_pins for filters and lists.",
+  "files": [
+   "pin_airport.svg",
+   "pin_attraction.svg",
+   "pin_bike.svg",
+   "pin_bus.svg",
+   "pin_cafe.svg",
+   "pin_food.svg",
+   "pin_nature.svg",
+   "pin_onsen.svg",
+   "pin_saved.svg",
+   "pin_shopping.svg",
+   "pin_shrine.svg",
+   "pin_stay.svg",
+   "pin_taxi.svg",
+   "pin_train.svg"
+  ]
+ },
+ "tokens": {
+  "--leaf": "#28546B",
+  "--sky1": "#91CBE0",
+  "--moss": "#9CAF88",
+  "--gold": "#E7BD68",
+  "--rose": "#E98B73",
+  "--sun": "#c9962f",
+  "--bg3": "#F7F2E8",
+  "--txt": "#343B3B"
+ }
+}

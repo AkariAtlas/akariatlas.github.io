@@ -7,4 +7,8 @@ m.sheets.forEach(s=>{const id='a'+Math.random().toString(36).slice(2);let h=`<h2
  if(s.loop)h+=`<div class="cell"><div class="anim" id="${id}" style="--w:${s.frame_w}px;--h:${s.frame_h}px;background-image:url(${s.dir}/${s.file})"></div>playing</div>`;
  h+=s.frame_list.map(f=>`<div class="cell"><img src="${s.dir}/${f.file}" width="${f.w}" height="${f.h}" alt="${f.name}">${f.index+1}. ${f.name}</div>`).join('')+'</div>';o.insertAdjacentHTML('beforeend',h);
  if(s.loop){let k=0;setInterval(()=>{k=(k+1)%s.frames;document.getElementById(id).style.backgroundPosition=`-${k*s.frame_w}px 0`},1000/s.fps)}})})
+
+fetch('/art/landmarks/asset-manifest-landmarks.json?'+Date.now()).then(r=>r.ok?r.json():null).then(m=>{if(!m)return;const o=document.getElementById('out');
+ m.groups.forEach(g=>o.insertAdjacentHTML('beforeend',`<h2>${g.group} · ${g.items.length}</h2><div class="row">${g.items.map(i=>`<div class="cell"><img src="/art/landmarks/${i.files.m}" width="${i.w}" height="${i.h}" alt="${i.name}"><br>${i.name}${i.files.s?` <img src="/art/landmarks/${i.files.s}" alt="" style="vertical-align:middle">`:''}</div>`).join('')}</div>`));
+ o.insertAdjacentHTML('beforeend',`<h2>SVG map pins (Akari tokens) at 24 / 32 / 40 px</h2><div class="row">${m.svg_pins.files.map(f=>`<div class="cell">${[24,32,40].map(z=>`<img src="/art/landmarks/svg/${f}" width="${z*40/52}" height="${z}" alt="">`).join(' ')}<br>${f.replace('pin_','').replace('.svg','')}</div>`).join('')}</div>`)});
 </script></body></html>
