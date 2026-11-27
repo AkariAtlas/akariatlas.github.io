@@ -1,0 +1,37 @@
+{
+ "note": "Index of all Akari Atlas art packs. Reference sheets in art/src are untouched originals; everything else is cut out at native size (no upscaling). Decorative only \u2014 never replaces map tiles, coordinates, routes or live transit data.",
+ "packs": [
+  {
+   "pack": "companion",
+   "manifest": "akari/asset-manifest.json"
+  },
+  {
+   "pack": "transport",
+   "manifest": "transport/asset-manifest-transport.json"
+  },
+  {
+   "pack": "landmarks",
+   "manifest": "landmarks/asset-manifest-landmarks.json"
+  },
+  {
+   "pack": "objects_ui",
+   "manifest": "objects/asset-manifest-objects.json"
+  },
+  {
+   "pack": "environments",
+   "manifest": "env/asset-manifest-environments.json"
+  }
+ ],
+ "tokens": {
+  "--bg3": "#F7F2E8",
+  "--sky1": "#91CBE0",
+  "--leaf": "#28546B",
+  "--moss": "#9CAF88",
+  "--gold": "#E7BD68",
+  "--sun": "#c9962f",
+  "--rose": "#E98B73",
+  "--txt": "#343B3B",
+  "dark --bg3": "#151f27",
+  "dark --leaf": "#91CBE0"
+ }
+}
