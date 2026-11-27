@@ -1,0 +1,665 @@
+{
+ "source": "ref_sheet.png (Akari_Atlas_Sprite_Sheet_Collection.png, 1536x1024, untouched)",
+ "sha1": "eceedcb69182fce606d3137c7c8c765f8e5bb770",
+ "note": "Cut out at native resolution, no upscaling. Frames bottom-centred in equal cells.",
+ "sheets": [
+  {
+   "file": "akari_walk_front.png",
+   "frame_w": 132,
+   "frame_h": 174,
+   "frames": 3,
+   "layout": "horizontal strip, left to right",
+   "loop": true,
+   "fps": 8,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "f1",
+     "file": "frames/akari_walk_front_01_f1.png",
+     "x": 0,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      125,
+      157
+     ]
+    },
+    {
+     "index": 1,
+     "name": "f2",
+     "file": "frames/akari_walk_front_02_f2.png",
+     "x": 132,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      121,
+      157
+     ]
+    },
+    {
+     "index": 2,
+     "name": "f3",
+     "file": "frames/akari_walk_front_03_f3.png",
+     "x": 264,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      119,
+      154
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_walk_back.png",
+   "frame_w": 132,
+   "frame_h": 174,
+   "frames": 3,
+   "layout": "horizontal strip, left to right",
+   "loop": true,
+   "fps": 8,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "b1",
+     "file": "frames/akari_walk_back_01_b1.png",
+     "x": 0,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      120,
+      166
+     ]
+    },
+    {
+     "index": 1,
+     "name": "b2",
+     "file": "frames/akari_walk_back_02_b2.png",
+     "x": 132,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      116,
+      164
+     ]
+    },
+    {
+     "index": 2,
+     "name": "b3",
+     "file": "frames/akari_walk_back_03_b3.png",
+     "x": 264,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      114,
+      164
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_walk_left.png",
+   "frame_w": 132,
+   "frame_h": 174,
+   "frames": 3,
+   "layout": "horizontal strip, left to right",
+   "loop": true,
+   "fps": 8,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "l1",
+     "file": "frames/akari_walk_left_01_l1.png",
+     "x": 0,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      120,
+      159
+     ]
+    },
+    {
+     "index": 1,
+     "name": "l2",
+     "file": "frames/akari_walk_left_02_l2.png",
+     "x": 132,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      120,
+      160
+     ]
+    },
+    {
+     "index": 2,
+     "name": "l3",
+     "file": "frames/akari_walk_left_03_l3.png",
+     "x": 264,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      117,
+      156
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_walk_right.png",
+   "frame_w": 132,
+   "frame_h": 174,
+   "frames": 3,
+   "layout": "horizontal strip, left to right",
+   "loop": true,
+   "fps": 8,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "r1",
+     "file": "frames/akari_walk_right_01_r1.png",
+     "x": 0,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      124,
+      158
+     ]
+    },
+    {
+     "index": 1,
+     "name": "r2",
+     "file": "frames/akari_walk_right_02_r2.png",
+     "x": 132,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      124,
+      159
+     ]
+    },
+    {
+     "index": 2,
+     "name": "r3",
+     "file": "frames/akari_walk_right_03_r3.png",
+     "x": 264,
+     "y": 0,
+     "w": 132,
+     "h": 174,
+     "content": [
+      123,
+      159
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_idle.png",
+   "frame_w": 116,
+   "frame_h": 136,
+   "frames": 4,
+   "layout": "horizontal strip, left to right",
+   "loop": true,
+   "fps": 4,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "i1",
+     "file": "frames/akari_idle_01_i1.png",
+     "x": 0,
+     "y": 0,
+     "w": 116,
+     "h": 136,
+     "content": [
+      112,
+      132
+     ]
+    },
+    {
+     "index": 1,
+     "name": "i2",
+     "file": "frames/akari_idle_02_i2.png",
+     "x": 116,
+     "y": 0,
+     "w": 116,
+     "h": 136,
+     "content": [
+      109,
+      132
+     ]
+    },
+    {
+     "index": 2,
+     "name": "i3",
+     "file": "frames/akari_idle_03_i3.png",
+     "x": 232,
+     "y": 0,
+     "w": 116,
+     "h": 136,
+     "content": [
+      110,
+      132
+     ]
+    },
+    {
+     "index": 3,
+     "name": "i4",
+     "file": "frames/akari_idle_04_i4.png",
+     "x": 348,
+     "y": 0,
+     "w": 116,
+     "h": 136,
+     "content": [
+      109,
+      132
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_cycle.png",
+   "frame_w": 107,
+   "frame_h": 142,
+   "frames": 4,
+   "layout": "horizontal strip, left to right",
+   "loop": true,
+   "fps": 8,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "c1",
+     "file": "frames/akari_cycle_01_c1.png",
+     "x": 0,
+     "y": 0,
+     "w": 107,
+     "h": 142,
+     "content": [
+      103,
+      136
+     ]
+    },
+    {
+     "index": 1,
+     "name": "c2",
+     "file": "frames/akari_cycle_02_c2.png",
+     "x": 107,
+     "y": 0,
+     "w": 107,
+     "h": 142,
+     "content": [
+      103,
+      136
+     ]
+    },
+    {
+     "index": 2,
+     "name": "c3",
+     "file": "frames/akari_cycle_03_c3.png",
+     "x": 214,
+     "y": 0,
+     "w": 107,
+     "h": 142,
+     "content": [
+      102,
+      137
+     ]
+    },
+    {
+     "index": 3,
+     "name": "c4",
+     "file": "frames/akari_cycle_04_c4.png",
+     "x": 321,
+     "y": 0,
+     "w": 107,
+     "h": 142,
+     "content": [
+      101,
+      138
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_emotes.png",
+   "frame_w": 124,
+   "frame_h": 107,
+   "frames": 8,
+   "layout": "horizontal strip, left to right",
+   "loop": false,
+   "fps": null,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "happy",
+     "file": "frames/akari_emotes_01_happy.png",
+     "x": 0,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      114,
+      89
+     ]
+    },
+    {
+     "index": 1,
+     "name": "excited",
+     "file": "frames/akari_emotes_02_excited.png",
+     "x": 124,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      118,
+      95
+     ]
+    },
+    {
+     "index": 2,
+     "name": "thinking",
+     "file": "frames/akari_emotes_03_thinking.png",
+     "x": 248,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      115,
+      96
+     ]
+    },
+    {
+     "index": 3,
+     "name": "surprised",
+     "file": "frames/akari_emotes_04_surprised.png",
+     "x": 372,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      117,
+      96
+     ]
+    },
+    {
+     "index": 4,
+     "name": "content",
+     "file": "frames/akari_emotes_05_content.png",
+     "x": 496,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      114,
+      97
+     ]
+    },
+    {
+     "index": 5,
+     "name": "wink",
+     "file": "frames/akari_emotes_06_wink.png",
+     "x": 620,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      117,
+      103
+     ]
+    },
+    {
+     "index": 6,
+     "name": "tired",
+     "file": "frames/akari_emotes_07_tired.png",
+     "x": 744,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      105,
+      93
+     ]
+    },
+    {
+     "index": 7,
+     "name": "love",
+     "file": "frames/akari_emotes_08_love.png",
+     "x": 868,
+     "y": 0,
+     "w": 124,
+     "h": 107,
+     "content": [
+      120,
+      99
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_interactions.png",
+   "frame_w": 184,
+   "frame_h": 153,
+   "frames": 11,
+   "layout": "horizontal strip, left to right",
+   "loop": false,
+   "fps": null,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "map_reading",
+     "file": "frames/akari_interactions_01_map_reading.png",
+     "x": 0,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      119,
+      107
+     ]
+    },
+    {
+     "index": 1,
+     "name": "pointing",
+     "file": "frames/akari_interactions_02_pointing.png",
+     "x": 184,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      116,
+      99
+     ]
+    },
+    {
+     "index": 2,
+     "name": "taking_photo",
+     "file": "frames/akari_interactions_03_taking_photo.png",
+     "x": 368,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      106,
+      100
+     ]
+    },
+    {
+     "index": 3,
+     "name": "using_phone",
+     "file": "frames/akari_interactions_04_using_phone.png",
+     "x": 552,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      107,
+      99
+     ]
+    },
+    {
+     "index": 4,
+     "name": "writing_journal",
+     "file": "frames/akari_interactions_05_writing_journal.png",
+     "x": 736,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      103,
+      99
+     ]
+    },
+    {
+     "index": 5,
+     "name": "checking_list",
+     "file": "frames/akari_interactions_06_checking_list.png",
+     "x": 920,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      110,
+      88
+     ]
+    },
+    {
+     "index": 6,
+     "name": "eating_snack",
+     "file": "frames/akari_interactions_07_eating_snack.png",
+     "x": 1104,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      99,
+      94
+     ]
+    },
+    {
+     "index": 7,
+     "name": "drinking_tea",
+     "file": "frames/akari_interactions_08_drinking_tea.png",
+     "x": 1288,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      125,
+      92
+     ]
+    },
+    {
+     "index": 8,
+     "name": "waiting_station",
+     "file": "frames/akari_interactions_09_waiting_station.png",
+     "x": 1472,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      153,
+      135
+     ]
+    },
+    {
+     "index": 9,
+     "name": "boarding",
+     "file": "frames/akari_interactions_10_boarding.png",
+     "x": 1656,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      135,
+      134
+     ]
+    },
+    {
+     "index": 10,
+     "name": "arrived",
+     "file": "frames/akari_interactions_11_arrived.png",
+     "x": 1840,
+     "y": 0,
+     "w": 184,
+     "h": 153,
+     "content": [
+      180,
+      149
+     ]
+    }
+   ]
+  },
+  {
+   "file": "akari_seasonal.png",
+   "frame_w": 128,
+   "frame_h": 150,
+   "frames": 4,
+   "layout": "horizontal strip, left to right",
+   "loop": false,
+   "fps": null,
+   "frame_list": [
+    {
+     "index": 0,
+     "name": "spring",
+     "file": "frames/akari_seasonal_01_spring.png",
+     "x": 0,
+     "y": 0,
+     "w": 128,
+     "h": 150,
+     "content": [
+      116,
+      144
+     ]
+    },
+    {
+     "index": 1,
+     "name": "summer",
+     "file": "frames/akari_seasonal_02_summer.png",
+     "x": 128,
+     "y": 0,
+     "w": 128,
+     "h": 150,
+     "content": [
+      124,
+      143
+     ]
+    },
+    {
+     "index": 2,
+     "name": "autumn",
+     "file": "frames/akari_seasonal_03_autumn.png",
+     "x": 256,
+     "y": 0,
+     "w": 128,
+     "h": 150,
+     "content": [
+      117,
+      143
+     ]
+    },
+    {
+     "index": 3,
+     "name": "winter",
+     "file": "frames/akari_seasonal_04_winter.png",
+     "x": 384,
+     "y": 0,
+     "w": 128,
+     "h": 150,
+     "content": [
+      112,
+      146
+     ]
+    }
+   ]
+  }
+ ]
+}
