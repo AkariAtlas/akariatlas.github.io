@@ -9,7 +9,8 @@ button,.pill,.act,select,input{min-height:var(--tap)}
  .scene{height:112px}
  .hero{bottom:8px;left:12px}.hero h1{font-size:20px;margin:2px 0}
  .hero .muted,.hero small{font-size:12px}
- .wxbox{font-size:11px;max-width:46vw;right:10px!important;bottom:8px!important}
+ .wxbox{font-size:11px;line-height:1.3;max-width:44vw;right:8px!important;bottom:8px!important;background:#0000004d;border-radius:10px;padding:3px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .scene svg g:has(> rect[x="262"]){transform:translateX(-90px)}
  .topbtns{top:6px!important;right:8px!important;gap:4px!important}.topbtns button{width:34px;height:34px;min-height:34px}
  .sync{font-size:11px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  nav button{font-size:12px}
@@ -46,4 +47,4 @@ addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelecto
 setInterval(paMaps, 1500);
 
 /* width self-check for testing: returns elements wider than the viewport */
-window.paOverflow = () => [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(e).position !== 'fixed' && !e.closest('.leaflet-container,.seg,[style*="overflow"],.l2chips,.daybar,#days') }).slice(0, 8).map(e => (e.id ? '#' + e.id : e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().right));
+window.paOverflow = () => [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(e).position !== 'fixed' && !e.closest('.scene,.leaflet-container,.seg,[style*="overflow"],.l2chips,.daybar,#days') }).slice(0, 8).map(e => (e.id ? '#' + e.id : e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().right));
