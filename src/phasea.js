@@ -23,7 +23,9 @@ button,.pill,.act,select,input{min-height:var(--tap)}
 .paCol.shut>*:not(h2){display:none!important}
 .paCol:not(.shut)>h2{margin-bottom:10px}
 .paFs{position:absolute;top:10px;right:10px;z-index:500;width:40px;height:40px;min-height:40px;border-radius:12px;border:0;background:var(--inbg);color:var(--txt);box-shadow:0 2px 8px #0003;font-size:18px;cursor:pointer}
-.paMapFull{position:fixed!important;inset:0!important;z-index:60!important;height:100dvh!important;width:100vw!important;margin:0!important;border-radius:0!important}
+.paMapFull{position:fixed!important;inset:0!important;z-index:9000!important;height:100dvh!important;width:100vw!important;margin:0!important;border-radius:0!important}
+body.paFull .scene,body.paFull nav,body.paFull #talkFab,body.paFull .gHint,body.paFull .view.on>*:not(:has(.paMapFull)){visibility:hidden}
+body.paFull .paMapFull,body.paFull .paMapFull *{visibility:visible}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>`);
 
@@ -41,7 +43,7 @@ on('today:render', () => setTimeout(paCollapse, 700)); setTimeout(paCollapse, 15
 /* full-screen map toggle for any Leaflet map */
 function paMaps() { document.querySelectorAll('.leaflet-container').forEach(m => { if (m.querySelector('.paFs')) return; const b = document.createElement('button'); b.className = 'paFs'; b.type = 'button'; b.setAttribute('aria-label', 'Full-screen map'); b.textContent = '⤢';
   ['click', 'dblclick', 'mousedown', 'touchstart', 'pointerdown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
-  b.addEventListener('click', () => { const on = m.classList.toggle('paMapFull'); b.textContent = on ? '✕' : '⤢'; b.setAttribute('aria-label', on ? 'Exit full-screen map' : 'Full-screen map'); document.body.style.overflow = on ? 'hidden' : '';
+  b.addEventListener('click', () => { const on = m.classList.toggle('paMapFull'); b.textContent = on ? '✕' : '⤢'; b.setAttribute('aria-label', on ? 'Exit full-screen map' : 'Full-screen map'); document.body.style.overflow = on ? 'hidden' : ''; document.body.classList.toggle('paFull', on);
     setTimeout(() => { try { (window.map || window.MAP)?.invalidateSize?.(); m._leaflet_map?.invalidateSize?.() } catch (e) { } window.dispatchEvent(new Event('resize')) }, 80) });
   m.appendChild(b) }) }
 addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.paMapFull .paFs')?.click() });
