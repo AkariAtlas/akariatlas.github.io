@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Akari sprites · review</title>
+<style>body{margin:0;font:15px Quicksand,system-ui,sans-serif;background:#F7F2E8;color:#343B3B;padding:16px}body.dark{background:#151f27;color:#F7F2E8}h1{font:700 22px 'Kaisei Decol',serif;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.cell{border:1px dashed #9CAF8866;border-radius:10px;padding:4px;text-align:center;font-size:11px}.cell img{display:block;image-rendering:auto}.anim{width:var(--w);height:var(--h);background-repeat:no-repeat}button{font:inherit;padding:8px 14px;border-radius:12px;border:0;background:#28546B;color:#fff}.muted{opacity:.7;font-size:13px}</style></head>
+<body><h1>Akari · sprite review</h1><p class="muted">Native size, transparent PNGs. Check edges on both backgrounds. <button onclick="document.body.classList.toggle('dark')">Toggle light / dark</button></p><div id="out"></div>
+<script>
+fetch('/art/akari/asset-manifest.json?'+Date.now()).then(r=>r.json()).then(m=>{const o=document.getElementById('out');
+m.sheets.forEach(s=>{const id='a'+Math.random().toString(36).slice(2);let h=`<h2>${s.file} · ${s.frames} frames · ${s.frame_w}×${s.frame_h}${s.fps?' · '+s.fps+' fps':''}</h2><div class="row">`;
+ if(s.loop)h+=`<div class="cell"><div class="anim" id="${id}" style="--w:${s.frame_w}px;--h:${s.frame_h}px;background-image:url(/art/akari/${s.file})"></div>playing</div>`;
+ h+=s.frame_list.map(f=>`<div class="cell"><img src="/art/akari/${f.file}" width="${f.w}" height="${f.h}" alt="${f.name}">${f.index+1}. ${f.name}</div>`).join('')+'</div>';o.insertAdjacentHTML('beforeend',h);
+ if(s.loop){let k=0;setInterval(()=>{k=(k+1)%s.frames;document.getElementById(id).style.backgroundPosition=`-${k*s.frame_w}px 0`},1000/s.fps)}})})
+</script></body></html>
