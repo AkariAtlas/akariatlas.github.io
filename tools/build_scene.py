@@ -334,3 +334,19 @@ if __name__=='__main__':
     fr[0].save(f'/home/claude/art/loading_{tag}.gif',save_all=True,append_images=fr[1:],duration=55,loop=0)
     render(0.4).save(f'/home/claude/art/loading_{tag}_still.jpg',quality=88)
     print('ok')
+
+# ---------- phone (9:16) journey: camera follows Akari through the HD scene ----------
+_BLANK=Image.new('RGBA',BG.size,(0,0,0,0))
+def render_phone_journey(t,W=576):
+    global text_layer
+    tl=text_layer; text_layer=lambda *_: _BLANK
+    try: fr=render_wide_journey(t)
+    finally: text_layer=tl
+    tt=t%J_T; ax=akari_x(tt)
+    x=int(min(max(ax-W*0.45,0),BG.width-W))
+    im=fr.crop((x,0,x+W,BG.height)).convert('RGBA'); im.alpha_composite(text_phone(min(tt,6),W,BG.height))
+    return im.convert('RGB')
+def video_phone_journey(out,size=(432,768),fps=25):
+    for f in glob.glob('tmp/*.png'): os.remove(f)
+    for i in range(int(J_T*fps)): render_phone_journey(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
