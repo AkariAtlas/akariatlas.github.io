@@ -1,3 +1,5 @@
+from PIL import ImageDraw, ImageFilter
+import cv2, numpy as np
 """Composes the loading screen from the current production assets and renders preview videos. Re-run after every new animation."""
 from PIL import Image, ImageDraw, ImageFont; import numpy as np, subprocess, os, glob, json, sys
 ART='/home/claude/akariatlas.github.io/art/loading'
@@ -205,6 +207,32 @@ def akari_frame(t):
 SEAT_Y=628; CAT_X=1462
 def _cat(g,h=78): return [ (lambda w:w.resize((round(w.width*h/w.height),h),Image.LANCZOS))(Image.open(f).convert('RGBA')) for f in sorted(glob.glob(g))]
 CAT_SL=_cat(f'{ART}/cat/cat_sleep_0*.png'); CAT_TW=_cat(f'{ART}/cat/cat_eartwitch_0*.png')
+
+# ---------- water shimmer + drifting clouds ----------
+_bgA=np.array(BG.convert('RGB')).astype(np.int16)
+_yy,_xx=np.mgrid[0:BG.height,0:BG.width]
+WMASK=((_bgA[...,2]>_bgA[...,0]+25)&(_yy>552)&(_yy<656)&(_xx<1180)).astype(np.float32)
+WMASK=cv2.GaussianBlur(WMASK,(9,9),0)
+_wy0,_wy1=545,665
+def water(im,t):
+    ys=_yy[_wy0:_wy1].astype(np.float32); xs=_xx[_wy0:_wy1].astype(np.float32)
+    g=np.sin(xs*0.045+np.sin(ys*0.21)*2.2-t*1.6)*np.sin(ys*0.55+t*0.9)
+    hl=np.clip(g,0,1)**6*70*WMASK[_wy0:_wy1]
+    reg=np.array(im.crop((0,_wy0,BG.width,_wy1))).astype(np.float32)
+    reg[...,:3]=np.minimum(255,reg[...,:3]+hl[...,None]*np.array([1,1,0.92]))
+    im.paste(Image.fromarray(reg.astype(np.uint8),'RGBA'),(0,_wy0))
+def _mkcloud(w,h,seed):
+    r=np.random.RandomState(seed); c=Image.new('L',(w,h),0); d=ImageDraw.Draw(c)
+    for i in range(7):
+        cx=r.randint(w*.15,w*.85); cy=r.randint(h*.45,h*.7); rx=r.randint(w//8,w//4); ry=r.randint(h//5,h//3)
+        d.ellipse((cx-rx,cy-ry,cx+rx,cy+ry),fill=255)
+    c=c.filter(ImageFilter.GaussianBlur(14)); cl=Image.new('RGBA',(w,h),(255,253,248,0)); cl.putalpha(c.point(lambda v:int(v*.42))); return cl
+CLOUDS=[(_mkcloud(260,90,3),430,12.0,0),(_mkcloud(200,70,7),395,9.0,700)]
+def clouds(im,t):
+    for c,y,spd,off in CLOUDS:
+        x=(off+t*spd)%(BG.width+400)-300
+        im.alpha_composite(c,(int(x),y))
+EFFECTS=[clouds,water,lantern]
 def render_wide_journey(t):
     t=t%J_T; im=BG.copy()
     for fx in EFFECTS: fx(im,t)
