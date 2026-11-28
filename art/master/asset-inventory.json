@@ -1321,6 +1321,1384 @@
     937
    ],
    "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_01.png",
+   "size": [
+    185,
+    207
+   ],
+   "pos_in_sheet": [
+    339,
+    9
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_02.png",
+   "size": [
+    164,
+    207
+   ],
+   "pos_in_sheet": [
+    583,
+    9
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_03.png",
+   "size": [
+    184,
+    207
+   ],
+   "pos_in_sheet": [
+    1261,
+    9
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_04.png",
+   "size": [
+    177,
+    207
+   ],
+   "pos_in_sheet": [
+    1024,
+    10
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_05.png",
+   "size": [
+    171,
+    206
+   ],
+   "pos_in_sheet": [
+    798,
+    11
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_06.png",
+   "size": [
+    170,
+    204
+   ],
+   "pos_in_sheet": [
+    97,
+    12
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_07.png",
+   "size": [
+    202,
+    213
+   ],
+   "pos_in_sheet": [
+    997,
+    248
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_08.png",
+   "size": [
+    210,
+    212
+   ],
+   "pos_in_sheet": [
+    1255,
+    248
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_09.png",
+   "size": [
+    184,
+    211
+   ],
+   "pos_in_sheet": [
+    304,
+    249
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_10.png",
+   "size": [
+    200,
+    209
+   ],
+   "pos_in_sheet": [
+    55,
+    251
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_11.png",
+   "size": [
+    177,
+    209
+   ],
+   "pos_in_sheet": [
+    542,
+    251
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_12.png",
+   "size": [
+    227,
+    204
+   ],
+   "pos_in_sheet": [
+    762,
+    256
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_13.png",
+   "size": [
+    45,
+    58
+   ],
+   "pos_in_sheet": [
+    472,
+    264
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_14.png",
+   "size": [
+    126,
+    169
+   ],
+   "pos_in_sheet": [
+    448,
+    503
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_15.png",
+   "size": [
+    125,
+    169
+   ],
+   "pos_in_sheet": [
+    1136,
+    503
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_16.png",
+   "size": [
+    125,
+    168
+   ],
+   "pos_in_sheet": [
+    103,
+    505
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_17.png",
+   "size": [
+    125,
+    168
+   ],
+   "pos_in_sheet": [
+    275,
+    505
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_18.png",
+   "size": [
+    129,
+    167
+   ],
+   "pos_in_sheet": [
+    621,
+    506
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_19.png",
+   "size": [
+    125,
+    167
+   ],
+   "pos_in_sheet": [
+    793,
+    506
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_20.png",
+   "size": [
+    126,
+    167
+   ],
+   "pos_in_sheet": [
+    964,
+    506
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_21.png",
+   "size": [
+    125,
+    167
+   ],
+   "pos_in_sheet": [
+    1307,
+    506
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_22.png",
+   "size": [
+    355,
+    116
+   ],
+   "pos_in_sheet": [
+    1146,
+    701
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_23.png",
+   "size": [
+    328,
+    111
+   ],
+   "pos_in_sheet": [
+    763,
+    703
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_24.png",
+   "size": [
+    307,
+    112
+   ],
+   "pos_in_sheet": [
+    50,
+    704
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_25.png",
+   "size": [
+    287,
+    82
+   ],
+   "pos_in_sheet": [
+    418,
+    705
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_26.png",
+   "size": [
+    122,
+    50
+   ],
+   "pos_in_sheet": [
+    590,
+    767
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_27.png",
+   "size": [
+    125,
+    31
+   ],
+   "pos_in_sheet": [
+    393,
+    784
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_28.png",
+   "size": [
+    191,
+    138
+   ],
+   "pos_in_sheet": [
+    430,
+    853
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_29.png",
+   "size": [
+    409,
+    131
+   ],
+   "pos_in_sheet": [
+    12,
+    864
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_30.png",
+   "size": [
+    290,
+    126
+   ],
+   "pos_in_sheet": [
+    986,
+    869
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_31.png",
+   "size": [
+    319,
+    124
+   ],
+   "pos_in_sheet": [
+    641,
+    870
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_1",
+   "file": "akari_air_1/akari_air_1_32.png",
+   "size": [
+    197,
+    120
+   ],
+   "pos_in_sheet": [
+    1316,
+    874
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_01.png",
+   "size": [
+    210,
+    262
+   ],
+   "pos_in_sheet": [
+    39,
+    13
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_02.png",
+   "size": [
+    226,
+    263
+   ],
+   "pos_in_sheet": [
+    293,
+    12
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_03.png",
+   "size": [
+    227,
+    263
+   ],
+   "pos_in_sheet": [
+    551,
+    12
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_04.png",
+   "size": [
+    214,
+    261
+   ],
+   "pos_in_sheet": [
+    799,
+    13
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_05.png",
+   "size": [
+    254,
+    262
+   ],
+   "pos_in_sheet": [
+    1061,
+    13
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_06.png",
+   "size": [
+    212,
+    255
+   ],
+   "pos_in_sheet": [
+    1304,
+    17
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_07.png",
+   "size": [
+    249,
+    275
+   ],
+   "pos_in_sheet": [
+    1279,
+    294
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_08.png",
+   "size": [
+    207,
+    271
+   ],
+   "pos_in_sheet": [
+    32,
+    295
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_09.png",
+   "size": [
+    222,
+    270
+   ],
+   "pos_in_sheet": [
+    282,
+    296
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_10.png",
+   "size": [
+    216,
+    265
+   ],
+   "pos_in_sheet": [
+    1042,
+    300
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_11.png",
+   "size": [
+    264,
+    258
+   ],
+   "pos_in_sheet": [
+    522,
+    305
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_12.png",
+   "size": [
+    276,
+    219
+   ],
+   "pos_in_sheet": [
+    768,
+    343
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_13.png",
+   "size": [
+    334,
+    135
+   ],
+   "pos_in_sheet": [
+    439,
+    594
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_14.png",
+   "size": [
+    386,
+    141
+   ],
+   "pos_in_sheet": [
+    13,
+    598
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_15.png",
+   "size": [
+    103,
+    41
+   ],
+   "pos_in_sheet": [
+    502,
+    599
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_16.png",
+   "size": [
+    338,
+    145
+   ],
+   "pos_in_sheet": [
+    1197,
+    602
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_17.png",
+   "size": [
+    362,
+    146
+   ],
+   "pos_in_sheet": [
+    814,
+    603
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_18.png",
+   "size": [
+    136,
+    56
+   ],
+   "pos_in_sheet": [
+    639,
+    695
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_19.png",
+   "size": [
+    92,
+    39
+   ],
+   "pos_in_sheet": [
+    524,
+    730
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_20.png",
+   "size": [
+    215,
+    237
+   ],
+   "pos_in_sheet": [
+    564,
+    774
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_21.png",
+   "size": [
+    565,
+    214
+   ],
+   "pos_in_sheet": [
+    6,
+    795
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_22.png",
+   "size": [
+    337,
+    206
+   ],
+   "pos_in_sheet": [
+    1190,
+    809
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_2",
+   "file": "akari_air_2/akari_air_2_23.png",
+   "size": [
+    378,
+    174
+   ],
+   "pos_in_sheet": [
+    801,
+    829
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_01.png",
+   "size": [
+    208,
+    247
+   ],
+   "pos_in_sheet": [
+    42,
+    5
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_02.png",
+   "size": [
+    241,
+    248
+   ],
+   "pos_in_sheet": [
+    774,
+    6
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_03.png",
+   "size": [
+    213,
+    244
+   ],
+   "pos_in_sheet": [
+    1029,
+    10
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_04.png",
+   "size": [
+    226,
+    239
+   ],
+   "pos_in_sheet": [
+    291,
+    14
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_05.png",
+   "size": [
+    191,
+    239
+   ],
+   "pos_in_sheet": [
+    548,
+    14
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_06.png",
+   "size": [
+    210,
+    240
+   ],
+   "pos_in_sheet": [
+    1269,
+    14
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_07.png",
+   "size": [
+    200,
+    231
+   ],
+   "pos_in_sheet": [
+    18,
+    304
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_08.png",
+   "size": [
+    222,
+    230
+   ],
+   "pos_in_sheet": [
+    500,
+    307
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_09.png",
+   "size": [
+    207,
+    219
+   ],
+   "pos_in_sheet": [
+    758,
+    308
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_10.png",
+   "size": [
+    215,
+    215
+   ],
+   "pos_in_sheet": [
+    1003,
+    309
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_11.png",
+   "size": [
+    196,
+    220
+   ],
+   "pos_in_sheet": [
+    271,
+    317
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_12.png",
+   "size": [
+    282,
+    216
+   ],
+   "pos_in_sheet": [
+    1242,
+    321
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_13.png",
+   "size": [
+    324,
+    117
+   ],
+   "pos_in_sheet": [
+    14,
+    596
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_14.png",
+   "size": [
+    267,
+    120
+   ],
+   "pos_in_sheet": [
+    667,
+    606
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_15.png",
+   "size": [
+    267,
+    110
+   ],
+   "pos_in_sheet": [
+    1255,
+    608
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_16.png",
+   "size": [
+    277,
+    108
+   ],
+   "pos_in_sheet": [
+    367,
+    609
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_17.png",
+   "size": [
+    278,
+    111
+   ],
+   "pos_in_sheet": [
+    962,
+    609
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_21.png",
+   "size": [
+    227,
+    195
+   ],
+   "pos_in_sheet": [
+    525,
+    782
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_22.png",
+   "size": [
+    499,
+    151
+   ],
+   "pos_in_sheet": [
+    12,
+    811
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_23.png",
+   "size": [
+    358,
+    148
+   ],
+   "pos_in_sheet": [
+    785,
+    817
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_24.png",
+   "size": [
+    323,
+    125
+   ],
+   "pos_in_sheet": [
+    1188,
+    832
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_3",
+   "file": "akari_air_3/akari_air_3_25.png",
+   "size": [
+    83,
+    39
+   ],
+   "pos_in_sheet": [
+    415,
+    851
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_01.png",
+   "size": [
+    41,
+    56
+   ],
+   "pos_in_sheet": [
+    1004,
+    8
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_02.png",
+   "size": [
+    208,
+    257
+   ],
+   "pos_in_sheet": [
+    62,
+    12
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_03.png",
+   "size": [
+    231,
+    257
+   ],
+   "pos_in_sheet": [
+    592,
+    14
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_04.png",
+   "size": [
+    225,
+    255
+   ],
+   "pos_in_sheet": [
+    344,
+    15
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_05.png",
+   "size": [
+    201,
+    255
+   ],
+   "pos_in_sheet": [
+    1059,
+    15
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_06.png",
+   "size": [
+    195,
+    253
+   ],
+   "pos_in_sheet": [
+    838,
+    17
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_07.png",
+   "size": [
+    223,
+    251
+   ],
+   "pos_in_sheet": [
+    1307,
+    17
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_08.png",
+   "size": [
+    48,
+    45
+   ],
+   "pos_in_sheet": [
+    1244,
+    34
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_09.png",
+   "size": [
+    192,
+    256
+   ],
+   "pos_in_sheet": [
+    56,
+    291
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_10.png",
+   "size": [
+    200,
+    251
+   ],
+   "pos_in_sheet": [
+    313,
+    296
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_11.png",
+   "size": [
+    229,
+    248
+   ],
+   "pos_in_sheet": [
+    558,
+    300
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_12.png",
+   "size": [
+    253,
+    245
+   ],
+   "pos_in_sheet": [
+    1282,
+    301
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_13.png",
+   "size": [
+    189,
+    246
+   ],
+   "pos_in_sheet": [
+    1059,
+    304
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_14.png",
+   "size": [
+    207,
+    243
+   ],
+   "pos_in_sheet": [
+    807,
+    306
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_15.png",
+   "size": [
+    61,
+    39
+   ],
+   "pos_in_sheet": [
+    280,
+    408
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_16.png",
+   "size": [
+    69,
+    55
+   ],
+   "pos_in_sheet": [
+    272,
+    464
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_17.png",
+   "size": [
+    314,
+    162
+   ],
+   "pos_in_sheet": [
+    426,
+    576
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_18.png",
+   "size": [
+    381,
+    167
+   ],
+   "pos_in_sheet": [
+    14,
+    579
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_19.png",
+   "size": [
+    344,
+    119
+   ],
+   "pos_in_sheet": [
+    1174,
+    581
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_20.png",
+   "size": [
+    326,
+    107
+   ],
+   "pos_in_sheet": [
+    777,
+    582
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_21.png",
+   "size": [
+    390,
+    76
+   ],
+   "pos_in_sheet": [
+    1132,
+    673
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_22.png",
+   "size": [
+    93,
+    35
+   ],
+   "pos_in_sheet": [
+    617,
+    677
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_23.png",
+   "size": [
+    176,
+    64
+   ],
+   "pos_in_sheet": [
+    775,
+    680
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_24.png",
+   "size": [
+    121,
+    45
+   ],
+   "pos_in_sheet": [
+    974,
+    681
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_25.png",
+   "size": [
+    170,
+    243
+   ],
+   "pos_in_sheet": [
+    499,
+    752
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_26.png",
+   "size": [
+    350,
+    192
+   ],
+   "pos_in_sheet": [
+    1008,
+    806
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_27.png",
+   "size": [
+    162,
+    188
+   ],
+   "pos_in_sheet": [
+    1367,
+    809
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_28.png",
+   "size": [
+    478,
+    182
+   ],
+   "pos_in_sheet": [
+    5,
+    819
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_4",
+   "file": "akari_air_4/akari_air_4_29.png",
+   "size": [
+    300,
+    180
+   ],
+   "pos_in_sheet": [
+    675,
+    821
+   ],
+   "usage": "Akari poses, airplane views, airport buildings & signage"
   }
  ],
  "akari_hd_walk": {
