@@ -3,7 +3,7 @@ import cv2, numpy as np
 """Composes the loading screen from the current production assets and renders preview videos. Re-run after every new animation."""
 from PIL import Image, ImageDraw, ImageFont; import numpy as np, subprocess, os, glob, json, sys
 ART='/home/claude/akariatlas.github.io/art/loading'
-BG=Image.open(f'{ART}/loading_bg_1536x1024.png').convert('RGBA')
+BG=Image.open(f'{ART}/layers/base.png').convert('RGBA')   # rebuilt from HD library layers (tools/build_bg.py)
 F=lambda n,s: ImageFont.truetype(f'/home/claude/fonts/{n}',s)
 TEAL=(40,84,107); TXT=(52,59,59); MUT=(107,112,108)
 def frames(paths): return [Image.open(p).convert('RGBA') for p in sorted(glob.glob(paths))]
@@ -27,15 +27,15 @@ def text_layer(t):
     ctext('Your world, one journey at a time.',322,F('Quicksand-400.ttf',36),TXT)
     steps=['Loading places','Syncing transit','Updating weather','Getting ready']
     k=min(3,int(t/1.2)%5) if t<6 else 3
-    ctext(steps[k]+'…',742,F('Quicksand-600.ttf',34),TXT)
+    ctext(steps[k]+'…',830,F('Quicksand-600.ttf',34),TXT)
     # real-state pills (illustrative timing in the preview only)
     x0=BG.width/2-330
     for i,s in enumerate(steps):
         done=i<k; cur=i==k; cx=x0+i*220
-        d.rounded_rectangle([cx-95,800,cx+95,842],21,fill=(247,242,232,230) if not done else (156,175,136,235),outline=(40,84,107,180) if cur else (200,190,170,200),width=2)
+        d.rounded_rectangle([cx-95,885,cx+95,927],21,fill=(247,242,232,230) if not done else (156,175,136,235),outline=(40,84,107,180) if cur else (200,190,170,200),width=2)
         lab=s; f=F('Quicksand-600.ttf',20); w=d.textlength(lab,font=f)+(24 if done else 0); x=cx-w/2
-        if done: d.text((x,808),'✓',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',20),fill=(255,255,255)); x+=24
-        d.text((x,810),lab,font=f,fill=TEAL if not done else (255,255,255))
+        if done: d.text((x,893),'✓',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',20),fill=(255,255,255)); x+=24
+        d.text((x,895),lab,font=f,fill=TEAL if not done else (255,255,255))
     return L
 import math, random
 PET=[Image.open(p).convert('RGBA') for p in sorted(glob.glob(f'{ART}/env/petal_*.png'))]
@@ -50,7 +50,7 @@ def petals(im,t):
         if y>1024 or x>1536: continue
         g=PET[p['i']].resize((max(4,round(PET[p['i']].width*p['sc'])),max(4,round(PET[p['i']].height*p['sc']))),Image.LANCZOS).rotate(p['rot']+p['rs']*u*LOOP,expand=True,resample=Image.BICUBIC)
         a=g.getchannel('A').point(lambda v:int(v*0.92)); g.putalpha(a); im.alpha_composite(g,(round(x),round(y)))
-LANT=(1246,366)
+LANT=(1080,516)
 _yy,_xx=np.mgrid[0:1024,0:1536]; _d=np.sqrt((_xx-LANT[0])**2+((_yy-LANT[1])*1.1)**2)
 GLOW=np.clip(1-_d/150,0,1)**2
 def lantern(im,t):
@@ -156,6 +156,8 @@ def render_wide_journey(t):
     global WAVE
     t=t%W_T; im=BG.copy()
     for fx in EFFECTS: fx(im,t)
+    sway_layer(im,t,('branch','bloom'))
+    route(im,t,akari_x(t))
     for n,fr,ms,(cx,gy),h,lk in LAYERS:
         if n in ('dog','akari'): continue
         S=SC[n]; k=int(t*1000/ms); f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
@@ -189,7 +191,7 @@ TL=[(0.0,2.2,'walk',None,1),(2.2,4.6,'cycle',['map_walk_a','map_walk_h','map_wal
     (9.8,11.2,'walk',None,1),(11.2,11.8,'pose','celebrate',0),(11.8,12.3,'pose','cheer_both',0),(12.3,12.8,'pose','arms_open',0),
     (12.8,14.4,'cycle',['happy_stand_a','straps_stand_c','happy_stand_b','straps_stand_d'],0),(14.4,15.1,'walk',None,1),
     (15.1,18.5,'sit','sit_bench',0)]
-J_T=18.5; X0=-160; X1=1330
+J_T=18.5; X0=-160; X1=1296
 MOVE=sum(e-s_ for s_,e,k,a,m in TL if m)
 def akari_x(t):
     d=0
@@ -204,16 +206,41 @@ def akari_frame(t):
             if k=='sit': return pose_img(a,280),'sit'
             per=0.22 if m else 0.55; return pose_img(a[int((t-s_)/per)%len(a)]),m
     return pose_img('idle_hold_straps_a'),0
-SEAT_Y=628; CAT_X=1462
+
+# ---------- swaying plants (separate HD layers) ----------
+_LJ=json.load(open(f'{ART}/layers/layers.json'))
+SWAY=[]
+for d in _LJ['sway']:
+    im=np.array(Image.open(f"{ART}/layers/sway_{d['name']}.png").convert('RGBA')); h,w=im.shape[:2]
+    gy,gx=np.mgrid[0:h,0:w].astype(np.float32)
+    a=d['anchor']; wgt=(gx/w)**1.6 if a=='left' else ((w-gx)/w)**1.6 if a=='right' else ((h-gy)/h)**1.6
+    SWAY.append((d['name'],im,gx,gy,wgt,tuple(d['pos']),a))
+def sway_layer(im,t,names):
+    for n,arr,gx,gy,wgt,(x,y),a in SWAY:
+        if n not in names: continue
+        ph={'branch':0,'bloom':1.7,'hydrangea':.6,'foliage':2.3}[n]
+        amp=5 if a in('left','right') else 4
+        dx=amp*wgt*np.sin(2*math.pi*t/4.2+ph+gy*0.006); dy=(amp*.6*wgt*np.sin(2*math.pi*t/4.2+ph+1.2)) if a!='bottom' else 0*gx
+        o=cv2.remap(arr,gx-dx,(gy-dy).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+        c=Image.fromarray(o,'RGBA'); L=Image.new('RGBA',im.size); L.paste(c,(x,y),c); im.alpha_composite(L)
+# ---------- dotted route along the promenade ----------
+def route(im,t,ax):
+    L=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(L)
+    for x in range(20,int(X1)+1,34):
+        y=GROUND+22+6*math.sin(x/170)
+        walked=x<ax-40
+        d.ellipse((x-7,y-4,x+7,y+4),fill=(233,139,115,235) if walked else (247,242,232,200),outline=(201,104,84,255) if walked else (233,139,115,160),width=2)
+    im.alpha_composite(L)
+SEAT_Y=639; CAT_X=1442
 def _cat(g,h=78): return [ (lambda w:w.resize((round(w.width*h/w.height),h),Image.LANCZOS))(Image.open(f).convert('RGBA')) for f in sorted(glob.glob(g))]
 CAT_SL=_cat(f'{ART}/cat/cat_sleep_0*.png'); CAT_TW=_cat(f'{ART}/cat/cat_eartwitch_0*.png')
 
 # ---------- water shimmer + drifting clouds ----------
 _bgA=np.array(BG.convert('RGB')).astype(np.int16)
 _yy,_xx=np.mgrid[0:BG.height,0:BG.width]
-WMASK=((_bgA[...,2]>_bgA[...,0]+25)&(_yy>552)&(_yy<656)&(_xx<1180)).astype(np.float32)
+WMASK=((_bgA[...,2]>_bgA[...,0]+25)&(_yy>568)&(_yy<640)&(_xx<960)).astype(np.float32)
 WMASK=cv2.GaussianBlur(WMASK,(9,9),0)
-_wy0,_wy1=545,665
+_wy0,_wy1=560,648
 def water(im,t):
     ys=_yy[_wy0:_wy1].astype(np.float32); xs=_xx[_wy0:_wy1].astype(np.float32)
     g=np.sin(xs*0.045+np.sin(ys*0.21)*2.2-t*1.6)*np.sin(ys*0.55+t*0.9)
@@ -227,7 +254,7 @@ def _mkcloud(w,h,seed):
         cx=r.randint(w*.15,w*.85); cy=r.randint(h*.45,h*.7); rx=r.randint(w//8,w//4); ry=r.randint(h//5,h//3)
         d.ellipse((cx-rx,cy-ry,cx+rx,cy+ry),fill=255)
     c=c.filter(ImageFilter.GaussianBlur(14)); cl=Image.new('RGBA',(w,h),(255,253,248,0)); cl.putalpha(c.point(lambda v:int(v*.42))); return cl
-CLOUDS=[(_mkcloud(260,90,3),430,12.0,0),(_mkcloud(200,70,7),395,9.0,700)]
+CLOUDS=[(_mkcloud(260,90,3),300,12.0,0),(_mkcloud(200,70,7),250,9.0,700)]
 def clouds(im,t):
     for c,y,spd,off in CLOUDS:
         x=(off+t*spd)%(BG.width+400)-300
@@ -236,6 +263,8 @@ EFFECTS=[clouds,water,lantern]
 def render_wide_journey(t):
     t=t%J_T; im=BG.copy()
     for fx in EFFECTS: fx(im,t)
+    sway_layer(im,t,('branch','bloom'))
+    route(im,t,akari_x(t))
     for n,fr,ms,(cx,gy),h,lk in LAYERS:
         if n in ('dog','akari'): continue
         S=SC[n]; k=int(t*1000/ms); f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
@@ -248,12 +277,12 @@ def render_wide_journey(t):
         D=SC['dog_wag']; df=D[int(t*1000/110)%len(D)]
         im.alpha_composite(df,(round(ax-200-df.width/2),round(GROUND+4-df.height)))
         im.alpha_composite(f,(round(ax-f.width/2),round(SEAT_Y-0.79*f.height)))
-        petals(im,t); im.alpha_composite(text_layer(min(t,6))); return im.convert('RGB')
+        sway_layer(im,t,('hydrangea','foliage')); petals(im,t); im.alpha_composite(text_layer(min(t,6))); return im.convert('RGB')
     bob=0 if moving else 0
     D=SC['dog'] if moving else SC['dog_wag']; df=D[int(t*1000/110)%len(D)]
     im.alpha_composite(df,(round(ax-200-df.width/2),round(GROUND+4-df.height)))
     im.alpha_composite(f,(round(ax-f.width/2),round(GROUND-f.height+bob)))
-    petals(im,t); im.alpha_composite(text_layer(min(t,6)))
+    sway_layer(im,t,('hydrangea','foliage')); petals(im,t); im.alpha_composite(text_layer(min(t,6)))
     return im.convert('RGB')
 def video_wide_journey(out,size=(1152,768),fps=25):
     for f in glob.glob('tmp/*.png'): os.remove(f)
