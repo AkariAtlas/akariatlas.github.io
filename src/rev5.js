@@ -114,3 +114,51 @@ input[type=checkbox]{accent-color:#9CAF88;width:20px;height:20px}
 .tabHint button:after{content:"✕";font:700 16px Quicksand,sans-serif;color:#5f6460}
 @media (prefers-reduced-motion:reduce){.r5ak,.r5say.pop{animation:none}}
 `; document.head.appendChild(st) })();
+
+/* ---- Akari, the reactive mascot (header). She reacts to what the user does; she never shows data or claims status.
+   tab → home pose · scrolling → walks (HD walk cycle) · idle 25 s → rests / writes in her journal · saved/added → jumps ·
+   offline/error → thinking · photo/scan → camera · back online → excited · tap her → she cheers.
+   Sticker poses (≈290 px art) are shown ≤ 96 px tall on phones and ≤ 120 px on desktop so they stay sharp on 3× screens. */
+const R5R = '/art/ui/react/';
+const R5HOME = { today: ['hello', 'Ready for today?'], plan: ['map', 'Let’s plan an adventure!'], explore: ['point', 'Ooh, what’s over there?'], money: ['phone', 'Checking our budget!'], docs: ['smile', 'Everything’s packed?'] };
+const R5REACT = { save: ['jump', 'Yay, saved!'], add: ['excited', 'Added!'], think: ['thinking', 'Hmm… no signal?'], cam: ['camera', 'Say cheese!'], online: ['excited', 'Back online!'], tap: ['wave', 'Hi there!'], tap2: ['jump', 'Wheee!'], tap3: ['excited', 'Let’s explore!'], rest: ['rest', 'Taking a little break…'], journal: ['journal', 'Writing in my journal…'], wake: ['excited', 'Oh! Let’s go!'] };
+const R5M = { state: 'home', until: 0, idleT: 0, scrollT: 0, walking: false };
+function r5Show(pose, say) { const im = document.querySelector('.r5ak'), sb = document.querySelector('.r5say'), wk = document.querySelector('.r5walk'); if (!im) return;
+  if (wk) wk.hidden = true; im.hidden = false; const src = R5R + pose + '.webp';
+  if (!im.src.endsWith(src)) { im.classList.remove('hop'); void im.offsetWidth; im.src = src; im.classList.add('hop') }
+  if (sb && say != null && sb.textContent !== say) { sb.textContent = say; sb.classList.remove('pop'); void sb.offsetWidth; sb.classList.add('pop') } }
+function r5Home() { R5M.state = 'home'; const [p, s] = R5HOME[r5Tab()] || R5HOME.today; r5Show(p, s) }
+function r5React(k, ms = 1800) { const r = R5REACT[k]; if (!r) return; if (R5M.walking) { R5M.walking = false; const wk = document.querySelector('.r5walk'); if (wk) wk.hidden = true } R5M.state = k; R5M.until = Date.now() + ms; r5Show(r[0], r[1]); clearTimeout(R5M.rt); R5M.rt = setTimeout(() => { if (Date.now() >= R5M.until) r5Home() }, ms) }
+r5Akari = r5Home;
+function r5Walk(on) { const im = document.querySelector('.r5ak'), wk = document.querySelector('.r5walk'); if (!im || !wk || R5RM) return;
+  wk.hidden = !on; im.hidden = on; R5M.walking = on; if (on) { R5M.state = 'walk'; const sb = document.querySelector('.r5say'); if (sb) sb.textContent = 'Off we go!' } else r5Home() }
+const R5RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// add the walk sprite next to the pose image once the header exists
+setInterval(() => { const w = document.querySelector('.r5akw'); if (w && !w.querySelector('.r5walk')) { w.insertAdjacentHTML('beforeend', '<div class="r5walk" hidden aria-hidden="true"></div>');
+  const im = w.querySelector('.r5ak'); im.setAttribute('role', 'button'); im.setAttribute('aria-label', 'Akari'); im.tabIndex = 0; im.style.pointerEvents = 'auto';
+  const tap = () => r5React(['tap', 'tap2', 'tap3'][Math.floor(Math.random() * 3)], 1400); im.onclick = tap; im.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') tap() }; r5Home() } }, 800);
+// scrolling = walking; stop = home pose
+addEventListener('scroll', () => { r5Idle(); if (!R5M.walking && Date.now() > R5M.until) r5Walk(true); clearTimeout(R5M.scrollT); R5M.scrollT = setTimeout(() => R5M.walking && r5Walk(false), 450) }, { passive: true });
+// idle → rest (journal on Plan); any input wakes her
+function r5Idle() { if (R5M.state === 'rest' || R5M.state === 'journal') r5React('wake', 1200); clearTimeout(R5M.idleT); R5M.idleT = setTimeout(() => { R5M.state = r5Tab() === 'plan' ? 'journal' : 'rest'; const r = R5REACT[R5M.state]; r5Show(r[0], r[1]) }, 25000) }
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, r5Idle, { passive: true })); r5Idle();
+document.addEventListener('click', e => { if (e.target.closest('nav button')) setTimeout(r5Home, 40) });
+// reactions to what the app already says (toasts) — wording-based, read-only
+(function () { const t0 = window.toast; if (typeof t0 !== 'function') return;
+  window.toast = toast = function (m) { const s = String(m || '').toLowerCase();
+    if (/offline|unavailable|failed|error|couldn|can.t|no signal|needs internet/.test(s)) r5React('think', 2600);
+    else if (/photo|scan|camera|receipt/.test(s)) r5React('cam');
+    else if (/saved|logged|added|imported|done|copied|✓|booked/.test(s)) r5React(/added|imported/.test(s) ? 'add' : 'save');
+    return t0.apply(this, arguments) } })();
+addEventListener('offline', () => r5React('think', 3200)); addEventListener('online', () => r5React('online'));
+(function () { const st = document.createElement('style'); st.textContent = `
+.r5ak{max-height:96px!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (min-width:900px){.r5ak{max-height:120px!important}}
+.r5ak.hop{animation:r5hop .5s cubic-bezier(.3,1.7,.5,1),r5bob 3.2s .5s ease-in-out infinite}@keyframes r5hop{from{transform:translateY(10px) scale(.9)}}
+.r5walk{height:96px;width:calc(96px * 232 / 330);background:url(/art/loading/web/akari_walk.webp) 0 0/calc(96px * 232 / 330 * 8) 96px no-repeat;animation:r5wf .88s steps(8) infinite}
+@media (min-width:900px){.r5walk{height:120px;width:calc(120px * 232 / 330);background-size:calc(120px * 232 / 330 * 8) 120px}@keyframes r5wf{to{background-position:calc(-120px * 232 / 330 * 8) 0}}}
+@keyframes r5wf{to{background-position:calc(-96px * 232 / 330 * 8) 0}}
+@media (max-width:420px){.r5say{display:block!important;font-size:12px;max-width:44vw;white-space:normal;margin-top:4%}}
+.r5akw{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.r5ak.hop,.r5walk{animation:none!important}}
+`; document.head.appendChild(st) })();
