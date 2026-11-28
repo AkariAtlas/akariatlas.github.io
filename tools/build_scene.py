@@ -185,8 +185,9 @@ def pose_img(n,h=330):
 TL=[(0.0,2.2,'walk',None,1),(2.2,4.6,'cycle',['map_walk_a','map_walk_h','map_walk_b','map_walk_i','map_walk_c','map_walk_d','map_walk_e'],1),(4.6,5.3,'pose','map_stand',0),
     (5.3,6.8,'walk',None,1),(6.8,7.5,'pose','wave',0),(7.5,9.2,'cycle',['cheer_walk','cheer_hop','cheer_skip'],1),(9.2,9.8,'pose','cheer_jump',0),
     (9.8,11.2,'walk',None,1),(11.2,11.8,'pose','celebrate',0),(11.8,12.3,'pose','cheer_both',0),(12.3,12.8,'pose','arms_open',0),
-    (12.8,15.0,'cycle',['happy_stand_a','straps_stand_c','happy_stand_b','straps_stand_d','idle_hold_straps_a','idle_hold_straps_b'],0)]
-J_T=15.0; X0=-160; X1=1180
+    (12.8,14.4,'cycle',['happy_stand_a','straps_stand_c','happy_stand_b','straps_stand_d'],0),(14.4,15.1,'walk',None,1),
+    (15.1,18.5,'sit','sit_bench',0)]
+J_T=18.5; X0=-160; X1=1330
 MOVE=sum(e-s_ for s_,e,k,a,m in TL if m)
 def akari_x(t):
     d=0
@@ -198,8 +199,12 @@ def akari_frame(t):
         if s_<=t<e:
             if k=='walk': S=SC['akari']; return S[int(t*1000/110)%len(S)],m
             if k=='pose': return pose_img(a),m
+            if k=='sit': return pose_img(a,280),'sit'
             per=0.22 if m else 0.55; return pose_img(a[int((t-s_)/per)%len(a)]),m
     return pose_img('idle_hold_straps_a'),0
+SEAT_Y=628; CAT_X=1462
+def _cat(g,h=78): return [ (lambda w:w.resize((round(w.width*h/w.height),h),Image.LANCZOS))(Image.open(f).convert('RGBA')) for f in sorted(glob.glob(g))]
+CAT_SL=_cat(f'{ART}/cat/cat_sleep_0*.png'); CAT_TW=_cat(f'{ART}/cat/cat_eartwitch_0*.png')
 def render_wide_journey(t):
     t=t%J_T; im=BG.copy()
     for fx in EFFECTS: fx(im,t)
@@ -207,7 +212,15 @@ def render_wide_journey(t):
         if n in ('dog','akari'): continue
         S=SC[n]; k=int(t*1000/ms); f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
         im.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
+    # cat napping on the bench; ear twitch once Akari sits beside it
+    CF=CAT_TW if akari_frame(t)[1]=='sit' else CAT_SL; cf=CF[int(t*1000/(260 if CF is CAT_TW else 600))%len(CF)]
+    im.alpha_composite(cf,(round(CAT_X-cf.width/2),round(SEAT_Y-cf.height+6)))
     ax=akari_x(t); f,moving=akari_frame(t)
+    if moving=='sit':
+        D=SC['dog_wag']; df=D[int(t*1000/110)%len(D)]
+        im.alpha_composite(df,(round(ax-200-df.width/2),round(GROUND+4-df.height)))
+        im.alpha_composite(f,(round(ax-f.width/2),round(SEAT_Y-0.79*f.height)))
+        petals(im,t); im.alpha_composite(text_layer(min(t,6))); return im.convert('RGB')
     bob=0 if moving else 0
     D=SC['dog'] if moving else SC['dog_wag']; df=D[int(t*1000/110)%len(D)]
     im.alpha_composite(df,(round(ax-200-df.width/2),round(GROUND+4-df.height)))
