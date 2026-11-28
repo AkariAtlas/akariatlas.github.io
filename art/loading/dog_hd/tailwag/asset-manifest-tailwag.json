@@ -1,0 +1,43 @@
+{
+ "source": "ref_dog.png (canonical HD shiba)",
+ "tailwag": {
+  "count": 4,
+  "order": [
+   "01 neutral",
+   "02 tail swings toward the back, hips and head follow",
+   "03 neutral",
+   "04 tail swings the other way"
+  ],
+  "timing": {
+   "frame_ms": 120,
+   "cycle_ms": 480,
+   "loop": true
+  },
+  "canvas": "same 1291x1047 HD canvas and ground line as the walk; 512 and 256 versions",
+  "stance": "legs eased toward standing",
+  "qa": {
+   "hd_frame": [
+    1291,
+    1047
+   ],
+   "feet_bottom_row": [
+    1033,
+    1030,
+    1033,
+    1036
+   ],
+   "clipped_edge_px": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "stray_islands": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
