@@ -10,7 +10,7 @@ function r5Explore() { const v = $('v-explore'); if (!v) return;
   // a place to start from: the stay (no weather announcement, no voice)
   try { if (!curPlace && trip()?.base?.lat) { const b = trip().base; curPlace = { name: b.name || 'Your stay', lat: b.lat, lon: b.lon, sub: 'Your stay' }; showPlace() } } catch (e) { }
   // sticker categories (art added to the existing buttons)
-  document.querySelectorAll('#nearCats>button').forEach(b => { if (b.dataset.r5) return; const k = (b.getAttribute('onclick') || '').match(/nearCat='(\w+)'/)?.[1]; if (!k || !R5CAT[k]) return;
+  document.querySelectorAll('#nearCats>button').forEach(b => { if (b.querySelector('.r5ci')) return; const k = b.dataset.k || (b.getAttribute('onclick') || '').match(/nearCat='(\w+)'/)?.[1]; if (!k || !R5CAT[k]) return;
     b.dataset.r5 = 1; const ic = b.querySelector('.ci'); const img = `<img class="r5ci" src="/art/objects/png/${R5CAT[k]}@2x.png" alt="">`; if (ic) ic.innerHTML = img; else b.insertAdjacentHTML('afterbegin', img) });
   // fold the long helper paragraph into one line
   const ph = $('placeHead')?.querySelector('p.muted'); if (ph && !ph.dataset.r5) { ph.dataset.r5 = 1; ph.classList.add('r5one'); ph.title = ph.textContent }

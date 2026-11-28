@@ -226,3 +226,8 @@ setInterval(() => { const hd = document.querySelector('.r5hd'); if (hd && !hd.qu
 @keyframes r5wfx{from{background-position:0 0}to{background-position:calc(var(--ww) * -8) 0}}
 @media (prefers-reduced-motion:reduce){.r5walk{animation:none!important}}
 `; document.head.appendChild(st) })();
+
+/* Translator: one tap from the header button row instead of a floating button over content (same action, forwarded) */
+setInterval(() => { const tb = document.querySelector('.scene .topbtns'), f = $('talkFab'); if (!tb || !f || $('r5talk')) return;
+  tb.insertAdjacentHTML('afterbegin', '<button id="r5talk" title="Live translator" aria-label="Live translator">🗣️</button>'); $('r5talk').onclick = () => f.click(); f.classList.add('r5hide') }, 900);
+(function () { const st = document.createElement('style'); st.textContent = '#talkFab.r5hide{display:none!important}'; document.head.appendChild(st) })();
