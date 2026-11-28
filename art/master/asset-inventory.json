@@ -2699,6 +2699,292 @@
     821
    ],
    "usage": "Akari poses, airplane views, airport buildings & signage"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_01.png",
+   "size": [
+    246,
+    278
+   ],
+   "pos_in_sheet": [
+    784,
+    3
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_02.png",
+   "size": [
+    231,
+    276
+   ],
+   "pos_in_sheet": [
+    26,
+    4
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_03.png",
+   "size": [
+    229,
+    273
+   ],
+   "pos_in_sheet": [
+    1029,
+    8
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_04.png",
+   "size": [
+    246,
+    269
+   ],
+   "pos_in_sheet": [
+    278,
+    11
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_05.png",
+   "size": [
+    210,
+    269
+   ],
+   "pos_in_sheet": [
+    547,
+    11
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_06.png",
+   "size": [
+    228,
+    269
+   ],
+   "pos_in_sheet": [
+    1274,
+    14
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_07.png",
+   "size": [
+    229,
+    255
+   ],
+   "pos_in_sheet": [
+    741,
+    299
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_08.png",
+   "size": [
+    236,
+    254
+   ],
+   "pos_in_sheet": [
+    16,
+    300
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_09.png",
+   "size": [
+    241,
+    254
+   ],
+   "pos_in_sheet": [
+    490,
+    300
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_10.png",
+   "size": [
+    237,
+    256
+   ],
+   "pos_in_sheet": [
+    994,
+    300
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_11.png",
+   "size": [
+    233,
+    248
+   ],
+   "pos_in_sheet": [
+    259,
+    303
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_12.png",
+   "size": [
+    298,
+    247
+   ],
+   "pos_in_sheet": [
+    1233,
+    308
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_13.png",
+   "size": [
+    283,
+    163
+   ],
+   "pos_in_sheet": [
+    1244,
+    575
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_14.png",
+   "size": [
+    298,
+    161
+   ],
+   "pos_in_sheet": [
+    935,
+    576
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_15.png",
+   "size": [
+    327,
+    170
+   ],
+   "pos_in_sheet": [
+    6,
+    578
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_16.png",
+   "size": [
+    301,
+    163
+   ],
+   "pos_in_sheet": [
+    346,
+    581
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_17.png",
+   "size": [
+    279,
+    152
+   ],
+   "pos_in_sheet": [
+    645,
+    588
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_18.png",
+   "size": [
+    242,
+    259
+   ],
+   "pos_in_sheet": [
+    515,
+    745
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_19.png",
+   "size": [
+    517,
+    219
+   ],
+   "pos_in_sheet": [
+    4,
+    785
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_20.png",
+   "size": [
+    394,
+    210
+   ],
+   "pos_in_sheet": [
+    769,
+    793
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_air_5",
+   "file": "akari_air_5/akari_air_5_21.png",
+   "size": [
+    348,
+    182
+   ],
+   "pos_in_sheet": [
+    1184,
+    821
+   ],
+   "usage": "Akari poses, airplane views, airport (text-free signs)"
+  },
+  {
+   "sheet": "akari_map_walk",
+   "file": "akari_map_walk/akari_map_walk_01.png",
+   "size": [
+    851,
+    1012
+   ],
+   "pos_in_sheet": [
+    327,
+    5
+   ],
+   "usage": "HD Akari walking with map (851x1012)"
   }
  ],
  "akari_hd_walk": {
