@@ -1129,6 +1129,198 @@
     643
    ],
    "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/torii_gate.png",
+   "size": [
+    758,
+    480
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/stone_lantern.png",
+   "size": [
+    247,
+    415
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/pagoda.png",
+   "size": [
+    306,
+    412
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/post_lantern.png",
+   "size": [
+    215,
+    358
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/koinobori.png",
+   "size": [
+    248,
+    290
+   ],
+   "pos_in_sheet": [
+    980,
+    439
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/wagasa_umbrella.png",
+   "size": [
+    283,
+    292
+   ],
+   "pos_in_sheet": [
+    1240,
+    448
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/kitsune_statue.png",
+   "size": [
+    191,
+    280
+   ],
+   "pos_in_sheet": [
+    769,
+    456
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/red_arched_bridge.png",
+   "size": [
+    505,
+    214
+   ],
+   "pos_in_sheet": [
+    9,
+    500
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/ema_plaque.png",
+   "size": [
+    222,
+    207
+   ],
+   "pos_in_sheet": [
+    528,
+    500
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/sakura_sprig.png",
+   "size": [
+    299,
+    265
+   ],
+   "pos_in_sheet": [
+    1227,
+    718
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/tsukubai_fountain.png",
+   "size": [
+    327,
+    268
+   ],
+   "pos_in_sheet": [
+    10,
+    724
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/suitcase_camera_map.png",
+   "size": [
+    472,
+    258
+   ],
+   "pos_in_sheet": [
+    333,
+    728
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/bento_box.png",
+   "size": [
+    260,
+    210
+   ],
+   "pos_in_sheet": [
+    816,
+    760
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/green_tea.png",
+   "size": [
+    159,
+    158
+   ],
+   "pos_in_sheet": [
+    1069,
+    803
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/petal_a.png",
+   "size": [
+    49,
+    44
+   ],
+   "pos_in_sheet": [
+    1451,
+    926
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
+  },
+  {
+   "sheet": "travel_deco",
+   "file": "travel_deco/petal_b.png",
+   "size": [
+    56,
+    42
+   ],
+   "pos_in_sheet": [
+    1240,
+    937
+   ],
+   "usage": "Japanese travel decor: shrine/destination cards, empty states, Docs/Wallet"
   }
  ],
  "akari_hd_walk": {
