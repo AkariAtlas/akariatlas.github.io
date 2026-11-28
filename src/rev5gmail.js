@@ -22,9 +22,15 @@ function r5GmRender() { const c = $('r5gm'); if (!c) return; const live = GMS.to
    <p class="muted" style="font-size:13px;margin:10px 0 0">Akari re-checks about every 6 hours while the app is open. Once you’ve said yes, she reconnects quietly on your next tap after Google’s hourly sign-in expires, as long as you’re still signed in to Google on this browser. Only booking-like emails from the last 13 months are read, on this device; bookings found are added to your trip.</p>
    <p class="muted" style="font-size:13px;margin:6px 0 0">Note: until Google verifies Akari Atlas for Gmail access, only Google accounts added as test users can connect. Pasting or uploading a booking email always works.</p>`;
   $('r5gmNow').onclick = r5GmConnect; $('r5gmAuto').onchange = e => e.target.checked ? r5GmConnect() : r5GmOff(); $('r5gmOff') && ($('r5gmOff').onclick = r5GmOff) }
-function r5GmMount() { const v = $('v-docs'); if (!v) return; let c = $('r5gm'); if (!c) { v.insertAdjacentHTML('afterbegin', '<div class="card" id="r5gm"></div>'); r5GmRender(); return }
-  const w = $('walCard'), want = w && w.parentNode === v ? w.nextElementSibling : v.firstElementChild;   // right under Tickets & bookings (which another module pins first)
-  if (want !== c && !c.contains(document.activeElement)) v.insertBefore(c, want) }
+function r5GmMount() { const v = $('v-docs'); if (!v) return; if (!$('r5gm')) { v.insertAdjacentHTML('afterbegin', '<div class="card" id="r5gm"></div>'); r5GmRender() } r5DocsOrder() }
+// Docs order: Bookings from Gmail · My trips · Tickets & bookings · everything else (the Docs tip line is dropped)
+function r5DocsOrder() { const v = $('v-docs'); if (!v || v.contains(document.activeElement) && document.activeElement !== document.body) return;
+  const trips = [...v.querySelectorAll(':scope > .card')].find(c => /My trips/.test(c.querySelector('h2')?.textContent || ''));
+  const want = [$('r5gm'), trips, $('walCard')].filter(Boolean);
+  want.forEach((c, k) => { if (v.children[k] !== c) v.insertBefore(c, v.children[k] || null) });
+  v.querySelectorAll(':scope > .tabHint').forEach(h => h.remove()); try { localStorage.setItem('ak_hint_docs', '1') } catch (e) { } }
+// the older layout module pins Tickets first every few seconds: run it, then restore this order (no jumping)
+if (typeof r3Move === 'function') { const r3m0 = r3Move; r3Move = function () { r3m0.apply(this, arguments); r5DocsOrder() } }
 setInterval(r5GmMount, 1200);
 // the banner's "Yes" now uses the real connect flow (it previously jumped straight to paste-import)
 gmYes = async function () { document.getElementById('gmBan')?.remove(); return r5GmConnect() };
