@@ -1,0 +1,92 @@
+/* Revision 5 (PREVIEW ONLY): Plan extras.
+   1) "Open itinerary" — a watercolor, Akari-themed itinerary page in a new tab (no download); Save as PDF / Download .html from it.
+   2) "Add any place" — search anywhere (e.g. Alishan Forest Park); Akari picks the best day + slot from distance to each day's stops,
+      how full the day is, and the day's budget, then inserts it. Uses the existing scheduler (auto-retime, legs, fares). */
+const R5ORIG = location.origin;
+const r5e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- 1) Itinerary page ---------- */
+async function r5ItinHtml() { const t = trip() || {}; const days = [];
+  for (let d = 0; d < DAYS.length; d++) { const r = D.routes[d] || []; let S = null; try { S = r.length ? await buildSched(d) : null } catch (e) { }
+    days.push({ d, label: DAYS[d], r, S, note: (D.notes || {})[d] || '' }) }
+  const A = p => `${R5ORIG}/art/${p}`; const poses = ['wave', 'map_stand', 'cheer_jump', 'happy_stand_a', 'celebrate'];
+  const stamp = (lbl, i) => { const m = String(lbl).match(/(\w+),?\s+(\w+)\s+(\d+)/); return `<div class="st" style="--r:${(i % 3 - 1) * 5}deg"><small>DAY ${i + 1}</small><b>${m ? m[3] : i + 1}</b><small>${m ? m[2].toUpperCase() : ''}</small></div>` };
+  const leg = L => !L ? '' : `<div class="leg">${L.mode === 'walk' ? '🚶 walk ' + L.walk + ' min' : '🚇 ~' + L.transit + ' min by transit'}${L.km ? ' · ' + (+L.km).toFixed(1) + ' km' : ''}</div>`;
+  const body = days.map(({ d, label, r, S, note }, i) => `<section class="day">${stamp(label, i)}<div class="dh"><h2>${r5e(label)}</h2><span>${r.length ? r.length + ' stop' + (r.length > 1 ? 's' : '') : 'Free day'}${S ? ' · ' + fmtT(S.stops[0]?.arr) + '–' + fmtT(S.end) : ''}</span></div>
+    ${r.length ? `<ol>${r.map((x, k) => { const s = S?.stops[k]; return `${k && s ? leg(s.leg) : ''}<li><span class="tm">${s ? fmtT(s.arr) : ''}</span><span class="dot"></span><div><b>${r5e(x[0])}</b>${x[3] ? `<span class="c">${r5e(x[3])}</span>` : ''}<div class="sub">${s ? fmtT(s.arr) + '–' + fmtT(s.dep) + ' · ' + Math.round(s.stay / 6) / 10 + ' h' : ''} · <a href="https://www.google.com/maps/search/?api=1&query=${x[1]},${x[2]}" target="_blank">map ↗</a></div></div></li>` }).join('')}</ol>` : '<p class="free">Rest, wander, or let Akari suggest something ✨</p>'}
+    ${note ? `<p class="note">📝 ${r5e(note)}</p>` : ''}<img class="ak" src="${A('ui/hd/' + poses[i % poses.length] + '.webp')}" alt=""></section>`).join('');
+  const css = `@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font:15px/1.5 Quicksand,system-ui,sans-serif;color:#343B3B;background:#F7F2E8 url(${A('ui/paper_wash.webp')}) center/cover fixed}
+  header{position:relative;height:230px;background:url(${A('ui/header_wide.webp')}) 0 60%/cover;display:flex;align-items:flex-end;padding:18px 28px}
+  header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#F7F2E8ee,#F7F2E866 50%,#F7F2E800),linear-gradient(0deg,#F7F2E8,#F7F2E800 40%)}
+  header>*{position:relative;z-index:1}header h1{margin:0;font:700 40px 'Kaisei Decol',serif;color:#28546B}header p{margin:2px 0 0;font-weight:700;color:#3C6E86}
+  header img{position:absolute;right:28px;bottom:0;height:200px;z-index:1}
+  main{max-width:820px;margin:0 auto;padding:14px 18px 40px}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+  .bar button{min-height:44px;border:0;border-radius:999px;padding:0 18px;font:700 14px Quicksand,sans-serif;cursor:pointer;background:#28546B;color:#fff}.bar button+button{background:#fffdf8;color:#28546B;box-shadow:inset 0 0 0 1.5px #D9CFBC}
+  .day{position:relative;background:#fffdf8 linear-gradient(90deg,#f0e6d2 0 7px,transparent 7px);border-radius:8px 22px 22px 8px;box-shadow:0 2px 0 #E6DCCB,0 8px 22px #28546b14;padding:18px 18px 18px 98px;margin:0 0 18px;min-height:140px;break-inside:avoid}
+  .day:before{content:"";position:absolute;top:-8px;left:46%;width:70px;height:16px;background:#E98B7366;transform:rotate(-4deg)}
+  .st{position:absolute;left:18px;top:18px;width:64px;height:64px;border-radius:50%;border:2.5px dashed #3C6E86;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4.5px #3C6E86;color:#3C6E86;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transform:rotate(var(--r))}
+  .st small{font:700 8px Quicksand,sans-serif;letter-spacing:.05em}.st b{font:700 20px 'Kaisei Decol',serif}
+  .dh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dh h2{margin:0;font:700 21px 'Kaisei Decol',serif;color:#28546B}.dh span{color:#6b706c;font-size:13px;font-weight:700}
+  ol{list-style:none;margin:10px 0 0;padding:0;position:relative}ol:before{content:"";position:absolute;left:55px;top:6px;bottom:6px;border-left:2px dashed #D9CFBC}
+  li{display:grid;grid-template-columns:46px 18px 1fr;gap:6px;padding:5px 0}.tm{font-weight:700;color:#28546B;font-size:14px}.dot{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #9CAF88;margin-top:4px;position:relative;z-index:1}
+  li b{color:#28546B}.c{margin-left:6px;color:#9a7420;font-weight:700;font-size:13px}.sub{font-size:13px;color:#6b706c}.sub a{color:#3C6E86}
+  .leg{margin:0 0 0 70px;font-size:12.5px;color:#6b706c}.free{color:#6b706c;margin:8px 0 0}.note{background:#fbf6ec;border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:14px}
+  .ak{position:absolute;right:12px;bottom:10px;height:78px;opacity:.95}
+  footer{text-align:center;color:#6b706c;font-size:12px}@media print{.bar{display:none}body{background:#fff}header{height:170px}header img{height:150px}}
+  @media (max-width:560px){header{padding-right:120px}header h1{font-size:26px}header img{height:110px;right:8px}.day{padding-left:18px;padding-top:92px}.ak{display:none}}`;
+  const stay = t.base?.name ? `Staying at ${r5e(t.base.name)}` : '';
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${r5e(t.name || 'My trip')} · Akari Atlas itinerary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet"><style>${css}</style></head><body>
+  <header><div><h1>${r5e(t.name || 'My trip')}</h1><p>${r5e(t.start || '')} → ${r5e(t.end || '')}${stay ? ' · ' + stay : ''}</p></div><img src="${A('master/akari_hd/poses/akari_map_stand.png')}" alt=""></header>
+  <main><div class="bar"><button onclick="print()">⬇️ Save as PDF</button><button onclick="(()=>{const b=new Blob(['<!DOCTYPE html>'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/[^\\w.-]+/g,'_')+'.html';a.click()})()">💾 Download page</button></div>${body}
+  <footer>Made with Akari Atlas · times and fares are estimates — check before you go 🌸</footer></main></body></html>` }
+async function r5ItinOpen() { const w = open('', '_blank'); if (!w) return toast('Allow pop-ups to open the itinerary'); w.document.write('<p style="font:16px sans-serif;padding:20px">Akari is writing your itinerary… 🌸</p>');
+  try { const h = await r5ItinHtml(); w.document.open(); w.document.write(h); w.document.close() } catch (e) { w.document.body.textContent = 'Could not build the itinerary.' } }
+window.r5ItinOpen = r5ItinOpen;
+
+/* ---------- 2) Add any place → best day ---------- */
+async function r5PlaceSearch(q) { const b = trip()?.base || { lat: 25.05, lon: 121.52 };
+  const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${b.lat}&lon=${b.lon}&limit=6&lang=en`)).json();
+  return (j.features || []).filter(f => f.properties.name).map(f => { const p = f.properties; return { name: p.name, sub: [p.city || p.county, p.state, p.country].filter(Boolean).join(', '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] } }) }
+async function r5BestDays(p) { const base = trip()?.base, km0 = base ? dist(base.lat, base.lon, p.lat, p.lon) : 0, far = km0 > 60, stayMin = far ? 300 : (typeof visitMin === 'function' ? visitMin(p.name) : 90);
+  const today = typeof tripDayIndex === 'function' ? Math.max(0, tripDayIndex()) : 0, out = [];
+  for (let d = today; d < DAYS.length; d++) { const r = D.routes[d] || []; let S = null; try { S = r.length ? await buildSched(d) : null } catch (e) { }
+    const pts = r.length ? r.map(x => [x[1], x[2]]) : base ? [[base.lat, base.lon]] : [[p.lat, p.lon]];
+    // best insertion slot = smallest detour
+    let pos = r.length, best = 1e9;
+    for (let k = 0; k <= r.length; k++) { const a = k ? [r[k - 1][1], r[k - 1][2]] : base ? [base.lat, base.lon] : null, z = k < r.length ? [r[k][1], r[k][2]] : null;
+      const add = (a ? dist(a[0], a[1], p.lat, p.lon) : 0) + (z ? dist(p.lat, p.lon, z[0], z[1]) : 0) - (a && z ? dist(a[0], a[1], z[0], z[1]) : 0); if (add < best) { best = add; pos = k } }
+    const near = Math.min(...pts.map(q => dist(q[0], q[1], p.lat, p.lon)));
+    const travelMin = Math.round(best * (far ? 1.1 : 3) + (far ? 60 : 15)), end = (S ? S.end : 9 * 60) + travelMin + stayMin, over = Math.max(0, end - 21 * 60);
+    let budgetLeft = null; try { const b = dayBudget(); if (b) budgetLeft = b - ((S?.cost || 0) + (S?.transport || 0)) * (typeof R === 'function' ? R() : 1) } catch (e) { }
+    const score = near * 2 + over * 1.5 + (far ? r.length * 120 : r.length * 8) + (budgetLeft != null && budgetLeft < 0 ? 200 : 0);
+    out.push({ d, pos, near, travelMin, end, over, score, n: r.length, budgetLeft }) }
+  out.sort((a, b) => a.score - b.score); return { far, km0, stayMin, opts: out.slice(0, 3) } }
+function r5Why(o, far) { const bits = []; if (far) bits.push(o.n ? `${o.n} other stop${o.n > 1 ? 's' : ''} that day` : 'a free day — it’s a day trip');
+  else bits.push(o.n ? `${o.near.toFixed(1)} km from your nearest stop` : 'a free day');
+  bits.push(`finishes ~${fmtT(Math.min(o.end, 23 * 60 + 59))}${o.over ? ' (late)' : ''}`); return bits.join(' · ') }
+async function r5AddPick(i) { const p = R5ADD.res[i]; if (!p) return; const el = $('r5addOut'); el.innerHTML = '<p class="muted">Akari is checking each day… 🗺️</p>';
+  const B = await r5BestDays(p); R5ADD.p = p; R5ADD.B = B; if (!B.opts.length) { el.innerHTML = '<p class="muted">No trip days left to place it.</p>'; return }
+  const o = B.opts[0];
+  el.innerHTML = `<div class="r5best"><img src="/art/ui/react/point.webp" alt=""><div><b>Best fit: ${r5e(DAYS[o.d])}</b>, as stop ${o.pos + 1}<div class="muted">${r5Why(o, B.far)}${B.far ? ` · ~${Math.round(B.km0)} km from your stay — Akari will plan the trip there (train/HSR) and back` : ''}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="act" onclick="r5AddDo(0)">＋ Add to ${r5e(DAYS[o.d])}</button>${B.opts.slice(1).map((x, k) => `<button class="pill" onclick="r5AddDo(${k + 1})">${r5e(DAYS[x.d])}</button>`).join('')}</div></div></div>` }
+function r5AddDo(k) { const p = R5ADD.p, o = R5ADD.B.opts[k]; if (!p || !o) return;
+  const stop = [p.name, p.lat, p.lon, ''], r = (D.routes[o.d] = D.routes[o.d] || []); r.splice(o.pos, 0, stop); D.manualStops = 1;
+  if (R5ADD.B.far) { (D.stopx = D.stopx || {}); const nx = {}; Object.entries(D.stopx).forEach(([key, v]) => { const [dd, ii] = key.split(':').map(Number); nx[dd === o.d && ii >= o.pos ? dd + ':' + (ii + 1) : key] = v }); D.stopx = nx; D.stopx[o.d + ':' + o.pos] = { ...(D.stopx[o.d + ':' + o.pos] || {}), dur: R5ADD.B.stayMin } }
+  save(); curDay = o.d; renderPlan(); try { renderToday() } catch (e) { } toast(`📌 ${p.name} added to ${DAYS[o.d]} — times re-planned`); try { r5React('add', 2000) } catch (e) { }
+  $('r5addOut').innerHTML = ''; $('r5addQ').value = '' }
+const R5ADD = { res: [], t: null };
+function r5AddMount() { const v = $('v-plan'), rc = $('route')?.closest('.card'); if (!v || !rc || $('r5add')) return;
+  rc.insertAdjacentHTML('beforebegin', `<div class="card" id="r5add"><h3 class="r5addH">🔎 Add any place</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Type a place — Akari finds the best day, slot and route for it.</p>
+    <input id="r5addQ" placeholder="e.g. Alishan Forest Park, Jiufen Old Street…" autocomplete="off"><div id="r5addRes"></div><div id="r5addOut"></div></div>`);
+  $('r5addQ').oninput = e => { clearTimeout(R5ADD.t); const q = e.target.value.trim(); if (q.length < 3) { $('r5addRes').innerHTML = ''; return }
+    R5ADD.t = setTimeout(async () => { try { R5ADD.res = await r5PlaceSearch(q); $('r5addRes').innerHTML = R5ADD.res.map((p, i) => `<button class="r5ar" onclick="r5AddPick(${i})"><b>${r5e(p.name)}</b><span>${r5e(p.sub)}</span></button>`).join('') || '<p class="muted">No places found.</p>' } catch (err) { $('r5addRes').innerHTML = '<p class="muted">Search needs internet.</p>' } }, 350) } }
+function r5ItinBtn() { const pdf = document.querySelector('#route [onclick="openPdf()"]'); if (pdf && !$('r5itin')) pdf.insertAdjacentHTML('beforebegin', '<button class="act" id="r5itin" onclick="r5ItinOpen()">🌸 Open itinerary</button>') }
+setInterval(() => { if ($('v-plan')?.classList.contains('on')) { r5AddMount(); r5ItinBtn() } }, 800);
+(function () { const st = document.createElement('style'); st.textContent = `
+.r5addH{margin:0 0 4px;font-family:'Kaisei Decol',serif;color:#28546B}#r5addRes{display:grid;gap:6px;margin-top:8px}
+.r5ar{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px;padding:8px 12px;border:0;border-radius:14px;background:#fffdf8;box-shadow:inset 0 0 0 1.5px #E6DCCB;text-align:left;cursor:pointer;font:600 14px Quicksand,sans-serif;color:#343B3B}
+.r5ar b{color:#28546B}.r5ar span{font-size:12.5px;color:#5f6460}
+.r5best{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:12px;border-radius:16px;background:#fff8e6;border:2px dashed #E7BD68}.r5best img{width:58px;flex:none}.r5best b{color:#28546B}
+body.dark .r5ar{background:#28414f;color:#F7F2E8}body.dark .r5ar b,body.dark .r5addH,body.dark .r5best b{color:#F7F2E8}body.dark .r5best{background:#2a2f36}
+`; document.head.appendChild(st) })();
