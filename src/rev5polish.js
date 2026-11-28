@@ -34,5 +34,10 @@ setInterval(() => { r5Empty(); r5GS() }, 1200);
 #daySeg .r5stamp small:first-child{display:none}#daySeg .r5stamp small{font-size:9px!important;letter-spacing:.06em!important}#daySeg .r5stamp b{font-size:22px!important}
 #r5gs{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 12px;padding:0 14px;border:1.5px dashed #9CAF88;border-radius:999px;background:#fffdf8;font:700 14px Quicksand,sans-serif;color:#28546B;cursor:pointer}
 #r5gs i{flex:1;height:8px;border-radius:9px;background:#EFE7D6;overflow:hidden}#r5gs i b{display:block;height:100%;background:#9CAF88;border-radius:9px}#r5gs .n{color:#6c8259}
+#sync{min-height:44px!important;height:44px!important}
+.l2seg button,.seg>button{min-height:44px!important}
+#gsCard .row button,#atBar .pill,#route .pill{min-height:44px!important}
+#route>.row.r5stop>.dndH{min-width:44px}
+@media (max-width:359px){#sync{width:44px!important}}
 @media (prefers-reduced-motion:reduce){#akOn .r5ob{animation:none}}
 `; document.head.appendChild(st) })();

@@ -24,7 +24,7 @@
     // critical images first; poses stream in afterwards
     try { await Promise.all([img(B + `base_${W}.webp`), img(B + 'akari_walk.webp'), img(B + 'dog_walk.webp'), img(B + 'cat_sleep.webp')]) } catch (e) { return }
     if (!splash.isConnected || splash.classList.contains('out')) return;
-    Object.keys(M.poses).forEach(n => img(B + 'p_' + n + '.webp').catch(() => { }));
+    (splash.id === 'akStory' ? Object.keys(M.poses) : ['map_walk_a', 'map_walk_h', 'map_walk_b', 'map_stand']).forEach(n => img(B + 'p_' + n + '.webp').catch(() => { }));   // full set only for the once-a-day story
     ['wag'].forEach(n => img(B + 'dog_wag.webp').catch(() => { })); Object.keys(M.cat).forEach(n => img(B + 'cat_' + n + '.webp').catch(() => { }));
 
     const css = `#akScene{position:absolute;inset:0;overflow:hidden;background:#F7F2E8;opacity:0;transition:opacity .6s ease;z-index:1}
@@ -61,7 +61,9 @@ ${still ? '#akScene *{animation:none!important;transition:none!important}' : ''}
     // hide the old splash text/guide underneath only once our scene is visible (install guide/chip stay on top)
     splash.querySelectorAll('.akGuide,.akChip,.akSnd,#akSkip').forEach(e => { e.style.zIndex = 5; e.style.position = e.style.position || 'absolute' });
 
-    const sprite = (el, s, file, k, x, gy) => { el.style.cssText = `left:${Math.round(x - s.w / 2)}px;top:${Math.round(gy - s.h)}px;width:${s.w}px;height:${s.h}px;background:url(${B}${file}.webp) ${-k * s.w}px 0/${s.w * s.n}px ${s.h}px no-repeat` };
+    const sprite = (el, s, file, k, x, gy) => { const st = el.style;   // image set once per file; only position/frame change per frame
+      if (el.dataset.f !== file) { el.dataset.f = file; st.backgroundImage = `url(${B}${file}.webp)`; st.backgroundRepeat = 'no-repeat'; st.backgroundSize = `${s.w * s.n}px ${s.h}px`; st.width = s.w + 'px'; st.height = s.h + 'px' }
+      st.left = Math.round(x - s.w / 2) + 'px'; st.top = Math.round(gy - s.h) + 'px'; st.backgroundPosition = `${-k * s.w}px 0` };
     const akX = t => { let d = 0; for (const s of TL) if (s[4]) d += Math.max(0, Math.min(t, s[1]) - s[0]); return X0 + (X1 - X0) * d / MOVE };
     let scale = 1, camW = W;
     const fit = () => { const vw = innerWidth, vh = innerHeight; scale = Math.max(vh / 1024, vw / W); camW = vw / scale };

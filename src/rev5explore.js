@@ -14,14 +14,14 @@ function r5Explore() { const v = $('v-explore'); if (!v) return;
     b.dataset.r5 = 1; const ic = b.querySelector('.ci'); const img = `<img class="r5ci" src="/art/objects/png/${R5CAT[k]}@2x.png" alt="">`; if (ic) ic.innerHTML = img; else b.insertAdjacentHTML('afterbegin', img) });
   // fold the long helper paragraph into one line
   const ph = $('placeHead')?.querySelector('p.muted'); if (ph && !ph.dataset.r5) { ph.dataset.r5 = 1; ph.classList.add('r5one'); ph.title = ph.textContent }
-  try { if (window.map && !R5X.inv) { R5X.inv = 1; setTimeout(() => map.invalidateSize(), 80); setTimeout(() => { map.invalidateSize(); if (curPlace) map.setView([curPlace.lat, curPlace.lon], 15) }, 600) } } catch (e) { }
+  try { if (typeof map !== 'undefined' && map && map.invalidateSize && !R5X.inv) { R5X.inv = 1; setTimeout(() => map && map.invalidateSize(), 80); setTimeout(() => { if (!map) return; map.invalidateSize(); if (curPlace) map.setView([curPlace.lat, curPlace.lon], 15) }, 600) } } catch (e) { }
   r5Intro() }
 function r5Intro() { if (R5X.intro || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const m = $('map'); if (!m || !$('v-explore').classList.contains('on')) return;
   try { if (sessionStorage.getItem('r5xi')) return; sessionStorage.setItem('r5xi', 1) } catch (e) { } R5X.intro = true;
   const o = document.createElement('div'); o.className = 'r5xi'; o.setAttribute('aria-hidden', 'true');
   o.innerHTML = `<img src="/art/ui/explore_intro.webp" alt=""><div><b>Explore</b><span>Finding places near you…</span><i></i></div>`; o.style.cssText = 'inset:0;z-index:1000'; m.appendChild(o);
   const t0 = Date.now(), done = () => { if (o.classList.contains('out')) return; o.classList.add('out'); setTimeout(() => o.remove(), 700) };
-  const chk = setInterval(() => { const ok = window.map && document.querySelectorAll('#map .leaflet-tile-loaded').length > 3; if ((ok && Date.now() - t0 > 900) || Date.now() - t0 > 5000) { clearInterval(chk); done() } }, 150) }
+  const chk = setInterval(() => { const ok = typeof map !== 'undefined' && map && document.querySelectorAll('#map .leaflet-tile-loaded').length > 3; if ((ok && Date.now() - t0 > 900) || Date.now() - t0 > 5000) { clearInterval(chk); done() } }, 150) }
 document.addEventListener('click', e => { if (e.target.closest('nav [data-v="explore"]')) setTimeout(r5Explore, 120) });
 on('nearby:start', () => setTimeout(r5Explore, 50)); setInterval(() => { if ($('v-explore')?.classList.contains('on')) r5Explore() }, 1500);
 (function () { const st = document.createElement('style'); st.textContent = `
