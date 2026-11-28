@@ -129,7 +129,7 @@ function r5Show(pose, say) { const im = document.querySelector('.r5ak'), sb = do
   if (sb && say != null && sb.textContent !== say) { sb.textContent = say; sb.classList.remove('pop'); void sb.offsetWidth; sb.classList.add('pop') } }
 function r5Home() { R5M.state = 'home'; const [p, s] = R5HOME[r5Tab()] || R5HOME.today; r5Show(p, s) }
 function r5React(k, ms = 1800) { const r = R5REACT[k]; if (!r) return; if (R5M.walking) { R5M.walking = false; const wk = document.querySelector('.r5walk'); if (wk) wk.hidden = true } R5M.state = k; R5M.until = Date.now() + ms; r5Show(r[0], r[1]); clearTimeout(R5M.rt); R5M.rt = setTimeout(() => { if (Date.now() >= R5M.until) r5Home() }, ms) }
-r5Akari = r5Home;
+r5Akari = function () { if (R5M.walking || Date.now() < R5M.until || R5M.state === 'rest' || R5M.state === 'journal') return; r5Home() };
 function r5Walk(on) { const im = document.querySelector('.r5ak'), wk = document.querySelector('.r5walk'); if (!im || !wk || R5RM) return;
   wk.hidden = !on; im.hidden = on; R5M.walking = on; if (on) { R5M.state = 'walk'; const sb = document.querySelector('.r5say'); if (sb) sb.textContent = 'Off we go!' } else r5Home() }
 const R5RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -158,7 +158,24 @@ addEventListener('offline', () => r5React('think', 3200)); addEventListener('onl
 .r5walk{height:96px;width:calc(96px * 232 / 330);background:url(/art/loading/web/akari_walk.webp) 0 0/calc(96px * 232 / 330 * 8) 96px no-repeat;animation:r5wf .88s steps(8) infinite}
 @media (min-width:900px){.r5walk{height:120px;width:calc(120px * 232 / 330);background-size:calc(120px * 232 / 330 * 8) 120px}@keyframes r5wf{to{background-position:calc(-120px * 232 / 330 * 8) 0}}}
 @keyframes r5wf{to{background-position:calc(-96px * 232 / 330 * 8) 0}}
-@media (max-width:420px){.r5say{display:block!important;font-size:12px;max-width:44vw;white-space:normal;margin-top:4%}}
+@media (max-width:520px){.r5say{display:block!important;font-size:12px;max-width:30vw;white-space:normal;margin-top:-6px;padding:5px 9px;line-height:1.25}.scene.r5on .hero .brand{display:none}}
 .r5akw{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.r5ak.hop,.r5walk{animation:none!important}}
+`; document.head.appendChild(st) })();
+
+/* ---- Header garden: sakura branch + hydrangeas (same HD layers as the loading scene) and falling petals ---- */
+setInterval(() => { const hd = document.querySelector('.r5hd'); if (!hd || hd.querySelector('.r5br')) return;
+  const P = Array.from({ length: 8 }, (_, i) => `<img class="r5pt" src="${R5U}petal_${i % 2 ? 'b' : 'a'}.webp" alt="" style="--x:${(i * 13 + 4) % 92}%;--d:${7 + (i % 4) * 1.6}s;--dl:-${(i * 1.9).toFixed(1)}s;--s:${(.7 + (i % 3) * .18).toFixed(2)};--dx:${i % 2 ? 70 : -40}px">`).join('');
+  hd.insertAdjacentHTML('beforeend', `<img class="r5br" src="${R5W}sway_branch.webp" alt=""><img class="r5hy" src="${R5W}sway_hydrangea.webp" alt=""><div class="r5pts">${P}</div>`) }, 700);
+(function () { const st = document.createElement('style'); st.textContent = `
+.r5br{position:absolute;left:-18px;top:-14px;width:clamp(130px,24vw,300px);height:auto;z-index:1;transform-origin:0 30%;animation:r5sw 4.6s ease-in-out infinite alternate;pointer-events:none}
+.r5hy{position:absolute;right:clamp(-30px,-1vw,0px);bottom:-14px;width:clamp(120px,17vw,210px);height:auto;z-index:1;transform-origin:50% 100%;animation:r5sw2 5.2s ease-in-out infinite alternate;pointer-events:none}
+.r5akw{z-index:2;right:clamp(40px,7vw,120px)!important}
+.scene.r5on .hero{z-index:3!important}
+@keyframes r5sw{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}@keyframes r5sw2{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}
+.r5pts{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.r5pt{position:absolute;top:-24px;left:var(--x);width:calc(16px * var(--s));height:auto;opacity:.92;animation:r5fall var(--d) linear var(--dl) infinite}
+@keyframes r5fall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(calc(var(--dx) * .3),50px) rotate(90deg)}50%{transform:translate(calc(var(--dx) * -.2),105px) rotate(190deg)}100%{transform:translate(var(--dx),230px) rotate(380deg);opacity:0}}
+@media (max-width:360px){.r5akw{right:0!important}.scene.r5on .hero h1{font-size:19px!important;max-width:58vw}.r5hy{width:96px}}
+@media (prefers-reduced-motion:reduce){.r5br,.r5hy{animation:none}.r5pts{display:none}}
 `; document.head.appendChild(st) })();
