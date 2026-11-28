@@ -3,7 +3,7 @@ function r3Nav() { const nav = document.querySelector('nav'); if (!nav) return; 
   const order = ['today', 'explore', 'plan', 'money', 'docs']; order.forEach(k => { const x = b(k); if (x) nav.appendChild(x) });
   const m = b('money'), d = b('docs');
   if (m) { const t = [...m.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (t) t.textContent = 'Money'; else if (!/Money/.test(m.textContent)) m.append('Money'); m.setAttribute('aria-label', 'Money') }
-  if (d) { d.style.display = ''; d.setAttribute('aria-label', 'Docs'); if (!/Docs/.test(d.textContent)) d.append('Docs') }
+  if (d) { d.style.display = ''; d.setAttribute('aria-label', 'Docs'); const t2 = [...d.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); if (t2.length) { t2[0].textContent = 'Docs'; t2.slice(1).forEach(n => n.remove()) } else d.append('Docs') }
   nav.style.gridTemplateColumns = 'repeat(5,1fr)' }
 /* Tickets & bookings → Docs (top); saved places → Plan; Money keeps budget, EasyCard, expenses, FX, tax refund, gifts */
 function r3Move() { const w = $('walCard'), docs = $('v-docs'), plan = $('v-plan'); if (!w || !docs || !plan) return;

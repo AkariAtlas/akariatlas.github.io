@@ -2,6 +2,7 @@
 document.head.insertAdjacentHTML('beforeend', `<style id="phaseA">
 :root{--r-card:18px;--r-ctl:14px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--tap:44px;--f-h:'Kaisei Decol',serif;--f-b:Quicksand,sans-serif}
 html,body{max-width:100%;overflow-x:hidden}
+.l2modes{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
 img,svg,video,canvas,iframe,table{max-width:100%}
 .wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
 button,.pill,.act,select,input{min-height:var(--tap)}
