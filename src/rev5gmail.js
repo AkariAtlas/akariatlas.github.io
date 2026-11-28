@@ -13,9 +13,11 @@ async function r5GmConnect() { if (typeof gdAvailable === 'function' && !gdAvail
 function r5GmOff() { localStorage.setItem('tw_gm_auto', 'no'); GMS.tok = null; GMS.exp = 0; try { google?.accounts?.oauth2?.revoke && R5G.tok && google.accounts.oauth2.revoke(R5G.tok) } catch (e) { } toast('Gmail sync turned off'); r5GmRender() }
 function r5GmRender() { const c = $('r5gm'); if (!c) return; const live = GMS.tok && Date.now() < GMS.exp;
   const when = R5G.last ? new Date(R5G.last).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'never';
-  c.innerHTML = `<h2>📬 Bookings from Gmail</h2>
-   <label class="r5gmT"><input type="checkbox" id="r5gmAuto" ${R5G.on ? 'checked' : ''}><span><b>Keep my trip synced from Gmail</b><span class="muted">Finds upcoming flights & stays (read-only) and adds them to your trip.</span></span></label>
-   <div class="r5gmS"><span>${R5G.who ? `Account: <b>${esc(R5G.who)}</b>` : 'No account connected'}</span><span id="r5gmSt">Last checked: ${when}${live ? ' · connected' : ''}</span></div>
+  c.innerHTML = `<i class="r5tape" aria-hidden="true"></i><img class="r5gmPlane" src="/art/ui/plane_takeoff.webp" alt="" aria-hidden="true">
+   <div class="r5gmHd"><img class="r5gmAk" src="/art/ui/react/${R5G.on ? 'excited' : 'phone'}.webp" alt=""><div><div class="r5gmK">Air mail · from your inbox</div><h2>Bookings from Gmail</h2><p class="r5gmSay">${R5G.on ? 'I’ll watch your inbox for new flights & stays! ✈️' : 'Want me to fetch your bookings by air mail?'}</p></div>
+     <span class="r5stampM ${R5G.on ? 'on' : ''}" aria-hidden="true"><small>AKARI</small><b>${R5G.on ? 'ON' : 'OFF'}</b><small>POST</small></span></div>
+   <label class="r5gmT"><input type="checkbox" role="switch" id="r5gmAuto" ${R5G.on ? 'checked' : ''}><span class="r5sw" aria-hidden="true"><i></i></span><span><b>Keep my trip synced from Gmail</b><span class="muted">Finds upcoming flights & stays (read-only) and adds them to your trip.</span></span></label>
+   <div class="r5gmS"><img src="/art/ui/board.webp" alt=""><div><span>${R5G.who ? `✉️ <b>${esc(R5G.who)}</b>` : '✉️ No account connected'}</span><span id="r5gmSt">🕒 Last checked: ${when}${live ? ' · <b class="r5ok">connected</b>' : ''}</span></div></div>
    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="act" id="r5gmNow">🔄 Check Gmail now</button><button class="pill" onclick="openPasteImport()">📋 Paste a booking email</button>${R5G.on ? '<button class="pill" id="r5gmOff">Turn off</button>' : ''}</div>
    <p class="muted" style="font-size:13px;margin:10px 0 0">While the app is open and connected, it re-checks about every 6 hours; otherwise it asks once a week. Google asks you to sign in again after about an hour. Only emails from the last 13 months that look like bookings are read, on this device. Bookings it finds are added to your trip (and sync wherever your trip syncs).</p>
    <p class="muted" style="font-size:13px;margin:6px 0 0">Note: until Google verifies Akari Atlas for Gmail access, only Google accounts added as test users can connect. Pasting or uploading a booking email always works.</p>`;
@@ -28,6 +30,30 @@ gmYes = async function () { document.getElementById('gmBan')?.remove(); return r
 // Docs sheet shortcut
 setInterval(() => { if (typeof R5DOCS !== 'undefined' && !R5DOCS.some(d => d[1] === 'Gmail sync')) R5DOCS.splice(3, 0, ['📬', 'Gmail sync', '#r5gm']) }, 1500);
 (function () { const st = document.createElement('style'); st.textContent = `
+
+#r5gm{position:relative;overflow:hidden;padding:22px 18px 18px!important;background:#fffdf8 url(/art/ui/paper_wash.webp) center/cover!important;
+ border:6px solid transparent!important;border-image:repeating-linear-gradient(45deg,#E98B73 0 12px,#fffdf8 12px 20px,#3C6E86 20px 32px,#fffdf8 32px 40px) 12!important;border-radius:6px!important}
+#r5gm .r5tape{position:absolute;top:-6px;left:38%;width:84px;height:20px;background:#E7BD6888;transform:rotate(-4deg);border-radius:2px}
+#r5gm .r5gmPlane{position:absolute;right:-6px;top:-4px;width:78px;opacity:.95;animation:r5gmFly 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes r5gmFly{from{transform:translate(0,4px) rotate(-2deg)}to{transform:translate(-14px,-4px) rotate(2deg)}}
+.r5gmHd{display:flex;gap:12px;align-items:center;position:relative;margin:18px 0 22px;padding-right:66px}
+.r5gmAk{width:76px;height:auto;flex:none;filter:drop-shadow(0 4px 6px #28546b22)}
+.r5gmK{font:700 10.5px Quicksand,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9624a}
+#r5gm h2{margin:2px 0 2px!important;font-family:'Kaisei Decol',serif;color:#28546B;font-size:21px}
+.r5gmSay{margin:0;font:600 13.5px Quicksand,sans-serif;color:#3C6E86}
+.r5stampM{position:absolute;right:0;bottom:-14px;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:#9b8c76;border:2.5px dashed currentColor;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4.5px currentColor;transform:rotate(-12deg);font:700 8px Quicksand,sans-serif;letter-spacing:.08em;background:#fffdf8cc}
+.r5stampM b{font:700 17px 'Kaisei Decol',serif;margin:2px 0}.r5stampM.on{color:#c9624a}
+.r5gmT{display:flex;gap:12px;align-items:center;min-height:56px;cursor:pointer;padding:10px 12px;border-radius:16px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB}
+.r5gmT input{position:absolute;opacity:0;width:1px;height:1px}
+.r5sw{flex:none;width:52px;height:30px;border-radius:99px;background:#D9CFBC;position:relative;transition:background .2s}.r5sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:left .2s}
+.r5gmT input:checked+.r5sw{background:#9CAF88}.r5gmT input:checked+.r5sw i{left:25px}
+.r5gmT input:focus-visible+.r5sw{outline:3px solid #E7BD68;outline-offset:2px}
+.r5gmS{display:flex!important;align-items:center;gap:12px;margin-top:12px!important;padding:10px 12px;border-radius:14px;background:#eef5f8;border:1.5px dashed #91CBE0}
+.r5gmS img{width:64px;height:auto;flex:none}.r5gmS>div{display:flex;flex-direction:column;gap:2px}.r5ok{color:#6c8259}
+body.dark #r5gm{background:#1f3340!important}body.dark .r5gmT,body.dark .r5stampM{background:#14262f!important}body.dark .r5gmS{background:#14262f;border-color:#3c5666}
+body.dark #r5gm h2{color:#F7F2E8!important}body.dark .r5gmSay{color:#9fd3e6}
+@media (prefers-reduced-motion:reduce){#r5gm .r5gmPlane{animation:none}.r5sw,.r5sw i{transition:none}}
+
 .r5gmT{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}.r5gmT input{width:24px!important;height:24px!important;margin-top:2px;flex:none}
 .r5gmT b{display:block;color:#28546B}.r5gmT .muted{display:block;font-size:13px}
 .r5gmS{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13.5px;color:#5f6460}
