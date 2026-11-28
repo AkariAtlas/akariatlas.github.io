@@ -28,7 +28,7 @@ function r5ShowDocs(key) { // switch to the Docs view without the tab-bar highli
 r3Nav = function () { const nav = document.querySelector('nav'); if (!nav) return; const b = k => nav.querySelector(`[data-v="${k}"]`);
   ['today', 'plan', 'docs', 'explore', 'money'].forEach(k => { const x = b(k); if (x) nav.appendChild(x) });
   const L = { today: ['Today', 'ui_round_today'], plan: ['Plan', 'ui_round_calendar'], docs: ['Docs', 'obj_passport'], explore: ['Explore', 'ui_round_search'], money: ['Wallet', 'ui_round_bag'] };
-  Object.entries(L).forEach(([k, [t, ic]]) => { const x = b(k); if (!x || x.dataset.r5) return; x.dataset.r5 = 1; x.style.display = ''; x.innerHTML = `<span class="r5ic"><img src="${R5I}${ic}@2x.png" alt=""></span>${t}`; x.setAttribute('aria-label', t) });
+  Object.entries(L).forEach(([k, [t, ic]]) => { const x = b(k); if (!x || x.dataset.r5) return; x.dataset.r5 = 1; x.style.display = ''; x.innerHTML = `<span class="r5ic" data-art="1"><img src="${R5I}${ic}@2x.png" alt=""></span>${t}`; x.setAttribute('aria-label', t) });
   const d = b('docs'); if (d) { d.classList.add('r5fab'); d.onclick = e => { e.preventDefault(); r5Docs(true) } }
   nav.classList.add('r5nav'); nav.style.gridTemplateColumns = '' };
 (function () { const st = document.createElement('style'); st.textContent = `
@@ -48,7 +48,7 @@ nav.r5nav button:focus-visible{outline:3px solid #E7BD68;outline-offset:2px;bord
 .r5dg button{min-height:78px;border:0;border-radius:16px;background:#F7F2E8;font:700 13px Quicksand,sans-serif;color:#28546B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px}
 .r5dg button span{font-size:24px}.r5all{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:999px;background:#28546B;color:#fff;font:700 15px Quicksand,sans-serif;cursor:pointer}
 .r5n{text-align:center;font-size:13px;margin:8px 0 0}.r5hl{box-shadow:0 0 0 3px #E7BD68!important;transition:box-shadow .3s}
-@media (min-width:900px){#r5Docs{bottom:auto;top:50%;transform:translateY(-50%);border-radius:24px;padding-bottom:20px}}
+@media (min-width:900px){nav.r5nav{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:28px 6px!important;box-shadow:1px 0 0 #D9CFBC!important}nav.r5nav button{flex:0 0 auto;min-height:64px}nav.r5nav .r5fab .r5ic{margin-top:0;width:54px;height:54px}nav.r5nav button.on:not(.r5fab):after{display:none}nav.r5nav button.on{background:#EFE7D6;border-radius:14px}#r5Docs{bottom:auto;top:50%;transform:translateY(-50%);border-radius:24px;padding-bottom:20px}}
 /* loading-screen look carried inside: paper, watercolor wash, soft cards */
 body{background:#F7F2E8 url(/art/ui/paper_wash.webp) center top/cover fixed!important}
 .card{background:#fffdf8f0!important;border:0!important;border-radius:20px!important;box-shadow:0 2px 0 #E6DCCB,0 8px 22px #28546b14!important}
