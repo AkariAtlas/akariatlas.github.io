@@ -31,7 +31,7 @@ pth=L('bridge_path/bridge_path_08.png'); pth=pth.crop((int(pth.width*.32),int(pt
 path=feather(pth.resize((1800,190),Image.LANCZOS),top=8,bottom=22); P['path']=(path,(-130,605))
 fence=fit(L('bridge_path/bridge_path_01.png'),w=900)
 shop=fit(L('shop/shop_01.png'),w=640); P['shop']=(shop,(980+DX,310))
-if DX>0:
+if True:   # distant hills + lake fill the gap between skyline and shop (all widths)
     fl=L('fuji_land_1/fuji_land_1_01.png'); fl=fl.crop((0,int(fl.height*.55),fl.width,fl.height))
     hills=feather(fit(fl,w=DX+700),top=40,left=200,right=200); base.alpha_composite(hills,(700,600-hills.height+20))
     lk=L('water/water_01.png'); lk=feather(fit(lk,w=DX+760).crop((0,0,DX+760,90)),top=10,left=220,right=220,bottom=30); base.alpha_composite(lk,(650,568))
