@@ -147,6 +147,33 @@ def video_phone(out,size=(432,768),secs=7.04,fps=25):
     for f in glob.glob('tmp/*.png'): os.remove(f)
     for i in range(int(PAN_T*fps)): render_journey(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
+# ---------- wide journey: characters walk across the scene to the cat ----------
+W_T=12.0; W_WALK=9.6
+WAVE=None
+def render_wide_journey(t):
+    global WAVE
+    t=t%W_T; im=BG.copy()
+    for fx in EFFECTS: fx(im,t)
+    for n,fr,ms,(cx,gy),h,lk in LAYERS:
+        if n in ('dog','akari'): continue
+        S=SC[n]; k=int(t*1000/ms); f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
+        im.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
+    u=min(1,t/W_WALK); e=1-(1-u)**1.6 if u>0.8 else u   # steady walk, soft stop
+    ax=-160+1300*(u*u*(3-2*u)*0.25+u*0.75)
+    walking=t<W_WALK
+    if WAVE is None:
+        w=Image.open('/home/claude/akariatlas.github.io/art/master/akari_hd/poses/akari_wave.png').convert('RGBA'); WAVE=w.resize((round(w.width*330/w.height),330),Image.LANCZOS)
+    for n,off in (('dog',-200),('akari',0)):
+        S=SC[n]
+        if not walking: S=SC['dog_wag'] if n=='dog' else [WAVE]
+        f=S[int(t*1000/110)%len(S)]; gy=GROUND+(4 if n=='dog' else 0)
+        im.alpha_composite(f,(round(ax+off-f.width/2),round(gy-f.height)))
+    petals(im,t); im.alpha_composite(text_layer(min(t,6)))
+    return im.convert('RGB')
+def video_wide_journey(out,size=(1152,768),fps=25):
+    for f in glob.glob('tmp/*.png'): os.remove(f)
+    for i in range(int(W_T*fps)): render_wide_journey(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
     tag=sys.argv[1] if len(sys.argv)>1 else 'preview'
     video(f'/home/claude/art/loading_{tag}_wide.mp4',(1152,768))
