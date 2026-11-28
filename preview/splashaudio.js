@@ -7,7 +7,7 @@
      (speech/voice guidance, media) is playing.
    - Gentle fade-out when the loading screen closes. Audio file is local (cached by the service worker). */
 (function () {
-  const SRC = '/art/audio/akari_atlas_loading_jingle.mp3';
+  const SRC = '/art/audio/claude_musicbox_jingle.mp3';   // approved: music box (Rev 5)
   const KEY = 'pv:ak_sound';                     // preview-isolated pref: 'on' | 'off'
   const VOL = 0.55, FADE = 0.7;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

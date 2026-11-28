@@ -53,9 +53,9 @@ let wxPlace = { name: 'Taipei', lat: HOSTEL[0], lon: HOSTEL[1] }, wxTimer = null
 async function weather(place, announce) {
   wxPlace = place || wxPlace;
   try {
-    const u = `https://api.open-meteo.com/v1/forecast?latitude=${wxPlace.lat}&longitude=${wxPlace.lon}&current=temperature_2m,apparent_temperature,weather_code,is_day,precipitation,wind_speed_10m&hourly=precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=Asia%2FTaipei`;
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${wxPlace.lat}&longitude=${wxPlace.lon}&current=temperature_2m,apparent_temperature,weather_code,is_day,precipitation,wind_speed_10m&hourly=precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=auto`;
     let j; try { j = await (await fetch(u)).json(); localStorage.setItem('tw_wx_'+wxPlace.name, JSON.stringify({j,at:Date.now()})) } catch (e) { const c0 = JSON.parse(localStorage.getItem('tw_wx_'+wxPlace.name)||'null'); if (!c0) throw e; j = c0.j; toast('Offline — showing weather from '+new Date(c0.at).toLocaleString()) } const c = j.current; const [label, kind] = WMO(c.weather_code);
-    const hr = new Date().getHours(); const rainNext = Math.max(...(j.hourly.precipitation_probability || []).slice(hr, hr + 6));
+    const hr = c.time ? +c.time.slice(11, 13) : new Date().getHours(); const rainNext = Math.max(...(j.hourly.precipitation_probability || []).slice(hr, hr + 6));
     setScene(kind, c.is_day);
     $('wx').innerHTML = `<b>${Math.round(c.temperature_2m)}°C</b> ${label} · ${esc(wxPlace.name)}<br><span style="font-size:11px">feels ${Math.round(c.apparent_temperature)}° · rain next 6h ${rainNext}% · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>`;
     $('wxDays').innerHTML = j.daily.time.map((d, i) => `<div class="stat"><span class="muted">${i ? new Date(d).toLocaleDateString([], { weekday: 'short' }) : 'Today'}</span><b>${Math.round(j.daily.temperature_2m_min[i])}–${Math.round(j.daily.temperature_2m_max[i])}°</b><span class="muted">☔ ${j.daily.precipitation_probability_max[i]}%</span></div>`).join('');
