@@ -74,10 +74,43 @@ def video(out,size,crop=None,secs=7.04,fps=25):
         if crop: im=im.crop(crop)
         im.resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
+# ---------- phone layout (portrait): own crop, own text sizes, steps in a 2x2 grid ----------
+PH_CROP=(392,0,968,1024)          # 576x1024 slice: Akari, the shiba and the Fuji logo fully inside
+def text_phone(t,W=576,H=1024):
+    L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L)
+    def ctext(s,y,font,fill):
+        w=d.textlength(s,font=font); d.text(((W-w)/2,y),s,font=font,fill=fill)
+    ctext('Akari Atlas',176,F('KaiseiDecol-700.ttf',74),TEAL)
+    ctext('Your world, one journey at a time.',270,F('Quicksand-400.ttf',25),TXT)
+    steps=['Loading places','Syncing transit','Updating weather','Getting ready']; k=min(3,int(t/1.2)%5) if t<6 else 3
+    ctext(steps[k]+'…',748,F('Quicksand-600.ttf',28),TXT)
+    f=F('Quicksand-600.ttf',19)
+    for i,s_ in enumerate(steps):
+        done=i<k; cur=i==k; cx=W/2+(-128 if i%2==0 else 128); cy=806+(i//2)*58
+        d.rounded_rectangle([cx-118,cy,cx+118,cy+44],22,fill=(247,242,232,235) if not done else (156,175,136,240),outline=(40,84,107,190) if cur else (200,190,170,210),width=2)
+        w=d.textlength(s_,font=f)+(24 if done else 0); x=cx-w/2
+        if done: d.text((x,cy+11),'✓',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',19),fill=(255,255,255)); x+=24
+        d.text((x,cy+12),s_,font=f,fill=TEAL if not done else (255,255,255))
+    return L
+def render_phone(t,reduced=False):
+    im=BG.copy()
+    if not reduced:
+        for fx in EFFECTS: fx(im,t)
+    for n,fr,ms,(cx,gy),h,lk in LAYERS:
+        S=SC[n]; k=0 if reduced else int(t*1000/ms)
+        f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
+        im.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
+    if not reduced: petals(im,t)
+    im=im.crop(PH_CROP); im.alpha_composite(text_phone(t)); return im.convert('RGB')
+def video_phone(out,size=(432,768),secs=7.04,fps=25):
+    for f in glob.glob('tmp/*.png'): os.remove(f)
+    for i in range(int(secs*fps)): render_phone(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
     tag=sys.argv[1] if len(sys.argv)>1 else 'preview'
     video(f'/home/claude/art/loading_{tag}_wide.mp4',(1152,768))
-    video(f'/home/claude/art/loading_{tag}_phone.mp4',(432,768),crop=(480,0,1056,1024))
+    os.makedirs('tmp',exist_ok=True); video_phone(f'/home/claude/art/loading_{tag}_phone.mp4')
+    render_phone(2.0).save(f'/home/claude/art/loading_{tag}_phone_still.jpg',quality=88)
     # short GIF (2 walk cycles) for quick viewing in chat
     fr=[render(i*0.055).resize((768,512),Image.LANCZOS).convert('P',palette=Image.ADAPTIVE,colors=200) for i in range(32)]
     fr[0].save(f'/home/claude/art/loading_{tag}.gif',save_all=True,append_images=fr[1:],duration=55,loop=0)
