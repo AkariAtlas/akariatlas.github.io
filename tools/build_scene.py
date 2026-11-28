@@ -8,7 +8,7 @@ def frames(paths): return [Image.open(p).convert('RGBA') for p in sorted(glob.gl
 LAYERS=[]   # (name, frames, frame_ms, (x_center, ground_y), height_px, loop_kind)
 GROUND=680
 LAYERS.append(('dog',frames(f'{ART}/dog_v3/dog_walk/512/dog_walk_0*.png'),110,(520,GROUND+4),172,'loop'))
-LAYERS.append(('akari',frames(f'{ART}/akari_walk_0*.png') or frames(f'{ART}/frames/akari_walk_0*.png'),110,(728,GROUND),318,'loop'))
+LAYERS.append(('akari',frames('/home/claude/akariatlas.github.io/art/master/akari_hd/walk/hd/akari_walk_0*.png'),110,(728,GROUND),330,'loop'))
 for extra in json.load(open('extra_layers.json')) if os.path.exists('extra_layers.json') else []:
     LAYERS.append((extra['name'],frames(f"{ART}/{extra['glob']}"),extra['ms'],tuple(extra['pos']),extra['h'],extra.get('loop','loop')))
 def scaled(fr,h):
