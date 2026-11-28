@@ -16,8 +16,8 @@
  "motion": "bouncy trot: bigger leg swing, springy 34 px hops between steps, head lifted, fast tail, bandana flutter",
  "sizes": {
   "hd": [
-   1122,
-   982
+   1128,
+   986
   ],
   "512": [
    512,
@@ -30,14 +30,14 @@
  },
  "qa": {
   "hd_frame": [
-   1122,
-   982
+   1128,
+   986
   ],
   "feet_bottom_row": [
-   970,
-   936,
-   970,
-   936
+   971,
+   937,
+   971,
+   937
   ],
   "clipped_edge_px": [
    0,
@@ -57,7 +57,7 @@
    0.0,
    0.0
   ],
-  "loop_diff_last_to_first": 31.2,
-  "avg_step_diff": 26.84
+  "loop_diff_last_to_first": 26.4,
+  "avg_step_diff": 21.04
  }
 }

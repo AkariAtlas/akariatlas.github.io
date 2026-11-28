@@ -15,8 +15,8 @@
  "motion": "diagonal trot pairs swing about hips/shoulders with paw lift; tail wags twice per cycle; head nods; bandana flutters; body rises at passing",
  "sizes": {
   "hd": [
-   1122,
-   982
+   1128,
+   986
   ],
   "512": [
    512,
@@ -29,18 +29,18 @@
  },
  "qa": {
   "hd_frame": [
-   1122,
-   982
+   1128,
+   986
   ],
   "feet_bottom_row": [
-   969,
-   971,
    968,
    971,
-   969,
+   972,
    971,
-   971,
-   971
+   968,
+   972,
+   975,
+   972
   ],
   "clipped_edge_px": [
    0,
@@ -72,7 +72,7 @@
    0.0,
    0.0
   ],
-  "loop_diff_last_to_first": 15.47,
-  "avg_step_diff": 11.11
+  "loop_diff_last_to_first": 16.82,
+  "avg_step_diff": 12.25
  }
 }

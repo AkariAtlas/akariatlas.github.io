@@ -11,8 +11,8 @@
  "motion": "standing, all four paws planted; tail sweeps, hip wiggle, slight head tilt, bandana flutter",
  "sizes": {
   "hd": [
-   1122,
-   982
+   1128,
+   986
   ],
   "512": [
    512,
@@ -25,14 +25,14 @@
  },
  "qa": {
   "hd_frame": [
-   1122,
-   982
+   1128,
+   986
   ],
   "feet_bottom_row": [
-   970,
-   970,
-   970,
-   970
+   971,
+   971,
+   971,
+   971
   ],
   "clipped_edge_px": [
    0,
@@ -52,7 +52,7 @@
    0.0,
    0.0
   ],
-  "loop_diff_last_to_first": 6.91,
-  "avg_step_diff": 7.18
+  "loop_diff_last_to_first": 6.73,
+  "avg_step_diff": 6.82
  }
 }

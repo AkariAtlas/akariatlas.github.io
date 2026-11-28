@@ -8,11 +8,12 @@
  "animations": {
   "dog_walk": "dog_v3/dog_walk/manifest.json",
   "dog_tailwag": "dog_v3/dog_tailwag/manifest.json",
-  "dog_happytrot": "dog_v3/dog_happytrot/manifest.json"
+  "dog_happytrot": "dog_v3/dog_happytrot/manifest.json",
+  "dog_idle": "dog_v3/dog_idle/manifest.json"
  },
  "pending": [
-  "sitting 3",
-  "idle breathing 3"
+  "sitting 3 (needs a sitting drawing in the same style; bending the standing drawing tears the head and rear)"
  ],
- "canvas": "shared canvas + ground line (HD 1122x982; 512 and 256 versions). Walk and tail wag re-exported with 27 px more headroom for the happy-trot hop; their frames are otherwise unchanged."
+ "canvas": "shared canvas + ground line (HD 1128x986; 512 and 256 versions)",
+ "rig_fix": "exact inverse rotation for bent parts (fixes flattened paws); walk/tailwag/happytrot re-exported with it"
 }
