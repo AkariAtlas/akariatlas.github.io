@@ -1,0 +1,18 @@
+{
+ "canonical_reference": "art/src/dog_reference_standing.png (Cheerful_Watercolor_Shiba_Sticker.png)",
+ "current": "art/loading/dog_v3/",
+ "retired_do_not_use": [
+  "art/loading/dog_hd/ (trotting shiba, replaced at owner request)",
+  "art/loading/dog/ (210x173 dog from the loading art)"
+ ],
+ "animations": {
+  "dog_walk": "dog_v3/dog_walk/manifest.json",
+  "dog_tailwag": "dog_v3/dog_tailwag/manifest.json"
+ },
+ "pending": [
+  "happy trot 4",
+  "sitting 3",
+  "idle breathing 3"
+ ],
+ "canvas": "shared canvas + ground line (HD 1122x955; 512 and 256 versions)"
+}

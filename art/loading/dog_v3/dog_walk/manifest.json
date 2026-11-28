@@ -1,0 +1,78 @@
+{
+ "source": "ref_dog3.png (Cheerful_Watercolor_Shiba_Sticker.png, canonical)",
+ "frames": 8,
+ "order": [
+  "01 contact A",
+  "02",
+  "03 passing",
+  "04",
+  "05 contact B",
+  "06",
+  "07 passing",
+  "08"
+ ],
+ "timing_ms": 110,
+ "motion": "diagonal trot pairs (back-near+front-far vs back-far+front-near) swing about hips/shoulders with paw lift; tail wags twice per cycle; head nods; bandana flutters; body rises at passing",
+ "sizes": {
+  "hd": [
+   1122,
+   955
+  ],
+  "512": [
+   512,
+   436
+  ],
+  "256": [
+   256,
+   218
+  ]
+ },
+ "qa": {
+  "hd_frame": [
+   1122,
+   955
+  ],
+  "feet_bottom_row": [
+   942,
+   944,
+   941,
+   944,
+   942,
+   944,
+   944,
+   944
+  ],
+  "clipped_edge_px": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "stray_islands": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "halo_pct": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "loop_diff_last_to_first": 15.91,
+  "avg_step_diff": 11.42
+ }
+}

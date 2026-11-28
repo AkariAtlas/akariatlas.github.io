@@ -1,0 +1,58 @@
+{
+ "source": "ref_dog3.png (Cheerful_Watercolor_Shiba_Sticker.png, canonical)",
+ "frames": 4,
+ "order": [
+  "01 neutral",
+  "02 tail one way, hips and head follow",
+  "03 neutral",
+  "04 tail the other way"
+ ],
+ "timing_ms": 120,
+ "motion": "standing, all four paws planted; tail sweeps, hip wiggle, slight head tilt, bandana flutter",
+ "sizes": {
+  "hd": [
+   1122,
+   955
+  ],
+  "512": [
+   512,
+   436
+  ],
+  "256": [
+   256,
+   218
+  ]
+ },
+ "qa": {
+  "hd_frame": [
+   1122,
+   955
+  ],
+  "feet_bottom_row": [
+   943,
+   943,
+   943,
+   943
+  ],
+  "clipped_edge_px": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "stray_islands": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "halo_pct": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "loop_diff_last_to_first": 7.1,
+  "avg_step_diff": 7.38
+ }
+}
