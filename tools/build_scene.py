@@ -174,6 +174,49 @@ def video_wide_journey(out,size=(1152,768),fps=25):
     for f in glob.glob('tmp/*.png'): os.remove(f)
     for i in range(int(W_T*fps)): render_wide_journey(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
+# ---------- wide journey v2: expressions along the walk ----------
+P_DIR='/home/claude/akariatlas.github.io/art/master/akari_hd/poses/'
+_PC={}
+def pose_img(n,h=330):
+    if n not in _PC:
+        w=Image.open(P_DIR+f'akari_{n}.png').convert('RGBA'); _PC[n]=w.resize((round(w.width*h/w.height),h),Image.LANCZOS)
+    return _PC[n]
+# (start, end, kind, arg, moving)
+TL=[(0.0,2.6,'walk',None,1),(2.6,4.6,'cycle',['map_walk_a','map_walk_b','map_walk_c','map_walk_d','map_walk_e'],1),(4.6,5.4,'pose','map_stand',0),
+    (5.4,7.2,'walk',None,1),(7.2,7.9,'pose','wave',0),(7.9,9.3,'cycle',['cheer_walk','cheer_skip'],1),(9.3,9.9,'pose','cheer_jump',0),
+    (9.9,11.4,'walk',None,1),(11.4,12.1,'pose','celebrate',0),(12.1,12.8,'pose','arms_open',0),(12.8,15.0,'cycle',['happy_stand_a','happy_stand_b','idle_hold_straps_a','idle_hold_straps_b'],0)]
+J_T=15.0; X0=-160; X1=1180
+MOVE=sum(e-s_ for s_,e,k,a,m in TL if m)
+def akari_x(t):
+    d=0
+    for s_,e,k,a,m in TL:
+        if m: d+=max(0,min(t,e)-s_)
+    return X0+(X1-X0)*d/MOVE
+def akari_frame(t):
+    for s_,e,k,a,m in TL:
+        if s_<=t<e:
+            if k=='walk': S=SC['akari']; return S[int(t*1000/110)%len(S)],m
+            if k=='pose': return pose_img(a),m
+            per=0.22 if m else 0.55; return pose_img(a[int((t-s_)/per)%len(a)]),m
+    return pose_img('idle_hold_straps_a'),0
+def render_wide_journey(t):
+    t=t%J_T; im=BG.copy()
+    for fx in EFFECTS: fx(im,t)
+    for n,fr,ms,(cx,gy),h,lk in LAYERS:
+        if n in ('dog','akari'): continue
+        S=SC[n]; k=int(t*1000/ms); f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
+        im.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
+    ax=akari_x(t); f,moving=akari_frame(t)
+    bob=0 if moving else 0
+    D=SC['dog'] if moving else SC['dog_wag']; df=D[int(t*1000/110)%len(D)]
+    im.alpha_composite(df,(round(ax-200-df.width/2),round(GROUND+4-df.height)))
+    im.alpha_composite(f,(round(ax-f.width/2),round(GROUND-f.height+bob)))
+    petals(im,t); im.alpha_composite(text_layer(min(t,6)))
+    return im.convert('RGB')
+def video_wide_journey(out,size=(1152,768),fps=25):
+    for f in glob.glob('tmp/*.png'): os.remove(f)
+    for i in range(int(J_T*fps)): render_wide_journey(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
     tag=sys.argv[1] if len(sys.argv)>1 else 'preview'
     video(f'/home/claude/art/loading_{tag}_wide.mp4',(1152,768))
