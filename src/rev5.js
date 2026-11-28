@@ -54,3 +54,63 @@ body{background:#F7F2E8 url(/art/ui/paper_wash.webp) center top/cover fixed!impo
 .card{background:#fffdf8f0!important;border:0!important;border-radius:20px!important;box-shadow:0 2px 0 #E6DCCB,0 8px 22px #28546b14!important}
 .card>h2{color:#28546B}
 `; document.head.appendChild(st) })();
+
+/* ---- Quick visual refresh (approved): loading-scene watercolor header + Akari per tab, playful buttons & inputs,
+   one-line tips, airier cards. Pure presentation: no feature, handler or data path changed. Header-art setting kept. */
+const R5W = '/art/loading/web/', R5U = '/art/ui/';
+const R5AK = { today: 'wave', plan: 'map_stand', explore: 'cheer_hop', money: 'straps_stand_c', docs: 'happy_stand_a' };
+const R5SAY = { today: 'Ready for today?', plan: 'Let’s plan an adventure!', explore: 'Where to next?', money: 'Budget check!', docs: 'All packed?' };
+const r5ArtOrig = typeof artHeader === 'function' ? artHeader : null;
+function r5Tab() { return document.querySelector('nav button.on')?.dataset.v || 'today' }
+artHeader = function () { const sc = document.querySelector('.scene'); if (!sc) return; const pref = localStorage.getItem('ak_season');
+  if (pref && pref !== 'auto' && pref !== 'atlas') { sc.querySelector('.r5hd')?.remove(); sc.classList.remove('r5on'); return r5ArtOrig && r5ArtOrig() }
+  sc.querySelector('.artScene')?.closest('picture')?.remove(); sc.querySelector('.artScrim')?.remove(); sc.classList.remove('artOn'); sc.classList.add('r5on');
+  if (!sc.querySelector('.r5hd')) sc.insertAdjacentHTML('afterbegin', `<div class="r5hd" aria-hidden="true"><picture><source media="(min-width:900px)" srcset="${R5U}header_wide.webp"><img class="r5bg" src="${R5U}header_phone.webp" alt="" decoding="async"></picture><div class="r5scrim"></div><div class="r5akw"><span class="r5say"></span><img class="r5ak" alt="" decoding="async"></div></div>`);
+  r5Akari() };
+function r5Akari() { const v = r5Tab(), im = document.querySelector('.r5ak'); if (!im) return; const src = `${R5W}p_${R5AK[v] || 'wave'}.webp`;
+  if (!im.src.endsWith(src)) { im.src = src; const s = document.querySelector('.r5say'); s.textContent = R5SAY[v] || ''; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop') } }
+document.addEventListener('click', e => { if (e.target.closest('nav button')) setTimeout(r5Akari, 30) });
+setInterval(() => { const e = document.querySelector('#todayCard .artEmpty'); if (e && !e.dataset.r5) { e.dataset.r5 = 1; e.src = R5W + 'p_wave.webp'; e.style.height = '120px'; e.style.width = 'auto' } }, 1200);
+setTimeout(artHeader, 350); on('today:render', () => setTimeout(artHeader, 260));
+// header-art setting: add the new watercolor as the default choice
+setInterval(() => { const sel = document.getElementById('artSeason'); if (sel && !sel.querySelector('[value="atlas"]')) { sel.insertAdjacentHTML('afterbegin', '<option value="atlas">Akari Atlas watercolor (new)</option>'); if (!localStorage.getItem('ak_season') || localStorage.getItem('ak_season') === 'auto') sel.value = 'atlas' } }, 1500);
+// tips: one line; tap the text to read it all
+document.addEventListener('click', e => { const t = e.target.closest('.tabHint > span'); if (t) t.parentNode.classList.toggle('open') });
+(function () { const st = document.createElement('style'); st.textContent = `
+body:not(.dark) .scene{position:relative!important;height:clamp(150px,22vw,200px)!important;background:#F7F2E8}
+.scene.r5on>svg,.scene.r5on .wxfx{display:none}
+.r5hd{position:absolute;inset:0;z-index:0}.r5hd picture,.r5bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 60%}
+.r5scrim{position:absolute;inset:0;background:linear-gradient(90deg,#F7F2E8f0 0%,#F7F2E8c0 34%,#F7F2E800 62%),linear-gradient(0deg,#F7F2E8 0%,#F7F2E800 34%)}
+.r5akw{position:absolute;right:clamp(8px,4vw,64px);bottom:0;height:68%;display:flex;align-items:flex-end;gap:4px}
+.r5ak{height:100%;width:auto;max-height:136px;animation:r5bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes r5bob{50%{transform:translateY(-4px) rotate(1deg)}}
+.r5say{align-self:flex-start;margin-top:12%;background:#fffdf8;color:#28546B;font:700 13px Quicksand,sans-serif;padding:6px 11px;border-radius:16px 16px 4px 16px;box-shadow:0 3px 10px #28546b22;white-space:nowrap}
+.r5say.pop{animation:r5pop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes r5pop{from{transform:scale(.4);opacity:0}}
+.scene.r5on .hero{z-index:2;color:#28546B!important;text-shadow:0 0 10px #F7F2E8,0 0 2px #F7F2E8!important;left:clamp(14px,3vw,40px)!important;bottom:clamp(12px,2vw,22px)!important}
+.scene.r5on .hero h1{color:#28546B!important;font-size:clamp(22px,3.4vw,34px)!important}.scene.r5on .hero .brand{color:#5f6460}
+.scene.r5on .wxbox{z-index:2;color:#28546B!important;background:#fffdf8d9;border-radius:14px;padding:4px 10px;text-shadow:none!important}
+.scene.r5on .topbtns{z-index:3}.scene.r5on .topbtns>*{background:#fffdf8e6!important;color:#28546B!important;box-shadow:0 2px 8px #28546b1f}
+.scene.r5on .artBuddy{display:none!important}
+.scene.r5on .wxbox{position:absolute!important;top:58px!important;right:12px!important;bottom:auto!important;left:auto!important;font-size:13px}
+@media (min-width:900px){.r5scrim{background:linear-gradient(90deg,#F7F2E8e6 0%,#F7F2E880 22%,#F7F2E800 40%),linear-gradient(0deg,#F7F2E8 0%,#F7F2E800 30%)}.scene.r5on .wxbox{right:clamp(170px,14vw,240px)!important}}
+@media (max-width:420px){.r5say{display:none}.scene.r5on .wxbox{display:none}}
+/* airier layout */
+body:not(.dark) .wrap{max-width:760px}
+body:not(.dark) .card{padding:18px!important;margin:16px 0!important;border-radius:24px!important;box-shadow:0 1px 0 #E6DCCB,0 10px 26px #28546b0f!important}
+.card>h2{font-size:clamp(18px,2.2vw,21px);letter-spacing:.2px;margin-bottom:10px}
+/* playful buttons */
+body:not(.dark) .act{min-height:44px;border-radius:999px!important;background:#28546B!important;color:#fff!important;padding:0 20px!important;font:700 15px Quicksand,sans-serif!important;box-shadow:0 3px 0 #1b3b4c!important;transition:transform .12s,box-shadow .12s}
+body:not(.dark) .act:active{transform:translateY(2px);box-shadow:0 1px 0 #1b3b4c!important}
+body:not(.dark) .pill{min-height:40px;border-radius:999px!important;background:#fffdf8!important;color:#28546B!important;border:1.5px solid #D9CFBC!important;box-shadow:0 2px 0 #E6DCCB!important;padding:0 14px!important;font:700 14px Quicksand,sans-serif!important}
+body:not(.dark) .pill.on,body:not(.dark) .pill[aria-pressed="true"]{background:#28546B!important;color:#fff!important;border-color:#28546B!important}
+body:not(.dark) input:not([type=checkbox]):not([type=radio]):not([type=range]),body:not(.dark) select,body:not(.dark) textarea{min-height:44px;border-radius:14px!important;border:1.5px solid #D9CFBC!important;background:#fffdf8!important;padding:10px 12px!important;font-size:16px!important}
+body:not(.dark) input:focus,body:not(.dark) select:focus,body:not(.dark) textarea:focus,.act:focus-visible,.pill:focus-visible{outline:3px solid #E7BD68!important;outline-offset:1px}
+input[type=checkbox]{accent-color:#9CAF88;width:20px;height:20px}
+/* tips folded to one line */
+.tabHint{min-height:44px;background:#fffdf8!important;border:1.5px dashed #E7BD68;border-radius:999px!important;padding:2px 4px 2px 14px!important;margin:4px 0 12px!important;font-size:14px!important}
+.tabHint>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#343B3B}
+.tabHint.open{border-radius:18px!important;align-items:flex-start;padding:10px 6px 10px 14px!important}.tabHint.open>span{white-space:normal}
+.tabHint button{width:44px;height:40px;padding:0!important;border-radius:999px!important;background:transparent!important;font-size:0!important;flex:none}
+.tabHint button:after{content:"✕";font:700 16px Quicksand,sans-serif;color:#5f6460}
+@media (prefers-reduced-motion:reduce){.r5ak,.r5say.pop{animation:none}}
+`; document.head.appendChild(st) })();
