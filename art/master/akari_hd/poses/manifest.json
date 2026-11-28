@@ -1,0 +1,121 @@
+[
+ {
+  "file": "akari_map_stand.png",
+  "size": [
+   897,
+   1175
+  ]
+ },
+ {
+  "file": "akari_map_walk_a.png",
+  "size": [
+   907,
+   1182
+  ]
+ },
+ {
+  "file": "akari_cheer_jump.png",
+  "size": [
+   936,
+   1197
+  ]
+ },
+ {
+  "file": "akari_cheer_walk.png",
+  "size": [
+   1009,
+   1180
+  ]
+ },
+ {
+  "file": "akari_wave.png",
+  "size": [
+   920,
+   1184
+  ]
+ },
+ {
+  "file": "akari_happy_stand_a.png",
+  "size": [
+   891,
+   1187
+  ]
+ },
+ {
+  "file": "akari_happy_stand_b.png",
+  "size": [
+   891,
+   1187
+  ]
+ },
+ {
+  "file": "akari_cheer_both.png",
+  "size": [
+   978,
+   1180
+  ]
+ },
+ {
+  "file": "akari_idle_hold_straps_a.png",
+  "size": [
+   840,
+   1166
+  ]
+ },
+ {
+  "file": "akari_idle_hold_straps_b.png",
+  "size": [
+   840,
+   1166
+  ]
+ },
+ {
+  "file": "akari_celebrate.png",
+  "size": [
+   959,
+   1184
+  ]
+ },
+ {
+  "file": "akari_map_walk_b.png",
+  "size": [
+   1036,
+   1183
+  ]
+ },
+ {
+  "file": "akari_map_walk_c.png",
+  "size": [
+   928,
+   1190
+  ]
+ },
+ {
+  "file": "akari_map_walk_d.png",
+  "size": [
+   964,
+   1187
+  ]
+ },
+ {
+  "file": "akari_cheer_skip.png",
+  "size": [
+   1006,
+   1186
+  ]
+ },
+ {
+  "file": "akari_arms_open.png",
+  "size": [
+   1052,
+   1184
+  ]
+ },
+ {
+  "file": "akari_map_walk_e.png",
+  "size": [
+   1035,
+   1183
+  ]
+ }
+]
