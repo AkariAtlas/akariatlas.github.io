@@ -179,3 +179,49 @@ setInterval(() => { const hd = document.querySelector('.r5hd'); if (!hd || hd.qu
 @media (max-width:360px){.r5akw{right:0!important}.scene.r5on .hero h1{font-size:19px!important;max-width:58vw}.r5hy{width:96px}}
 @media (prefers-reduced-motion:reduce){.r5br,.r5hy{animation:none}.r5pts{display:none}}
 `; document.head.appendChild(st) })();
+
+/* ---- Akari walks into the header (from the left to her spot) and stops on the tab's pose.
+   Petals drift from the branch and trail behind her; a plane crosses the sky.
+   Web Animations API (cancellable, seekable). Reduced motion: she simply appears in her pose, no petals or plane. */
+let R5E = null;
+function r5Enter() { const w = document.querySelector('.r5akw'), hd = document.querySelector('.r5hd'), im = document.querySelector('.r5ak'), wk = document.querySelector('.r5walk');
+  if (!w || !hd || !im || !wk) return; if (R5RM) return r5Home();
+  if (R5E) { R5E.cancel(); R5E = null }
+  const W = hd.clientWidth, wide = W >= 700, dist = Math.round(wide ? Math.min(W * .58, 1300) : Math.min(W * .32, 120));
+  const dur = Math.round(Math.max(1300, Math.min(4300, dist / (wide ? .3 : .1))));
+  wk.hidden = false; im.hidden = true; R5M.walking = true; R5M.state = 'enter'; R5M.until = 0;
+  const sb = document.querySelector('.r5say'); if (sb) sb.style.visibility = 'hidden';
+  const a = w.animate([{ transform: `translateX(${-dist}px)` }, { transform: 'translateX(0)' }], { duration: dur, easing: 'linear' }); R5E = a;
+  a.onfinish = () => { if (R5E !== a) return; R5E = null; R5M.walking = false; wk.hidden = true; im.hidden = false; if (sb) sb.style.visibility = ''; R5M.state = 'home'; r5Home() } }
+window.r5Enter = r5Enter;
+document.addEventListener('click', e => { if (e.target.closest('nav button:not(.r5fab)')) setTimeout(r5Enter, 50) }, true);
+(function waitHdr() { if (document.querySelector('.r5walk')) setTimeout(r5Enter, 150); else setTimeout(waitHdr, 300) })();
+// tab-change home pose and scroll-walk must not cut the entrance short
+const r5HomeOrig = r5Home; r5Home = function () { if (R5M.state === 'enter') return; return r5HomeOrig() };
+const r5WalkOrig = r5Walk; r5Walk = function (on) { if (R5M.state === 'enter') return; return r5WalkOrig(on) };
+// petals: some from the branch, more around Akari (she carries the sakura with her)
+function r5Petal(nearAkari) { const hd = document.querySelector('.r5hd'), w = document.querySelector('.r5akw'); if (!hd || R5RM) return;
+  const r = hd.getBoundingClientRect(); let x, y = -18;
+  if (nearAkari && w) { const a = w.getBoundingClientRect(); x = a.left - r.left + Math.random() * a.width * 1.1 - a.width * .25; y = a.top - r.top - 10 + Math.random() * 20 } else x = Math.random() * r.width * .75;
+  const p = document.createElement('img'); p.className = 'r5pf'; p.alt = ''; p.src = R5U + (Math.random() < .5 ? 'petal_a' : 'petal_b') + '.webp';
+  p.style.cssText = `left:${x}px;top:${y}px;--s:${(nearAkari ? .55 + Math.random() * .45 : .8 + Math.random() * .6).toFixed(2)};--dx:${Math.round((Math.random() - .65) * 110)}px;animation-duration:${(2.6 + Math.random() * 2).toFixed(1)}s`;
+  (hd.querySelector('.r5pts') || hd).appendChild(p); p.addEventListener('animationend', () => p.remove()) }
+window.r5Petal = r5Petal;
+if (!window.R5NOSPAWN) setInterval(() => { if (document.hidden) return; r5Petal(false); if (R5M.walking) r5Petal(true); else if (Math.random() < .35) r5Petal(true) }, 650);
+// airplane crossing the sky every ~26 s
+setInterval(() => { const hd = document.querySelector('.r5hd'); if (hd && !hd.querySelector('.r5plane')) hd.insertAdjacentHTML('beforeend', `<img class="r5plane" src="${R5U}plane_cruise.webp" alt="">`) }, 900);
+(function () { const st = document.createElement('style'); st.textContent = `
+.r5pt{width:calc(24px * var(--s))!important}
+.r5pf{position:absolute;width:calc(22px * var(--s));height:auto;pointer-events:none;animation-name:r5fall2;animation-timing-function:linear;animation-fill-mode:forwards;opacity:.9}
+.r5pts{z-index:1!important}
+@keyframes r5fall2{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(calc(var(--dx) * .4),40px) rotate(120deg)}60%{transform:translate(calc(var(--dx) * .7),85px) rotate(240deg)}100%{transform:translate(var(--dx),170px) rotate(400deg);opacity:0}}
+.r5plane{position:absolute;top:12%;left:0;width:clamp(64px,7vw,110px);height:auto;z-index:1;animation:r5fly 26s linear infinite;pointer-events:none}
+@keyframes r5fly{0%{transform:translate(-150px,26px) rotate(-3deg)}48%{transform:translate(calc(100vw + 40px),-8px) rotate(-3deg)}48.01%,100%{transform:translate(calc(100vw + 300px),-8px)}}
+@media (prefers-reduced-motion:reduce){.r5plane,.r5pf{display:none}}
+`; document.head.appendChild(st) })();
+(function () { const st = document.createElement('style'); st.textContent = `
+.r5walk{--wh:96px;--ww:calc(var(--wh) * 232 / 330);height:var(--wh)!important;width:var(--ww)!important;background-size:calc(var(--ww) * 8) var(--wh)!important;animation:r5wfx .88s steps(8) infinite!important}
+@media (min-width:900px){.r5walk{--wh:120px}}
+@keyframes r5wfx{from{background-position:0 0}to{background-position:calc(var(--ww) * -8) 0}}
+@media (prefers-reduced-motion:reduce){.r5walk{animation:none!important}}
+`; document.head.appendChild(st) })();
