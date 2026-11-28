@@ -231,3 +231,38 @@ setInterval(() => { const hd = document.querySelector('.r5hd'); if (hd && !hd.qu
 setInterval(() => { const tb = document.querySelector('.scene .topbtns'), f = $('talkFab'); if (!tb || !f || $('r5talk')) return;
   tb.insertAdjacentHTML('afterbegin', '<button id="r5talk" title="Live translator" aria-label="Live translator">🗣️</button>'); $('r5talk').onclick = () => f.click(); f.classList.add('r5hide') }, 900);
 (function () { const st = document.createElement('style'); st.textContent = '#talkFab.r5hide{display:none!important}'; document.head.appendChild(st) })();
+
+/* ---- Header buttons: one cohesive watercolor-style SVG icon set (vector = sharp on every screen) ----
+   Same buttons, same handlers; only the icons/labels change. Sync chip keeps the app's own status text. */
+const R5SV = {
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2.6" fill="#EFE7D6" stroke="#28546B" stroke-width="1.8"/><rect x="9" y="6" width="6" height="10" rx="1" fill="#91CBE0" opacity=".7"/><circle cx="12" cy="18.3" r="1" fill="#28546B"/>',
+  cloud: '<path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.6 5.2 5.2 0 0 0-9.9-1.3A4.4 4.4 0 0 0 7.5 18.5z" fill="#d9ecf3" stroke="#28546B" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14.5l2 2 3.5-4" fill="none" stroke="#6c8259" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  cloudWarn: '<path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.6 5.2 5.2 0 0 0-9.9-1.3A4.4 4.4 0 0 0 7.5 18.5z" fill="#fbe7dd" stroke="#28546B" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11.5v3" stroke="#c9624a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.1" fill="#c9624a"/>',
+  sync: '<path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.6 5.2 5.2 0 0 0-9.9-1.3A4.4 4.4 0 0 0 7.5 18.5z" fill="#f6ead0" stroke="#28546B" stroke-width="1.8" stroke-linejoin="round"/><g fill="#E7BD68"><circle cx="9.5" cy="15" r="1.1"/><circle cx="12" cy="15" r="1.1"/><circle cx="14.5" cy="15" r="1.1"/></g>',
+  sound: '<path d="M4.5 9.5h3l4-3.5v12l-4-3.5h-3z" fill="#f6ead0" stroke="#28546B" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.8a7 7 0 0 1 0 10.4" fill="none" stroke="#E98B73" stroke-width="1.8" stroke-linecap="round"/>',
+  moon: '<path d="M16.5 15.8A6.5 6.5 0 0 1 9 6.2a6.6 6.6 0 1 0 7.5 9.6z" fill="#f6ead0" stroke="#28546B" stroke-width="1.8" stroke-linejoin="round"/><circle cx="17.2" cy="6.5" r="1" fill="#E7BD68"/><circle cx="19.2" cy="10" r=".7" fill="#E7BD68"/>',
+  sun: '<circle cx="12" cy="12" r="4.2" fill="#E7BD68" stroke="#28546B" stroke-width="1.8"/><g stroke="#E98B73" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M6 18l1.4-1.4M16.6 7.4L18 6"/></g>',
+  gear: '<path d="M12 3.6l1.5.3.5 2a6 6 0 0 1 1.6.9l2-.6 1 1.2-.9 1.9a6 6 0 0 1 .5 1.8l1.8 1-.3 1.5-2 .5a6 6 0 0 1-.9 1.6l.6 2-1.2 1-1.9-.9a6 6 0 0 1-1.8.5l-1 1.8-1.5-.3-.5-2a6 6 0 0 1-1.6-.9l-2 .6-1-1.2.9-1.9a6 6 0 0 1-.5-1.8l-1.8-1 .3-1.5 2-.5a6 6 0 0 1 .9-1.6l-.6-2 1.2-1 1.9.9a6 6 0 0 1 1.8-.5z" fill="#dfe8d6" stroke="#28546B" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="#fffdf8" stroke="#28546B" stroke-width="1.6"/>',
+  talk: '<path d="M5 6.5h10.5a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H11l-3.5 3v-3H5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2z" fill="#fbe1d9" stroke="#28546B" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10.2h4M7 12.8h6" stroke="#c9624a" stroke-width="1.6" stroke-linecap="round"/><path d="M18.8 9.5H20a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 20 17h-.8v2.2L16.8 17" fill="none" stroke="#3C6E86" stroke-width="1.5" stroke-linejoin="round"/>'
+};
+const r5Svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" class="r5svg">${R5SV[k]}</svg>`;
+function r5SyncIcon(t) { const s = String(t).toLowerCase(); return /reconnect|fail|error|offline|can.t|not/.test(s) ? 'cloudWarn' : /sync|saving|…|\.\.\./.test(s) ? 'sync' : /google|drive|cloud|shared|sync'd|synced/.test(s) ? 'cloud' : 'phone' }
+const r5SetSync0 = setSync; setSync = function (t) { r5SetSync0(t); const el = $('sync'); if (!el) return; const txt = String(t).replace(/^[^\p{L}\p{N}]+/u, '').trim(); el.innerHTML = `${r5Svg(r5SyncIcon(t))}<span>${esc(txt)}</span>`; el.title = txt };
+function r5Icons() { const tb = document.querySelector('.scene .topbtns'); if (!tb) return;
+  const s = $('sync'); if (s && !s.querySelector('.r5svg')) setSync(s.textContent || 'This phone');
+  tb.querySelectorAll('button').forEach(b => { const oc = b.getAttribute('onclick') || '', id = b.id;
+    const k = id === 'themeBtn' ? (document.body.classList.contains('dark') ? 'sun' : 'moon') : id === 'r5talk' ? 'talk' : /weather\(/.test(oc) ? 'sound' : /settings|openSettings/i.test(oc + id + b.title) || /⚙/.test(b.textContent) ? 'gear' : null;
+    if (!k || b.dataset.r5i === k) return; b.dataset.r5i = k; b.innerHTML = r5Svg(k);
+    b.setAttribute('aria-label', { sun: 'Light theme', moon: 'Dark theme', talk: 'Live translator', sound: 'Hear the weather', gear: 'Settings' }[k]) }) }
+setInterval(r5Icons, 600);
+(function () { const st = document.createElement('style'); st.textContent = `
+.scene .topbtns{display:flex;align-items:center;gap:8px}
+.scene .topbtns>button{width:44px!important;height:44px!important;min-width:44px;padding:0!important;border:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:#fffdf8f2!important;box-shadow:0 0 0 1.5px #E6DCCB,0 4px 12px #28546b1f!important;cursor:pointer;font-size:0!important}
+.scene .topbtns>button:active{transform:translateY(1px)}.scene .topbtns>button:focus-visible{outline:3px solid #E7BD68;outline-offset:2px}
+.scene .topbtns .r5svg{width:26px;height:26px;display:block}
+#sync{display:inline-flex!important;align-items:center;gap:6px;height:36px;padding:0 12px 0 6px!important;border-radius:999px!important;background:#fffdf8f2!important;box-shadow:0 0 0 1.5px #E6DCCB,0 4px 12px #28546b1f!important;font:700 13px Quicksand,sans-serif!important;color:#28546B!important;white-space:nowrap;max-width:44vw;overflow:hidden}
+#sync .r5svg{width:24px;height:24px;flex:none}#sync span{overflow:hidden;text-overflow:ellipsis}
+body.dark .r5svg [stroke="#28546B"]{stroke:#F7F2E8}body.dark .r5svg [fill="#28546B"]{fill:#F7F2E8}
+@media (max-width:359px){#sync span{display:none}#sync{padding:0 6px!important;width:36px;justify-content:center}}
+body.dark .scene .topbtns>button,body.dark #sync{background:#1f3340f0!important;box-shadow:0 0 0 1.5px #3c5666!important;color:#F7F2E8!important}
+`; document.head.appendChild(st) })();
