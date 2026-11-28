@@ -1,0 +1,110 @@
+{
+ "source": "ref_loading.png (approved loading screen, untouched)",
+ "sha1": "b487f92c4709c6f8117791a5434aefbc8ee75374",
+ "walk": {
+  "sheet": "akari_walk_sheet.png",
+  "sheet_1x": "akari_walk_sheet@1x.png",
+  "frames": [
+   "frames/akari_walk_01.png",
+   "frames/akari_walk_02.png",
+   "frames/akari_walk_03.png",
+   "frames/akari_walk_04.png",
+   "frames/akari_walk_05.png",
+   "frames/akari_walk_06.png",
+   "frames/akari_walk_07.png",
+   "frames/akari_walk_08.png"
+  ],
+  "frame_w": 295,
+  "frame_h": 330,
+  "count": 8,
+  "layout": "horizontal strip, left to right",
+  "direction": "walking right",
+  "timing": {
+   "fps": 9,
+   "frame_ms": 110,
+   "cycle_ms": 880,
+   "css": "animation: walk .88s steps(8) infinite"
+  },
+  "ground_line_y": 318,
+  "poses": [
+   "01 contact (front foot forward)",
+   "02 down/settle",
+   "03 passing, back foot lifting",
+   "04 up",
+   "05 opposite contact",
+   "06 down",
+   "07 passing, front foot lifting",
+   "08 up"
+  ],
+  "motion": "legs swing past each other from the hips with the swinging foot lifted; front arm swings opposite the front leg; trailing hair, backpack and scarf have lagged secondary motion; body bounces with the steps. Every frame is the same approved drawing, so face, outfit, camera and accessories never change.",
+  "qa": {
+   "frame_size": [
+    295,
+    330
+   ],
+   "same_size": true,
+   "feet_bottom_row": [
+    318,
+    318,
+    318,
+    318,
+    318,
+    318,
+    318,
+    318
+   ],
+   "head_top_row": [
+    14,
+    12,
+    7,
+    4,
+    3,
+    8,
+    10,
+    13
+   ],
+   "clipped_edge_px": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "halo_pct_of_edge_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "loop_diff_8_to_1": 16.71,
+   "avg_step_diff": 21.59
+  }
+ },
+ "background": {
+  "files": [
+   "loading_bg_1536x1024.png",
+   "loading_bg_wide.webp/.avif",
+   "loading_bg_portrait.webp/.avif (576x1024 native crop)",
+   "loading_bg_with_title_area.png"
+  ],
+  "fixes_rev2": [
+   "upper-right cut-off roof fragment faded out",
+   "sky behind Akari rebuilt as a smooth wash (no repeated petals)",
+   "hills and skyline no longer duplicated; buildings only where the original had them",
+   "railing seams softened; motion marks removed"
+  ]
+ },
+ "not_yet": [
+  "dog",
+  "other Akari sequences",
+  "environment animations",
+  "app integration"
+ ]
+}
