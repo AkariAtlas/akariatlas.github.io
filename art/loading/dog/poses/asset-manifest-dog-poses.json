@@ -1,0 +1,78 @@
+{
+ "source": "ref_loading.png (approved loading screen); same dog_still.png drawing as the walk",
+ "timing_ms": {
+  "dog_idle": [
+   400,
+   400,
+   400
+  ],
+  "dog_tailwag": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "dog_happy": [
+   160,
+   140,
+   200
+  ]
+ },
+ "loops": {
+  "dog_idle": "ping-pong 1-2-3-2",
+  "dog_tailwag": "loop",
+  "dog_happy": "play once or loop with 1 s pause"
+ },
+ "qa": {
+  "dog_idle": {
+   "frames": 3,
+   "frame_w": 214,
+   "frame_h": 177,
+   "feet_bottom_row": [
+    169,
+    169,
+    169
+   ],
+   "clipped_edge_px": [
+    0,
+    0,
+    0
+   ]
+  },
+  "dog_tailwag": {
+   "frames": 4,
+   "frame_w": 214,
+   "frame_h": 177,
+   "feet_bottom_row": [
+    169,
+    169,
+    169,
+    169
+   ],
+   "clipped_edge_px": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dog_happy": {
+   "frames": 3,
+   "frame_w": 214,
+   "frame_h": 177,
+   "feet_bottom_row": [
+    169,
+    160,
+    165
+   ],
+   "clipped_edge_px": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "not_produced": {
+  "dog_sit_3": "needs a new drawing of the dog sitting; bending a standing drawing into a sit would distort it"
+ }
+}
