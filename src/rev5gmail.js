@@ -19,7 +19,7 @@ function r5GmRender() { const c = $('r5gm'); if (!c) return; const live = GMS.to
    <label class="r5gmT"><input type="checkbox" role="switch" id="r5gmAuto" ${R5G.on ? 'checked' : ''}><span class="r5sw" aria-hidden="true"><i></i></span><span><b>Keep my trip synced from Gmail</b><span class="muted">Finds upcoming flights & stays (read-only) and adds them to your trip.</span></span></label>
    <div class="r5gmS"><img src="/art/ui/board.webp" alt=""><div><span>${R5G.who ? `✉️ <b>${esc(R5G.who)}</b>` : '✉️ No account connected'}</span><span id="r5gmSt">🕒 Last checked: ${when}${live ? ' · <b class="r5ok">connected</b>' : ''}</span></div></div>
    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="act" id="r5gmNow">🔄 Check Gmail now</button><button class="pill" onclick="openPasteImport()">📋 Paste a booking email</button>${R5G.on ? '<button class="pill" id="r5gmOff">Turn off</button>' : ''}</div>
-   <p class="muted" style="font-size:13px;margin:10px 0 0">While the app is open and connected, it re-checks about every 6 hours; otherwise it asks once a week. Google asks you to sign in again after about an hour. Only emails from the last 13 months that look like bookings are read, on this device. Bookings it finds are added to your trip (and sync wherever your trip syncs).</p>
+   <p class="muted" style="font-size:13px;margin:10px 0 0">Akari re-checks about every 6 hours while the app is open. Once you’ve said yes, she reconnects quietly on your next tap after Google’s hourly sign-in expires, as long as you’re still signed in to Google on this browser. Only booking-like emails from the last 13 months are read, on this device; bookings found are added to your trip.</p>
    <p class="muted" style="font-size:13px;margin:6px 0 0">Note: until Google verifies Akari Atlas for Gmail access, only Google accounts added as test users can connect. Pasting or uploading a booking email always works.</p>`;
   $('r5gmNow').onclick = r5GmConnect; $('r5gmAuto').onchange = e => e.target.checked ? r5GmConnect() : r5GmOff(); $('r5gmOff') && ($('r5gmOff').onclick = r5GmOff) }
 function r5GmMount() { if ($('r5gm')) return; const ss = [...document.querySelectorAll('#v-docs .card h2')].find(h => /Sync & settings/.test(h.textContent))?.closest('.card'); if (!ss) return;
@@ -59,3 +59,11 @@ body.dark #r5gm h2{color:#F7F2E8!important}body.dark .r5gmSay{color:#9fd3e6}
 .r5gmS{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13.5px;color:#5f6460}
 body.dark .r5gmT b{color:#F7F2E8}body.dark .r5gmS{color:#c9d4d8}
 `; document.head.appendChild(st) })();
+
+/* ---- Stay connected: same pattern the Drive sync already uses (silent token re-request, prompt:'') ----
+   After the first consent, Google reissues a token without a popup while the user is still signed in to Google.
+   Browsers allow it only right after a tap, so we renew on the user's next tap once the token is (nearly) expired. */
+async function r5GmSilent() { if (!R5G.on || (GMS.tok && Date.now() < GMS.exp - 120e3) || R5G.busy) return; R5G.busy = true;
+  try { await loadGIS(); const tok = await new Promise(res => { try { google.accounts.oauth2.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/gmail.readonly', prompt: '', login_hint: R5G.who || undefined, callback: r => res(r.error ? null : r), error_callback: () => res(null) }).requestAccessToken() } catch (e) { res(null) } });
+    if (tok) { GMS.tok = tok.access_token; GMS.exp = Date.now() + (tok.expires_in || 3600) * 1000; if (Date.now() - R5G.last > 6 * 3600e3) await gmSync() } } catch (e) { } R5G.busy = false; r5GmRender() }
+document.addEventListener('pointerup', () => { if (R5G.on && (!GMS.tok || Date.now() > GMS.exp - 120e3) && Date.now() - (R5G.tried || 0) > 15 * 60e3) { R5G.tried = Date.now(); r5GmSilent() } }, { passive: true });
