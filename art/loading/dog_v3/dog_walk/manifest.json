@@ -12,35 +12,35 @@
   "08"
  ],
  "timing_ms": 110,
- "motion": "diagonal trot pairs (back-near+front-far vs back-far+front-near) swing about hips/shoulders with paw lift; tail wags twice per cycle; head nods; bandana flutters; body rises at passing",
+ "motion": "diagonal trot pairs swing about hips/shoulders with paw lift; tail wags twice per cycle; head nods; bandana flutters; body rises at passing",
  "sizes": {
   "hd": [
    1122,
-   955
+   982
   ],
   "512": [
    512,
-   436
+   448
   ],
   "256": [
    256,
-   218
+   224
   ]
  },
  "qa": {
   "hd_frame": [
    1122,
-   955
+   982
   ],
   "feet_bottom_row": [
-   942,
-   944,
-   941,
-   944,
-   942,
-   944,
-   944,
-   944
+   969,
+   971,
+   968,
+   971,
+   969,
+   971,
+   971,
+   971
   ],
   "clipped_edge_px": [
    0,
@@ -72,7 +72,7 @@
    0.0,
    0.0
   ],
-  "loop_diff_last_to_first": 15.91,
-  "avg_step_diff": 11.42
+  "loop_diff_last_to_first": 15.47,
+  "avg_step_diff": 11.11
  }
 }

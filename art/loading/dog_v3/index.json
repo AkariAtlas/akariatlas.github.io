@@ -7,12 +7,12 @@
  ],
  "animations": {
   "dog_walk": "dog_v3/dog_walk/manifest.json",
-  "dog_tailwag": "dog_v3/dog_tailwag/manifest.json"
+  "dog_tailwag": "dog_v3/dog_tailwag/manifest.json",
+  "dog_happytrot": "dog_v3/dog_happytrot/manifest.json"
  },
  "pending": [
-  "happy trot 4",
   "sitting 3",
   "idle breathing 3"
  ],
- "canvas": "shared canvas + ground line (HD 1122x955; 512 and 256 versions)"
+ "canvas": "shared canvas + ground line (HD 1122x982; 512 and 256 versions). Walk and tail wag re-exported with 27 px more headroom for the happy-trot hop; their frames are otherwise unchanged."
 }
