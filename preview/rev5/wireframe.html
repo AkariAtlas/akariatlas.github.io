@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Akari Atlas · Rev 5 · Phase A proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ===== Rev 5 design tokens (proposal) ===== */
+:root{
+ --paper:#F7F2E8;--paper-2:#EFE7D6;--sky:#91CBE0;--teal:#28546B;--teal-2:#3C6E86;--moss:#9CAF88;--gold:#E7BD68;--coral:#E98B73;
+ --text:#343B3B;--muted:#5f6460;            /* muted darkened from #6b706c → 5.6:1 on paper (AA) */
+ --line:#D9CFBC;--ink-soft:#28546B1a;
+ --r-s:10px;--r-m:16px;--r-l:24px;--sh:0 2px 0 #d9cfbc,0 6px 18px #28546b14;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+ --f-head:'Kaisei Decol',serif;--f-body:Quicksand,system-ui,sans-serif;
+ --t-xs:13px;--t-s:14px;--t-m:16px;--t-l:19px;--t-xl:24px;--t-xxl:30px;
+ --nav-h:64px;--tap:44px;
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:500 var(--t-m)/1.5 var(--f-body);color:var(--text);background:var(--paper);
+ background-image:radial-gradient(#0000000a 1px,transparent 1px);background-size:3px 3px}
+h1,h2,h3{font-family:var(--f-head);color:var(--teal);margin:0;line-height:1.25}
+.muted{color:var(--muted)}
+img{max-width:100%}
+/* ---- components ---- */
+.btn{min-height:var(--tap);padding:0 18px;border-radius:999px;border:0;font:700 var(--t-s) var(--f-body);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn.pri{background:var(--teal);color:#fff}.btn.sec{background:var(--paper-2);color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost{background:transparent;color:var(--teal);padding:0 10px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;background:#fff8;box-shadow:inset 0 0 0 1.5px var(--line);font:600 var(--t-xs) var(--f-body);display:inline-flex;align-items:center;gap:6px;color:var(--teal)}
+.chip.on{background:var(--teal);color:#fff;box-shadow:none}
+.tag{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--paper-2);color:var(--teal)}
+.tag.live{background:#e3efd9;color:#3f6a2e}.tag.est{background:#f6ead0;color:#7a5a12}
+.sec-h{display:flex;align-items:center;gap:10px;margin:var(--s5) 0 var(--s3)}
+.sec-h img{width:30px;height:30px}.sec-h h2{font-size:var(--t-l)}
+.sec-h .more{margin-left:auto;font:700 var(--t-xs) var(--f-body);color:var(--teal-2);text-decoration:none}
+.divider{height:10px;margin:var(--s4) 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10'%3E%3Cpath d='M0 5 Q15 1 30 5 T60 5' fill='none' stroke='%23D9CFBC' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x}
+.page{background:#fffdf8;border-radius:var(--r-l);box-shadow:var(--sh);padding:var(--s4)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:54px;top:6px;bottom:6px;border-left:2px dashed var(--line)}
+.tl li{display:grid;grid-template-columns:44px 20px 1fr auto;gap:8px;align-items:start;padding:8px 0;min-height:var(--tap)}
+.tl .tm{font:700 var(--t-s) var(--f-body);color:var(--teal);padding-top:2px}
+.tl .dot{width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px var(--moss);margin:4px 3px;position:relative;z-index:1}
+.tl li.done{opacity:.55}.tl li.done .dot{background:var(--moss)}
+.tl li.now .dot{box-shadow:inset 0 0 0 3px var(--coral);background:#fff}
+.tl .pl b{display:block}.tl .pl span{font-size:var(--t-xs)}
+.tl .leg{grid-column:3/5;display:flex;align-items:center;gap:6px;font-size:var(--t-xs);color:var(--muted);margin-top:-4px}
+.tl .leg img{width:22px;height:22px}
+/* next stop hero */
+.next{background:linear-gradient(160deg,#fffdf8,#eef6f8);border-radius:var(--r-l);box-shadow:var(--sh);padding:var(--s4);position:relative;overflow:hidden}
+.next .lbl{font:700 var(--t-xs) var(--f-body);color:var(--coral);letter-spacing:.08em;text-transform:uppercase}
+.next h3{font-size:var(--t-xl);margin:4px 0 2px}
+.leave{display:flex;align-items:baseline;gap:8px;margin:10px 0 6px}
+.leave .big{font:700 var(--t-xxl) var(--f-body);color:var(--teal)}
+.next .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.next .acts{display:flex;gap:8px;flex-wrap:wrap}
+.next .akari{position:absolute;right:-6px;top:6px;width:86px;pointer-events:none}
+/* essentials */
+.ess{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ess a{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:72px;padding:8px 2px;border-radius:var(--r-m);text-decoration:none;color:var(--text);font:600 12px var(--f-body);text-align:center}
+.ess a:active,.ess a:hover{background:var(--paper-2)}
+.ess img{width:38px;height:38px}
+/* spend meter */
+.meter{height:10px;border-radius:99px;background:var(--paper-2);overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--moss),#b7c79f);border-radius:99px}
+.spend{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:8px}.spend b{display:block;font-size:var(--t-l);color:var(--teal)}
+/* checklist */
+.ck{list-style:none;margin:0;padding:0}.ck li{display:flex;gap:10px;align-items:center;min-height:var(--tap);border-bottom:1px solid #eee5d3}
+.ck li:last-child{border:0}.ck .box{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--moss);flex:none}
+.ck li.ok .box{background:var(--moss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.ck li.ok span{text-decoration:line-through;color:var(--muted)}
+/* journal header */
+.jh{display:flex;gap:12px;align-items:center}
+.jh .d{font:700 var(--t-xs) var(--f-body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.jh h1{font-size:26px}.jh .wx{margin-left:auto;text-align:right;font-size:var(--t-s)}
+.jh .wx b{font-size:var(--t-xl);color:var(--teal);display:block}
+/* bottom nav */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:#fffdf8f2;backdrop-filter:blur(8px);box-shadow:0 -1px 0 var(--line),0 -8px 20px #28546b12}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px var(--f-body);color:var(--muted);text-decoration:none;min-height:var(--tap)}
+.tabbar a img{width:28px;height:28px;filter:grayscale(.6) opacity(.8)}
+.tabbar a.on{color:var(--teal)}.tabbar a.on img{filter:none}
+.tabbar a.on:after{content:"";width:18px;height:3px;border-radius:2px;background:var(--coral);margin-top:1px}
+/* bottom sheet */
+.sheet{position:absolute;left:0;right:0;bottom:var(--nav-h);background:#fffdf8;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #28546b2a;padding:10px 16px 16px}
+.sheet .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+/* collection tile */
+.col{display:flex;gap:12px;align-items:center;padding:12px;border-radius:var(--r-m);background:#fffdf8;box-shadow:var(--sh);min-height:76px}
+.col img{width:52px;height:52px}.col b{font-family:var(--f-head);color:var(--teal);font-size:var(--t-l);display:block}
+/* ===== presentation chrome ===== */
+.wrap{max-width:1360px;margin:0 auto;padding:28px}
+.ttl{font-size:30px}.sub{margin:4px 0 22px}
+.board{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:390px;height:844px;border-radius:44px;background:var(--paper);box-shadow:0 0 0 10px #233,0 20px 50px #0004;position:relative;overflow:hidden;flex:none}
+.phone .scr{position:absolute;inset:0 0 var(--nav-h) 0;overflow:auto;padding:52px 16px 20px}
+.phone .status{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;padding:14px 28px;font:700 13px var(--f-body);z-index:3}
+.cap{font:700 13px var(--f-body);color:var(--muted);margin:12px 0 0;text-align:center}
+.spec{flex:1;min-width:360px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sw div{border-radius:14px;padding:46px 10px 10px;font:700 12px var(--f-body);box-shadow:var(--sh)}
+.typo p{margin:6px 0}
+.desk{width:1280px;height:800px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 8px #233,0 20px 50px #0004;overflow:hidden;display:grid;grid-template-columns:220px 1fr 380px}
+.rail{background:#fffdf8;box-shadow:1px 0 0 var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.rail a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:14px;font:700 15px var(--f-body);color:var(--muted);text-decoration:none}
+.rail a img{width:30px;height:30px}.rail a.on{background:var(--paper-2);color:var(--teal)}
+.dcol{overflow:auto;padding:24px}
+.note{background:#fff8e6;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<h1 class="ttl">Akari Atlas · Revision 5 · Phase A proposal</h1>
+<p class="sub muted">Interior design system, 4-tab navigation shell and Today wireframe. Static mockup for review — no app code changed. Sample text below is placeholder, not real trip or live data.</p>
+
+<div class="board">
+ <!-- PHONE: TODAY -->
+ <div>
+ <div class="phone" id="phToday"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scr">
+   <div class="jh">
+    <div><div class="d">Day 3 of 8 · Mon, Dec 14</div><h1>Taipei</h1><div class="muted" style="font-size:14px">📍 Near Zhongshan · PlainStay Hostel</div></div>
+    <div class="wx"><b>22°</b>☁️ Cloudy · 20% rain</div>
+   </div>
+   <div style="height:14px"></div>
+   <section class="next" aria-label="Next stop">
+    <img class="akari" src="/art/master/akari_hd/poses/akari_map_stand.png" alt="">
+    <div class="lbl">Next stop</div>
+    <h3>Dihua Street</h3>
+    <div class="muted" style="font-size:14px">Old-town tea & dried-goods street</div>
+    <div class="leave"><span class="muted" style="font-weight:700">Leave by</span><span class="big">10:20</span><span class="tag est">est.</span></div>
+    <div class="meta"><span class="chip"><img src="/art/objects/png/badge_mrt@1x.png" width="20" alt="">MRT · 18 min</span><span class="chip">Arrive ~10:40</span><span class="chip">🎫 EasyCard</span></div>
+    <div class="acts"><button class="btn pri">🧭 Directions</button><button class="btn sec">🎫 Ticket</button><button class="btn ghost">Live arrivals ›</button></div>
+   </section>
+   <div class="sec-h"><img src="/art/objects/png/ui_round_calendar@2x.png" alt=""><h2>Today’s journey</h2><a class="more" href="#">Open in Plan ›</a></div>
+   <ul class="tl">
+    <li class="done"><span class="tm">08:30</span><span class="dot"></span><span class="pl"><b>Breakfast · Fuhang Soy Milk</b><span class="muted">45 min</span></span><span class="muted" style="font-size:13px">NT$120</span></li>
+    <li class="now"><span class="tm">10:40</span><span class="dot"></span><span class="pl"><b>Dihua Street</b><span class="muted">1 h 30 min</span></span><span class="muted" style="font-size:13px">—</span>
+     <div class="leg"><img src="/art/objects/png/badge_mrt@1x.png" alt="">MRT 18 min · from hostel</div></li>
+    <li><span class="tm">13:00</span><span class="dot"></span><span class="pl"><b>Lunch · Yongle Market</b><span class="muted">1 h</span></span><span class="muted" style="font-size:13px">~NT$300</span></li>
+    <li><span class="tm">15:00</span><span class="dot"></span><span class="pl"><b>Dadaocheng Wharf</b><span class="muted">Sunset · 2 h</span></span><span class="muted" style="font-size:13px">—</span></li>
+   </ul>
+   <div class="divider"></div>
+   <div class="ess" role="list" aria-label="Travel essentials">
+    <a href="#"><img src="/art/objects/png/obj_boarding_passes@2x.png" alt="">Tickets</a>
+    <a href="#"><img src="/art/objects/png/ui_round_bus@2x.png" alt="">Transit</a>
+    <a href="#"><img src="/art/objects/png/obj_umbrella@2x.png" alt="">Weather</a>
+    <a href="#"><img src="/art/objects/png/ui_round_money@2x.png" alt="">Budget</a>
+    <a href="#"><img src="/art/objects/png/obj_first_aid_kit@2x.png" alt="">Help</a>
+   </div>
+   <div class="sec-h"><img src="/art/objects/png/obj_wallet_coin_purse@2x.png" alt=""><h2>Today’s spending</h2></div>
+   <div class="meter"><i style="width:38%"></i></div>
+   <div class="spend"><div><b>NT$2,000</b><span class="muted" style="font-size:13px">Budget</span></div><div><b>NT$760</b><span class="muted" style="font-size:13px">Spent</span></div><div><b>NT$1,240</b><span class="muted" style="font-size:13px">Left</span></div></div>
+   <div class="sec-h"><img src="/art/objects/png/obj_travel_journal@2x.png" alt=""><h2>Getting ready</h2><a class="more" href="#">All ›</a></div>
+   <ul class="ck"><li class="ok"><span class="box"></span><span>Top up EasyCard</span></li><li><span class="box"></span><span>Bring umbrella — 20% rain after 3 pm</span></li><li><span class="box"></span><span>Free cancellation ends tonight · Jiufen tour</span></li></ul>
+  </div>
+  <nav class="tabbar" aria-label="Main"><a class="on" href="#"><img src="/art/objects/png/ui_round_today@2x.png" alt="">Today</a><a href="#"><img src="/art/objects/png/ui_round_calendar@2x.png" alt="">Plan</a><a href="#"><img src="/art/objects/png/ui_round_search@2x.png" alt="">Explore</a><a href="#"><img src="/art/objects/png/ui_round_bag@2x.png" alt="">Wallet</a></nav>
+ </div><p class="cap">Today · 390 px · first screen answers where / next / leave-by / what to bring</p></div>
+
+ <!-- PHONE: SHELL + SHEET + WALLET -->
+ <div>
+ <div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scr">
+   <div class="jh"><div><div class="d">My travel essentials</div><h1>Wallet</h1></div><img src="/art/master/akari_hd/poses/akari_idle_hold_straps_a.png" alt="" style="width:64px;margin-left:auto"></div>
+   <div style="display:grid;gap:10px;margin-top:16px">
+    <a class="col"><img src="/art/objects/png/obj_boarding_passes@2x.png" alt=""><span><b>Tickets & Places</b><span class="muted" style="font-size:14px">Offline tickets · saved places · cancellations · EasyCard · bookings</span></span></a>
+    <a class="col"><img src="/art/objects/png/ui_round_money@2x.png" alt=""><span><b>Money</b><span class="muted" style="font-size:14px">Budget · expenses · receipts · who owes whom · converter · tax refund</span></span></a>
+    <a class="col"><img src="/art/objects/png/obj_handbag@2x.png" alt=""><span><b>Shopping</b><span class="muted" style="font-size:14px">Gift planner · Gundam & TCG prices · notes</span></span></a>
+    <a class="col"><img src="/art/objects/png/obj_passport@2x.png" alt=""><span><b>Documents</b><span class="muted" style="font-size:14px">Passport · packing · phrases · emergency · backups · settings · sharing</span></span></a>
+   </div>
+  </div>
+  <div class="sheet" role="dialog" aria-label="Example contextual sheet"><div class="grab"></div>
+   <div style="display:flex;align-items:center;gap:10px"><img src="/art/objects/png/badge_mrt@2x.png" width="40" alt=""><div><b style="font-family:var(--f-head);color:var(--teal);font-size:18px">Zhongshan Station</b><div class="muted" style="font-size:13px">Contextual bottom sheet pattern</div></div><span class="tag live" style="margin-left:auto">live</span></div>
+   <p style="font-size:14px;margin:10px 0">“Live” tag only appears when the provider (TDX) actually returned data. Otherwise: <span class="tag est">est.</span> or <span class="tag">schedule</span>.</p>
+   <div style="display:flex;gap:8px"><button class="btn pri">Directions</button><button class="btn sec">＋ Add to day</button><button class="btn sec">♡ Save</button></div>
+  </div>
+  <nav class="tabbar" aria-label="Main"><a href="#"><img src="/art/objects/png/ui_round_today@2x.png" alt="">Today</a><a href="#"><img src="/art/objects/png/ui_round_calendar@2x.png" alt="">Plan</a><a href="#"><img src="/art/objects/png/ui_round_search@2x.png" alt="">Explore</a><a class="on" href="#"><img src="/art/objects/png/ui_round_bag@2x.png" alt="">Wallet</a></nav>
+ </div><p class="cap">Shell · 4-tab nav, collection tiles, bottom-sheet pattern</p></div>
+
+ <!-- DESIGN SYSTEM SPEC -->
+ <div class="spec">
+  <h2 style="font-size:22px">Design tokens</h2>
+  <div class="sw" style="margin-top:10px">
+   <div style="background:#F7F2E8">Paper<br>#F7F2E8</div><div style="background:#91CBE0">Sky<br>#91CBE0</div><div style="background:#28546B;color:#fff">Teal<br>#28546B</div><div style="background:#9CAF88">Moss<br>#9CAF88</div>
+   <div style="background:#E7BD68">Gold<br>#E7BD68</div><div style="background:#E98B73">Coral<br>#E98B73</div><div style="background:#343B3B;color:#fff">Text<br>#343B3B</div><div style="background:#5f6460;color:#fff">Muted<br>#5f6460*</div>
+  </div>
+  <p class="muted" style="font-size:13px">* Muted proposed slightly darker than #6b706c so small labels pass WCAG AA (5.6:1 on paper vs 4.7:1). Coral and gold used for accents/fills only — never for body text.</p>
+  <h2 style="font-size:22px;margin-top:18px">Type</h2>
+  <div class="typo"><p><span style="font:700 30px var(--f-head);color:var(--teal)">Kaisei Decol 30 · page</span></p><p><span style="font:700 19px var(--f-head);color:var(--teal)">Kaisei Decol 19 · section</span></p><p>Quicksand 16 · body (min 16 for reading text)</p><p style="font-size:14px">Quicksand 14 · secondary</p><p style="font-size:13px" class="muted">Quicksand 13 · captions (smallest allowed)</p></div>
+  <h2 style="font-size:22px;margin-top:18px">Components</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn pri">Primary</button><button class="btn sec">Secondary</button><button class="btn ghost">Text ›</button></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span class="chip on">All</span><span class="chip">🌿 Nature</span><span class="chip">☕ Cafés</span><span class="chip">🛍 Shopping</span><span class="tag live">live</span><span class="tag est">est.</span><span class="tag">schedule</span></div>
+  <div style="display:flex;gap:10px;align-items:center;margin:12px 0">
+   <img src="/art/objects/png/badge_bike@2x.png" width="40" alt="Bicycle"><img src="/art/objects/png/badge_mrt@2x.png" width="40" alt="MRT"><img src="/art/objects/png/badge_bus@2x.png" width="40" alt="Bus"><img src="/art/objects/png/badge_hsr@2x.png" width="40" alt="HSR"><img src="/art/objects/png/badge_taxi@2x.png" width="40" alt="Taxi"><img src="/art/objects/png/ui_round_airport@2x.png" width="40" alt="Airplane"><span class="muted" style="font-size:13px">transport badges = mode labels only</span>
+  </div>
+  <div class="note"><b>Rules</b> · touch targets ≥ 44 px · one hero (next stop) per screen · section headers = small icon + Kaisei title, no big scenery · lists instead of stacked cards · editing in bottom sheets · Akari max ~90 px inside the app, HD poses only · reduced-motion turns off all animation.</div>
+ </div>
+</div>
+
+<h2 style="font-size:22px;margin:34px 0 12px">Desktop shell · 1280 px</h2>
+<div class="desk">
+ <div class="rail"><div style="display:flex;align-items:center;gap:8px;margin:0 6px 16px"><img src="/art/master/akari_hd/poses/akari_wave.png" width="36" alt=""><b style="font-family:var(--f-head);color:var(--teal);font-size:19px">Akari Atlas</b></div>
+  <a class="on"><img src="/art/objects/png/ui_round_today@2x.png" alt="">Today</a><a><img src="/art/objects/png/ui_round_calendar@2x.png" alt="">Plan</a><a><img src="/art/objects/png/ui_round_search@2x.png" alt="">Explore</a><a><img src="/art/objects/png/ui_round_bag@2x.png" alt="">Wallet</a></div>
+ <div class="dcol">
+  <div class="jh"><div><div class="d">Day 3 of 8 · Mon, Dec 14</div><h1>Taipei</h1><div class="muted" style="font-size:14px">📍 Near Zhongshan · PlainStay Hostel</div></div><div class="wx"><b>22°</b>☁️ Cloudy · 20% rain</div></div>
+  <div style="height:16px"></div>
+  <section class="next"><img class="akari" src="/art/master/akari_hd/poses/akari_map_stand.png" alt="" style="width:110px"><div class="lbl">Next stop</div><h3>Dihua Street</h3><div class="leave"><span class="muted" style="font-weight:700">Leave by</span><span class="big">10:20</span><span class="tag est">est.</span></div><div class="meta"><span class="chip">MRT · 18 min</span><span class="chip">Arrive ~10:40</span></div><div class="acts"><button class="btn pri">🧭 Directions</button><button class="btn sec">🎫 Ticket</button></div></section>
+  <div class="sec-h"><img src="/art/objects/png/ui_round_calendar@2x.png" alt=""><h2>Today’s journey</h2></div>
+  <ul class="tl"><li class="done"><span class="tm">08:30</span><span class="dot"></span><span class="pl"><b>Breakfast · Fuhang Soy Milk</b></span><span class="muted">NT$120</span></li><li class="now"><span class="tm">10:40</span><span class="dot"></span><span class="pl"><b>Dihua Street</b></span><span></span></li><li><span class="tm">13:00</span><span class="dot"></span><span class="pl"><b>Lunch · Yongle Market</b></span><span class="muted">~NT$300</span></li></ul>
+ </div>
+ <div class="dcol" style="background:#fffdf8;box-shadow:-1px 0 0 var(--line)">
+  <div class="sec-h" style="margin-top:0"><img src="/art/objects/png/ui_round_bus@2x.png" alt=""><h2>Essentials</h2></div>
+  <div class="ess" style="grid-template-columns:repeat(5,1fr)"><a><img src="/art/objects/png/obj_boarding_passes@2x.png" alt="">Tickets</a><a><img src="/art/objects/png/ui_round_bus@2x.png" alt="">Transit</a><a><img src="/art/objects/png/obj_umbrella@2x.png" alt="">Weather</a><a><img src="/art/objects/png/ui_round_money@2x.png" alt="">Budget</a><a><img src="/art/objects/png/obj_first_aid_kit@2x.png" alt="">Help</a></div>
+  <div class="sec-h"><img src="/art/objects/png/obj_wallet_coin_purse@2x.png" alt=""><h2>Today’s spending</h2></div>
+  <div class="meter"><i style="width:38%"></i></div><div class="spend"><div><b>NT$2,000</b><span class="muted" style="font-size:13px">Budget</span></div><div><b>NT$760</b><span class="muted" style="font-size:13px">Spent</span></div><div><b>NT$1,240</b><span class="muted" style="font-size:13px">Left</span></div></div>
+  <div class="sec-h"><img src="/art/objects/png/obj_travel_journal@2x.png" alt=""><h2>Getting ready</h2></div>
+  <ul class="ck"><li class="ok"><span class="box"></span><span>Top up EasyCard</span></li><li><span class="box"></span><span>Bring umbrella</span></li><li><span class="box"></span><span>Free cancellation ends tonight</span></li></ul>
+ </div>
+</div>
+<p class="cap" style="text-align:left">Desktop: side rail instead of bottom tabs · 3 columns (journey | detail) — not a stretched phone</p>
+</div></body></html>
