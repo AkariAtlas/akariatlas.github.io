@@ -77,7 +77,7 @@
     if (wantSound()) { load(); play(false) }      // plays only if the browser already allows sound
   }
 
-  const find = () => { const el = document.getElementById('akSplash'); if (el) attach(el); return !!el };
+  const find = () => { const el = document.getElementById('akStory') || document.getElementById('akSplash'); if (el) attach(el); return !!el };
   if (!find()) {
     const mo = new MutationObserver(() => { if (find()) mo.disconnect() });
     mo.observe(document.documentElement, { childList: true, subtree: true });

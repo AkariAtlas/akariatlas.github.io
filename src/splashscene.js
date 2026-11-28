@@ -56,10 +56,10 @@ ${still ? '#akScene *{animation:none!important;transition:none!important}' : ''}
     ['hydrangea', 'foliage'].forEach(n => SWL[n] && stage.appendChild(SWL[n]));            // foreground plants in front
     const pets = Array.from({ length: still ? 0 : 9 }, (_, i) => add('div', 'akPet', `left:${(i * 173) % W}px;top:-20px`));
     const txt = document.createElement('div'); txt.id = 'akTxt'; txt.innerHTML = '<h1>Akari Atlas</h1><p>Your world, one journey at a time.</p>';
-    const ld = document.createElement('div'); ld.id = 'akLoad'; ld.setAttribute('role', 'status'); ld.innerHTML = 'Getting your trip ready…<i></i>';
+    const ld = document.createElement('div'); ld.id = 'akLoad'; ld.setAttribute('role', 'status'); ld.innerHTML = splash.id === 'akStory' ? 'Getting your trip ready…' : 'Getting your trip ready…<i></i>';
     sc.append(txt, ld); splash.appendChild(sc);
     // hide the old splash text/guide underneath only once our scene is visible (install guide/chip stay on top)
-    splash.querySelectorAll('.akGuide,.akChip,.akSnd').forEach(e => { e.style.zIndex = 5; e.style.position = e.style.position || 'absolute' });
+    splash.querySelectorAll('.akGuide,.akChip,.akSnd,#akSkip').forEach(e => { e.style.zIndex = 5; e.style.position = e.style.position || 'absolute' });
 
     const sprite = (el, s, file, k, x, gy) => { el.style.cssText = `left:${Math.round(x - s.w / 2)}px;top:${Math.round(gy - s.h)}px;width:${s.w}px;height:${s.h}px;background:url(${B}${file}.webp) ${-k * s.w}px 0/${s.w * s.n}px ${s.h}px no-repeat` };
     const akX = t => { let d = 0; for (const s of TL) if (s[4]) d += Math.max(0, Math.min(t, s[1]) - s[0]); return X0 + (X1 - X0) * d / MOVE };
@@ -95,6 +95,17 @@ ${still ? '#akScene *{animation:none!important;transition:none!important}' : ''}
     new MutationObserver((_, o) => { if (!splash.isConnected) { cancelAnimationFrame(raf); o.disconnect() } }).observe(splash.parentNode, { childList: true });
   }
 
+  const today = new Date().toISOString().slice(0, 10); let story = false;
+  try { story = !still && localStorage.getItem('pv:ak_story_day') !== today; if (story) localStorage.setItem('pv:ak_story_day', today) /* preview-isolated key: runs before pvguard */ } catch (e) { }
+  function storyLayer() {   // own overlay: the app keeps loading underneath; the splash can close without cutting the story
+    const L = document.createElement('div'); L.id = 'akStory'; L.style.cssText = 'position:fixed;inset:0;z-index:10000;transition:opacity .8s ease';
+    L.innerHTML = '<button id="akSkip" type="button">Skip ›</button>';
+    const st = document.createElement('style'); st.textContent = '#akStory.out{opacity:0;pointer-events:none}#akSkip{position:absolute;right:16px;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:6;min-height:44px;min-width:76px;padding:0 18px;border:0;border-radius:999px;background:#fffdf8ee;color:#28546B;font:700 15px Quicksand,sans-serif;box-shadow:0 4px 14px #28546b33;cursor:pointer}#akSkip:focus-visible{outline:3px solid #E7BD68;outline-offset:2px}';
+    document.head.appendChild(st); (document.body || document.documentElement).appendChild(L);
+    const end = () => { if (L.classList.contains('out')) return; L.classList.add('out'); setTimeout(() => L.remove(), 900) };
+    L.querySelector('#akSkip').onclick = end; addEventListener('keydown', e => { if (e.key === 'Escape') end() });
+    setTimeout(end, J_T * 1000 + 600); return L }
+  if (story) { start(storyLayer()); return }
   const find = () => { const el = document.getElementById('akSplash'); if (el) { start(el); return true } };
   if (!find()) { const mo = new MutationObserver(() => { if (find()) mo.disconnect() }); mo.observe(document.documentElement, { childList: true, subtree: true }) }
 })();
