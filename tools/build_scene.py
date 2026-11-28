@@ -182,9 +182,10 @@ def pose_img(n,h=330):
         w=Image.open(P_DIR+f'akari_{n}.png').convert('RGBA'); _PC[n]=w.resize((round(w.width*h/w.height),h),Image.LANCZOS)
     return _PC[n]
 # (start, end, kind, arg, moving)
-TL=[(0.0,2.6,'walk',None,1),(2.6,4.6,'cycle',['map_walk_a','map_walk_b','map_walk_c','map_walk_d','map_walk_e'],1),(4.6,5.4,'pose','map_stand',0),
-    (5.4,7.2,'walk',None,1),(7.2,7.9,'pose','wave',0),(7.9,9.3,'cycle',['cheer_walk','cheer_skip'],1),(9.3,9.9,'pose','cheer_jump',0),
-    (9.9,11.4,'walk',None,1),(11.4,12.1,'pose','celebrate',0),(12.1,12.8,'pose','arms_open',0),(12.8,15.0,'cycle',['happy_stand_a','happy_stand_b','idle_hold_straps_a','idle_hold_straps_b'],0)]
+TL=[(0.0,2.2,'walk',None,1),(2.2,4.6,'cycle',['map_walk_a','map_walk_h','map_walk_b','map_walk_i','map_walk_c','map_walk_d','map_walk_e'],1),(4.6,5.3,'pose','map_stand',0),
+    (5.3,6.8,'walk',None,1),(6.8,7.5,'pose','wave',0),(7.5,9.2,'cycle',['cheer_walk','cheer_hop','cheer_skip'],1),(9.2,9.8,'pose','cheer_jump',0),
+    (9.8,11.2,'walk',None,1),(11.2,11.8,'pose','celebrate',0),(11.8,12.3,'pose','cheer_both',0),(12.3,12.8,'pose','arms_open',0),
+    (12.8,15.0,'cycle',['happy_stand_a','straps_stand_c','happy_stand_b','straps_stand_d','idle_hold_straps_a','idle_hold_straps_b'],0)]
 J_T=15.0; X0=-160; X1=1180
 MOVE=sum(e-s_ for s_,e,k,a,m in TL if m)
 def akari_x(t):
@@ -219,6 +220,8 @@ def video_wide_journey(out,size=(1152,768),fps=25):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
     tag=sys.argv[1] if len(sys.argv)>1 else 'preview'
+    if tag.startswith('wj'):
+        os.makedirs('tmp',exist_ok=True); video_wide_journey(f'/home/claude/art/loading_{tag}.mp4'); sys.exit()
     video(f'/home/claude/art/loading_{tag}_wide.mp4',(1152,768))
     os.makedirs('tmp',exist_ok=True); video_phone(f'/home/claude/art/loading_{tag}_phone.mp4')
     for tt in (0.5,4.5,9.5): render_journey(tt).save(f'/home/claude/art/loading_{tag}_phone_{tt}.jpg',quality=86)

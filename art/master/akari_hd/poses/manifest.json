@@ -117,5 +117,40 @@
    1035,
    1183
   ]
+ },
+ {
+  "file": "akari_cheer_hop.png",
+  "size": [
+   935,
+   1196
+  ]
+ },
+ {
+  "file": "akari_straps_stand_c.png",
+  "size": [
+   890,
+   1186
+  ]
+ },
+ {
+  "file": "akari_straps_stand_d.png",
+  "size": [
+   839,
+   1165
+  ]
+ },
+ {
+  "file": "akari_map_walk_h.png",
+  "size": [
+   927,
+   1190
+  ]
+ },
+ {
+  "file": "akari_map_walk_i.png",
+  "size": [
+   964,
+   1186
+  ]
  }
 ]
