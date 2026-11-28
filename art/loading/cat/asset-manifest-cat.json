@@ -1,0 +1,73 @@
+{
+ "source": "ref_loading.png (cat on the shop bench, native 153x95)",
+ "position_in_1536_scene": {
+  "x": 1317,
+  "y": 528
+ },
+ "note": "the static cat is removed from the background so the animated layer leaves no ghost; asleep throughout",
+ "sets": {
+  "cat_sleep": {
+   "frames": 3,
+   "frame": [
+    169,
+    111
+   ],
+   "timing_ms": [
+    900,
+    900,
+    900
+   ],
+   "play": "pingpong",
+   "motion": "slow sleeping breaths: body rises ~2% about the bench line",
+   "clipped_edge_px": [
+    0,
+    0,
+    0
+   ]
+  },
+  "cat_eartwitch": {
+   "frames": 3,
+   "frame": [
+    169,
+    111
+   ],
+   "timing_ms": [
+    1200,
+    90,
+    140
+   ],
+   "play": "once",
+   "motion": "sleeping ear twitch (rest, flick, settle) - play every 4-8 s",
+   "clipped_edge_px": [
+    0,
+    0,
+    0
+   ]
+  },
+  "cat_tailflick": {
+   "frames": 4,
+   "frame": [
+    169,
+    111
+   ],
+   "timing_ms": [
+    180,
+    140,
+    140,
+    180
+   ],
+   "play": "once",
+   "motion": "lazy tail-tip flick - play every 5-10 s",
+   "clipped_edge_px": [
+    0,
+    3,
+    0,
+    0
+   ]
+  }
+ },
+ "not_made": {
+  "blinking": "the cat is asleep with closed eyes; open eyes would need a new drawing",
+  "stretching": "needs a stretching drawing; bending the curled sleeping pose would distort it"
+ }
+}
