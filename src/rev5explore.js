@@ -34,7 +34,7 @@ on('nearby:start', () => setTimeout(r5Explore, 50)); setInterval(() => { if ($('
  #placeHead{order:6;margin-top:12px;padding-top:12px;border-top:2px dashed #E6DCCB}
  #v-explore>.card:first-child>.row:has(#gmapBtn){order:7}
 }
-#v-explore #q{min-height:52px!important;border-radius:999px!important;padding-left:44px!important;background:#fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%2328546B' stroke-width='2.4'/%3E%3Cpath d='M15 15l5 5' stroke='%2328546B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 16px 50%/20px no-repeat!important;box-shadow:0 3px 0 #E6DCCB,0 8px 18px #28546b14}
+body:not(.dark) #v-explore #q{min-height:52px!important;border-radius:999px!important;padding-left:44px!important;background:#fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6.5' fill='none' stroke='%2328546B' stroke-width='2.4'/%3E%3Cpath d='M15 15l5 5' stroke='%2328546B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 16px 50%/20px no-repeat!important;box-shadow:0 3px 0 #E6DCCB,0 8px 18px #28546b14}
 #v-explore #q::placeholder{color:#6b706c}
 #nearCats>button{background:#fffdf8!important;border:0!important;box-shadow:0 2px 0 #E6DCCB!important;color:#28546B!important}
 #nearCats>button.on{background:#28546B!important;color:#fff!important;box-shadow:0 3px 0 #1b3b4c!important}

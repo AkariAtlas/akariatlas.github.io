@@ -8,8 +8,10 @@
    (Tickets/Shopping/Documents collections arrive in Phase E). No feature removed. */
 const R5I = '/art/objects/png/';
 const R5DOCS = [['🛂', 'Passport & entry', '#r3Visa'], ['🎫', 'Tickets', '#walCard'], ['📬', 'My bookings', 'My bookings'], ['🧳', 'Packing', 'Packing'],
-  ['✅', 'Checklist', 'Checklist'], ['🗣', 'Phrases & translator', 'Mandarin phrases'], ['🧭', 'My trips', 'My trips'], ['🔗', 'Official links', 'Official links'], ['⚙️', 'Settings & sync', 'Sync & settings']];
-function r5Find(key) { if (key[0] === '#') return document.querySelector(key); return [...document.querySelectorAll('#v-docs .card > h2, #v-docs .card > h3')].find(h => h.textContent.includes(key))?.closest('.card') }
+  ['✅', 'Checklist', 'Checklist'], ['🗣', 'Phrases', 'phrases'], ['🌐', 'Translator', '!translator'], ['🧭', 'My trips', 'My trips'], ['🔗', 'Official links', 'Official links'], ['⚙️', 'Settings & sync', 'Sync & settings']];
+function r5Find(key) { if (key[0] === '#') return document.querySelector(key); const q = key.toLowerCase();
+  const h = [...document.querySelectorAll('#v-docs h2, #v-docs h3, #v-docs summary, #v-docs legend')].find(e => e.textContent.toLowerCase().includes(q)); if (!h) return null;
+  let d = h.closest('details'); while (d) { d.open = true; d = d.parentElement?.closest('details') } return h.closest('.card') || h }
 function r5Docs(open) { let s = $('r5Docs');
   if (!s) { document.body.insertAdjacentHTML('beforeend', `<div id="r5DocsDim" hidden></div><div id="r5Docs" role="dialog" aria-modal="true" aria-label="Documents" hidden><div class="grab" aria-hidden="true"></div>
     <div class="r5dh"><img src="${R5I}obj_passport@2x.png" alt=""><h2>Documents</h2><button class="r5x" aria-label="Close">✕</button></div>
@@ -18,13 +20,13 @@ function r5Docs(open) { let s = $('r5Docs');
     s = $('r5Docs'); const close = () => r5Docs(false);
     $('r5DocsDim').onclick = close; s.querySelector('.r5x').onclick = close; addEventListener('keydown', e => { if (e.key === 'Escape' && !s.hidden) close() });
     s.querySelector('.r5all').onclick = () => { close(); r5ShowDocs() };
-    s.querySelectorAll('.r5dg button').forEach(b => b.onclick = () => { close(); r5ShowDocs(R5DOCS[+b.dataset.i][2]) });
+    s.querySelectorAll('.r5dg button').forEach(b => b.onclick = () => { close(); const k = R5DOCS[+b.dataset.i][2]; if (k === '!translator') { const f = $('talkFab'); if (f) f.click(); else r5ShowDocs('phrases'); return } r5ShowDocs(k) });
     let y0 = null; s.addEventListener('touchstart', e => y0 = e.touches[0].clientY, { passive: true }); s.addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 70) close(); y0 = null }) }
   s.hidden = $('r5DocsDim').hidden = !open; if (open) s.querySelector('.r5dg button').focus() }
 function r5ShowDocs(key) { // switch to the Docs view without the tab-bar highlight moving off the user's tab
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-docs')); document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === 'docs'));
   scrollTo(0, 0); try { rememberView() } catch (e) { }
-  if (key) setTimeout(() => { const c = r5Find(key); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); c.classList.add('r5hl'); setTimeout(() => c.classList.remove('r5hl'), 1600) } }, 60) }
+  if (key) { let n = 0; const go = () => { const c = r5Find(key); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); c.classList.add('r5hl'); setTimeout(() => c.classList.remove('r5hl'), 1600) } else if (++n < 15) setTimeout(go, 150); else toast('Opened Docs — scroll to find it') }; setTimeout(go, 80) } }
 r3Nav = function () { const nav = document.querySelector('nav'); if (!nav) return; const b = k => nav.querySelector(`[data-v="${k}"]`);
   ['today', 'plan', 'docs', 'explore', 'money'].forEach(k => { const x = b(k); if (x) nav.appendChild(x) });
   const L = { today: ['Today', 'ui_round_today'], plan: ['Plan', 'ui_round_calendar'], docs: ['Docs', 'obj_passport'], explore: ['Explore', 'ui_round_search'], money: ['Wallet', 'ui_round_bag'] };
@@ -44,14 +46,14 @@ nav.r5nav button:focus-visible{outline:3px solid #E7BD68;outline-offset:2px;bord
 #r5Docs .grab{width:42px;height:5px;border-radius:3px;background:#D9CFBC;margin:0 auto 10px}
 .r5dh{display:flex;align-items:center;gap:10px}.r5dh img{width:42px}.r5dh h2{margin:0;font-family:'Kaisei Decol',serif;color:#28546B}
 .r5x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:#F7F2E8;font-size:18px;color:#28546B;cursor:pointer}
-.r5dg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.r5dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
 .r5dg button{min-height:78px;border:0;border-radius:16px;background:#F7F2E8;font:700 13px Quicksand,sans-serif;color:#28546B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px}
 .r5dg button span{font-size:24px}.r5all{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:999px;background:#28546B;color:#fff;font:700 15px Quicksand,sans-serif;cursor:pointer}
 .r5n{text-align:center;font-size:13px;margin:8px 0 0}.r5hl{box-shadow:0 0 0 3px #E7BD68!important;transition:box-shadow .3s}
 @media (min-width:900px){nav.r5nav{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:28px 6px!important;box-shadow:1px 0 0 #D9CFBC!important}nav.r5nav button{flex:0 0 auto;min-height:64px}nav.r5nav .r5fab .r5ic{margin-top:0;width:54px;height:54px}nav.r5nav button.on:not(.r5fab):after{display:none}nav.r5nav button.on{background:#EFE7D6;border-radius:14px}#r5Docs{bottom:auto;top:50%;transform:translateY(-50%);border-radius:24px;padding-bottom:20px}}
 /* loading-screen look carried inside: paper, watercolor wash, soft cards */
-body{background:#F7F2E8 url(/art/ui/paper_wash.webp) center top/cover fixed!important}
-.card{background:#fffdf8f0!important;border:0!important;border-radius:20px!important;box-shadow:0 2px 0 #E6DCCB,0 8px 22px #28546b14!important}
+body:not(.dark){background:#F7F2E8 url(/art/ui/paper_wash.webp) center top/cover fixed!important}
+body:not(.dark) .card{background:#fffdf8f0!important;border:0!important;border-radius:20px!important;box-shadow:0 2px 0 #E6DCCB,0 8px 22px #28546b14!important}
 .card>h2{color:#28546B}
 `; document.head.appendChild(st) })();
 
