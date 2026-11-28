@@ -36,3 +36,15 @@ Your data lives in the `trips` tab of your Sheet. Nothing is deleted unless you 
 Open the link in Safari → Share → **Add to Home Screen**. It opens full screen, works offline for saved data, and keeps your data.
 
 Privacy: the repo is public, so booking numbers, PINs and income notes are typed into the app (Docs → My bookings) and stored only on your phone and in your Sheet.
+
+## 5. Gmail booking sync that stays connected until the trip ends (optional)
+Users connect Gmail once; Akari keeps finding new flights & stays until 2 days after the trip's last day, then disconnects by itself.
+1. Google Cloud Console → **APIs & Services → Credentials** → your OAuth **Web application** client (the one the app already uses) → copy its **Client secret**.
+   - Authorized JavaScript origins must include `https://akariatlas.github.io`.
+2. **OAuth consent screen**: scope `.../auth/gmail.readonly`; while the app is in *Testing*, add each person (up to 100) under **Test users**.
+   - In Testing mode Google expires these grants after **7 days**, so people reconnect weekly until the app is verified (Gmail is a restricted scope: verification includes a security assessment).
+3. Apps Script → ⚙️ **Project Settings → Script properties**: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
+4. Paste the new `Code.gs`, **Deploy → Manage deployments → Edit → New version** (keeps the same /exec URL).
+5. In the editor, run **setupGmailCleanup** once (authorize) — it adds a daily job that revokes and deletes ended links.
+
+Tokens sit in a hidden `gmail` tab, encrypted with a key kept in Script Properties (`GM_KEY`, created automatically). Only the phone that linked holds the id+secret needed to use it.

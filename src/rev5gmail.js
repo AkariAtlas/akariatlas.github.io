@@ -67,3 +67,38 @@ async function r5GmSilent() { if (!R5G.on || (GMS.tok && Date.now() < GMS.exp - 
   try { await loadGIS(); const tok = await new Promise(res => { try { google.accounts.oauth2.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/gmail.readonly', prompt: '', login_hint: R5G.who || undefined, callback: r => res(r.error ? null : r), error_callback: () => res(null) }).requestAccessToken() } catch (e) { res(null) } });
     if (tok) { GMS.tok = tok.access_token; GMS.exp = Date.now() + (tok.expires_in || 3600) * 1000; if (Date.now() - R5G.last > 6 * 3600e3) await gmSync() } } catch (e) { } R5G.busy = false; r5GmRender() }
 document.addEventListener('pointerup', () => { if (R5G.on && (!GMS.tok || Date.now() > GMS.exp - 120e3) && Date.now() - (R5G.tried || 0) > 15 * 60e3) { R5G.tried = Date.now(); r5GmSilent() } }, { passive: true });
+
+/* ---- Stay connected until the trip is over (via your Apps Script backend) ----
+   With a backend set up: one-time consent with offline access → the server keeps an encrypted refresh token and hands the
+   app short-lived tokens on demand, until 2 days after the trip's last day (then it revokes and deletes it).
+   Without a backend: falls back to the browser-only sign-in above. */
+const R5GL = { get: () => { try { return JSON.parse(localStorage.getItem('tw_gm_link') || 'null') } catch (e) { return null } }, set: v => v ? localStorage.setItem('tw_gm_link', JSON.stringify(v)) : localStorage.removeItem('tw_gm_link') };
+const r5GmUntil = () => { try { return trip()?.end || '' } catch (e) { return '' } };
+const r5HasBackend = () => { try { return !!CFG.API } catch (e) { return false } };
+async function r5GmLink() { await loadGIS();
+  const code = await new Promise(res => { try { google.accounts.oauth2.initCodeClient({ client_id: GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/gmail.readonly', ux_mode: 'popup', select_account: true,
+    callback: r => res(r.error ? null : r.code), error_callback: () => res(null) }).requestCode() } catch (e) { res(null) } });
+  if (!code) return null;
+  const j = await api({ action: 'gmLink', code, until: r5GmUntil() });
+  R5GL.set({ id: j.id, secret: j.secret, until: j.until }); if (j.email) localStorage.setItem('tw_gm_hint', j.email);
+  GMS.tok = j.access_token; GMS.exp = Date.now() + (j.expires_in || 3600) * 1000; return true }
+async function r5GmServerToken() { const L = R5GL.get(); if (!L) return false;
+  try { const j = await api({ action: 'gmToken', id: L.id, secret: L.secret }); GMS.tok = j.access_token; GMS.exp = Date.now() + (j.expires_in || 3600) * 1000; if (j.email) localStorage.setItem('tw_gm_hint', j.email); return true }
+  catch (e) { if (/expired|removed|not found/i.test(String(e))) { R5GL.set(null); toast(String(e)) } return false } }
+const r5GmConnectBrowser = r5GmConnect;
+r5GmConnect = async function () { if (!r5HasBackend()) return r5GmConnectBrowser();
+  try { if (!R5GL.get() && !(await r5GmLink())) { toast('Gmail not connected'); return r5GmRender() }
+    if (!(GMS.tok && Date.now() < GMS.exp) && !(await r5GmServerToken())) return r5GmRender();
+    localStorage.setItem('tw_gm_auto', 'yes'); $('r5gmSt') && ($('r5gmSt').textContent = 'Checking your inbox…'); await gmSync(); toast('Bookings checked ✓') }
+  catch (e) { toast(/not set up/.test(String(e)) ? 'Gmail sync isn’t set up on your backend yet — using normal sign-in' : 'Couldn’t connect Gmail'); if (/not set up/.test(String(e))) return r5GmConnectBrowser() }
+  r5GmRender() };
+const r5GmOffBrowser = r5GmOff;
+r5GmOff = async function () { const L = R5GL.get(); if (L) { try { await api({ action: 'gmUnlink', id: L.id, secret: L.secret }) } catch (e) { } R5GL.set(null) } r5GmOffBrowser() };
+// background: refresh token from the server (no tap needed), re-check every 6 h, keep the expiry in step with the trip end
+async function r5GmTick() { if (!R5G.on || !R5GL.get()) return; if (!(GMS.tok && Date.now() < GMS.exp - 120e3)) await r5GmServerToken();
+  if (GMS.tok && Date.now() - R5G.last > 6 * 3600e3) { try { await gmSync() } catch (e) { } }
+  const L = R5GL.get(), u = r5GmUntil(); if (L && u && L.sentUntil !== u) { try { const j = await api({ action: 'gmUntil', id: L.id, secret: L.secret, until: u }); R5GL.set({ ...L, until: j.until, sentUntil: u }) } catch (e) { } } r5GmRender() }
+setTimeout(r5GmTick, 5000); setInterval(r5GmTick, 30 * 60e3);
+// status line in the panel
+const r5GmRenderBase = r5GmRender; r5GmRender = function () { r5GmRenderBase(); const L = R5GL.get(), st = $('r5gmSt'); if (!st || !L) return;
+  st.insertAdjacentHTML('afterend', `<span class="r5gmStay">🗓️ Stays connected until ${new Date(L.until).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>`) };

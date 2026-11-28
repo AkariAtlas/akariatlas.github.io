@@ -4,6 +4,7 @@
  * - Proxies Taiwan TDX live transport data so your TDX secret never sits in the public app
  *
  * SETUP: see README.md. Script Properties needed:
+ *   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET  (the app's OAuth web client — enables Gmail booking sync that stays connected)
  *   TDX_ID, TDX_SECRET  (free from https://tdx.transportdata.tw  — optional, enables live trains & YouBike)
  */
 
@@ -32,6 +33,10 @@ function doPost(e) {
     if (b.action === 'tr') return out_(tr_(b));
     if (b.action === 'pair') return out_(pair_(b));
     if (b.action === 'claim') return out_(claim_(b));
+    if (b.action === 'gmLink') return out_(gmLink_(b));
+    if (b.action === 'gmToken') return out_(gmToken_(b));
+    if (b.action === 'gmUntil') return out_(gmUntil_(b));
+    if (b.action === 'gmUnlink') return out_(gmUnlink_(b));
     return out_({ ok: false, error: 'unknown action' });
   } catch (err) { return out_({ ok: false, error: String(err) }); }
 }
@@ -136,3 +141,49 @@ function tr_(b) {
   var out = LanguageApp.translate(text, from, to); try { c.put(key, out, 21600) } catch (e) {}
   return { ok: true, text: out };
 }
+
+
+/* =================== Gmail booking sync that stays connected ===================
+ * The app sends a one-time Google authorization code (read-only Gmail scope). This script swaps it for a
+ * refresh token and keeps it in the private 'gmail' tab, encrypted with a key that only lives in Script Properties.
+ * The app later asks for a short-lived access token (gmToken) with its link id + secret; Google is never asked
+ * again by the user. Each link expires 2 days after the user's last flight/stay (gmUntil); a daily trigger
+ * revokes the token at Google and deletes the row. Nobody but the link holder can get a token. */
+const GM_SHEET = 'gmail';
+function gmSheet_() { const ss = sheet_().getParent(); let sh = ss.getSheetByName(GM_SHEET);
+  if (!sh) { sh = ss.insertSheet(GM_SHEET); sh.appendRow(['id', 'secretHash', 'tokenEnc', 'email', 'until', 'created', 'lastUsed']); sh.hideSheet() } return sh }
+function gmKey_() { const p = PropertiesService.getScriptProperties(); let k = p.getProperty('GM_KEY');
+  if (!k) { k = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('GM_KEY', k) } return k }
+// keystream XOR with HMAC-SHA256(key, nonce|counter): keeps tokens unreadable in the Sheet itself
+function gmXor_(bytes, nonce) { const key = gmKey_(), out = []; for (let i = 0, c = 0; i < bytes.length; c++) {
+    const ks = Utilities.computeHmacSha256Signature(nonce + '|' + c, key); for (let j = 0; j < ks.length && i < bytes.length; j++, i++) out.push((bytes[i] ^ ks[j]) << 24 >> 24) } return out }
+function gmEnc_(t) { const n = Utilities.getUuid(); return n + '.' + Utilities.base64EncodeWebSafe(gmXor_(Utilities.newBlob(t).getBytes(), n)) }
+function gmDec_(e) { const i = e.indexOf('.'); const n = e.slice(0, i); return Utilities.newBlob(gmXor_(Utilities.base64DecodeWebSafe(e.slice(i + 1)), n)).getDataAsString() }
+function gmFind_(id) { const sh = gmSheet_(), v = sh.getDataRange().getValues(); for (let r = 1; r < v.length; r++) if (v[r][0] === id) return { sh, row: r + 1, vals: v[r] }; return null }
+function gmAuth_(b) { const f = gmFind_(String(b.id || '')); if (!f || f.vals[1] !== hash_(String(b.secret || ''))) throw 'Gmail link not found'; return f }
+function gmClient_() { const p = PropertiesService.getScriptProperties(), id = p.getProperty('GOOGLE_CLIENT_ID'), sec = p.getProperty('GOOGLE_CLIENT_SECRET');
+  if (!id || !sec) throw 'Gmail sync not set up on the server yet'; return { id, sec } }
+function gmUntilDate_(s) { const d = new Date(String(s || '')); if (isNaN(d)) return new Date(Date.now() + 30 * 864e5);
+  const max = Date.now() + 400 * 864e5; return new Date(Math.min(+d + 2 * 864e5, max)) }
+function gmLink_(b) { const c = gmClient_();
+  const r = UrlFetchApp.fetch('https://oauth2.googleapis.com/token', { method: 'post', muteHttpExceptions: true,
+    payload: { code: String(b.code || ''), client_id: c.id, client_secret: c.sec, redirect_uri: 'postmessage', grant_type: 'authorization_code' } });
+  const j = JSON.parse(r.getContentText()); if (!j.refresh_token) throw j.error_description || j.error || 'Google did not return offline access';
+  let email = ''; try { email = JSON.parse(UrlFetchApp.fetch('https://gmail.googleapis.com/gmail/v1/users/me/profile', { headers: { Authorization: 'Bearer ' + j.access_token } }).getContentText()).emailAddress || '' } catch (e) { }
+  const id = Utilities.getUuid(), secret = Utilities.getUuid() + Utilities.getUuid(), until = gmUntilDate_(b.until);
+  gmSheet_().appendRow([id, hash_(secret), gmEnc_(j.refresh_token), email, until, new Date(), new Date()]);
+  return { ok: true, id, secret, email, until: +until, access_token: j.access_token, expires_in: j.expires_in } }
+function gmToken_(b) { const f = gmAuth_(b); if (new Date(f.vals[4]) < new Date()) { gmDrop_(f); throw 'Gmail link expired (trip is over)' }
+  const c = gmClient_(); const r = UrlFetchApp.fetch('https://oauth2.googleapis.com/token', { method: 'post', muteHttpExceptions: true,
+    payload: { refresh_token: gmDec_(f.vals[2]), client_id: c.id, client_secret: c.sec, grant_type: 'refresh_token' } });
+  const j = JSON.parse(r.getContentText()); if (!j.access_token) { if (j.error === 'invalid_grant') gmDrop_(f); throw j.error === 'invalid_grant' ? 'Gmail access was removed — connect again' : (j.error || 'token error') }
+  f.sh.getRange(f.row, 7).setValue(new Date()); return { ok: true, access_token: j.access_token, expires_in: j.expires_in, email: f.vals[3], until: +new Date(f.vals[4]) } }
+function gmUntil_(b) { const f = gmAuth_(b); const u = gmUntilDate_(b.until); f.sh.getRange(f.row, 5).setValue(u); return { ok: true, until: +u } }
+function gmUnlink_(b) { const f = gmAuth_(b); gmDrop_(f); return { ok: true } }
+function gmDrop_(f) { try { UrlFetchApp.fetch('https://oauth2.googleapis.com/revoke', { method: 'post', muteHttpExceptions: true, payload: { token: gmDec_(f.vals[2]) } }) } catch (e) { }
+  f.sh.deleteRow(f.row) }
+/** Run once from the editor: daily clean-up of links whose trips have ended. */
+function setupGmailCleanup() { ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'gmCleanup').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('gmCleanup').timeBased().everyDays(1).atHour(4).create() }
+function gmCleanup() { const sh = gmSheet_(), v = sh.getDataRange().getValues(), now = new Date();
+  for (let r = v.length - 1; r >= 1; r--) if (new Date(v[r][4]) < now) gmDrop_({ sh, row: r + 1, vals: v[r] }) }
