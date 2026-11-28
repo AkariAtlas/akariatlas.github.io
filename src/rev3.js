@@ -10,6 +10,7 @@ function r3Move() { const w = $('walCard'), docs = $('v-docs'), plan = $('v-plan
   if (docs.firstElementChild !== w) docs.insertBefore(w, docs.firstChild);
   docs.querySelectorAll('.card > h2').forEach(x => { if (x.closest('#walCard') || x.dataset.r3d) return; if (/^\W*Wallet\s*$/.test(x.textContent.trim())) { x.dataset.r3d = 1; [...x.childNodes].filter(n => n.nodeType === 3 && /Wallet/.test(n.textContent)).forEach(n => n.textContent = n.textContent.replace('Wallet', 'Documents')) } });
   const h = w.querySelector('h2'); if (h && !h.dataset.r3) { h.dataset.r3 = 1; h.lastChild.textContent = ' Tickets & bookings' }
+  w.querySelectorAll('h3').forEach(x => { if (/Tickets & bookings/.test(x.textContent)) x.remove() });
   const sv = [...w.querySelectorAll('h3')].find(x => /Saved places/.test(x.textContent));
   if (sv) { let n = sv.nextElementSibling; sv.remove(); while (n && !n.matches('.mxTools') && !n.querySelector('[onclick^="goTab"]')) { const nx = n.nextElementSibling; n.remove(); n = nx } }
   let pc = $('r3Saved'); if (!pc) { plan.insertAdjacentHTML('afterbegin', '<div class="card" id="r3Saved"><h2>♡ Saved places</h2><div id="r3SavedList"></div></div>'); pc = $('r3Saved') }
