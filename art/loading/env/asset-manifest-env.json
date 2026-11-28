@@ -1,0 +1,19 @@
+{
+ "petals": {
+  "files": [
+   "petal_01.png",
+   "petal_02.png"
+  ],
+  "source": "cut from the painted petals in the approved loading art (native size)",
+  "motion": "14 petals drift down-right with sine sway and slow spin; each loops on the 7.04 s scene clock; 92% opacity; off when prefers-reduced-motion"
+ },
+ "lantern_glow": {
+  "centre_1536": [
+   1246,
+   366
+  ],
+  "radius": 150,
+  "colour": "#FFD68C",
+  "motion": "alpha 0.47-0.88 slow 2.8 s breath with a faint 0.9 s flicker; off when reduced motion"
+ }
+}

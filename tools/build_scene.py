@@ -29,15 +29,40 @@ def text_layer(t):
     for i,s in enumerate(steps):
         done=i<k; cur=i==k; cx=x0+i*220
         d.rounded_rectangle([cx-95,800,cx+95,842],21,fill=(247,242,232,230) if not done else (156,175,136,235),outline=(40,84,107,180) if cur else (200,190,170,200),width=2)
-        w=d.textlength(('✓ ' if done else '')+s,font=F('Quicksand-600.ttf',20)); d.text((cx-w/2,810),('✓ ' if done else '')+s,font=F('Quicksand-600.ttf',20),fill=TEAL if not done else (255,255,255))
+        lab=s; f=F('Quicksand-600.ttf',20); w=d.textlength(lab,font=f)+(24 if done else 0); x=cx-w/2
+        if done: d.text((x,808),'✓',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',20),fill=(255,255,255)); x+=24
+        d.text((x,810),lab,font=f,fill=TEAL if not done else (255,255,255))
     return L
+import math, random
+PET=[Image.open(p).convert('RGBA') for p in sorted(glob.glob(f'{ART}/env/petal_*.png'))]
+LOOP=7.04
+rng=random.Random(7)
+PETALS=[dict(i=rng.randrange(len(PET)),x0=rng.uniform(-80,1100),y0=rng.uniform(-200,500),k=rng.choice([1,1,2]),
+            sway=rng.uniform(25,60),sw=rng.uniform(0.6,1.4),rot=rng.uniform(-90,90),rs=rng.choice([-1,1])*rng.uniform(40,110),sc=rng.uniform(0.55,1.0),ph=rng.uniform(0,6.28)) for _ in range(14)]
+def petals(im,t):
+    for p in PETALS:
+        u=((t/LOOP)*p['k']+p['ph']/6.28)%1.0            # loops seamlessly with the video
+        x=p['x0']+u*700+p['sway']*math.sin(2*math.pi*(u*3*p['sw'])+p['ph']); y=p['y0']+u*900
+        if y>1024 or x>1536: continue
+        g=PET[p['i']].resize((max(4,round(PET[p['i']].width*p['sc'])),max(4,round(PET[p['i']].height*p['sc']))),Image.LANCZOS).rotate(p['rot']+p['rs']*u*LOOP,expand=True,resample=Image.BICUBIC)
+        a=g.getchannel('A').point(lambda v:int(v*0.92)); g.putalpha(a); im.alpha_composite(g,(round(x),round(y)))
+LANT=(1246,366)
+_yy,_xx=np.mgrid[0:1024,0:1536]; _d=np.sqrt((_xx-LANT[0])**2+((_yy-LANT[1])*1.1)**2)
+GLOW=np.clip(1-_d/150,0,1)**2
+def lantern(im,t):
+    k=0.55+0.25*math.sin(2*math.pi*t/2.8)+0.08*math.sin(2*math.pi*t/0.9)   # slow breathing glow + tiny flicker
+    a=(GLOW*k*120).astype(np.uint8); L=Image.new('RGBA',im.size,(255,214,140,0)); L.putalpha(Image.fromarray(a)); im.alpha_composite(L)
+EFFECTS=[lantern]
 def render(t,reduced=False):
     im=BG.copy()
+    if not reduced:
+        for fx in EFFECTS: fx(im,t)
     for n,fr,ms,(cx,gy),h,lk in LAYERS:
         S=SC[n]; k=0 if reduced else int(t*1000/ms)
         if lk=='pingpong': cyc=list(range(len(S)))+list(range(len(S)-2,0,-1)); f=S[cyc[k%len(cyc)]]
         else: f=S[k%len(S)]
         im.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
+    if not reduced: petals(im,t)
     im.alpha_composite(text_layer(t))
     return im.convert('RGB')
 def video(out,size,crop=None,secs=7.04,fps=25):
