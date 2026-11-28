@@ -7,7 +7,8 @@ function r3Nav() { const nav = document.querySelector('nav'); if (!nav) return; 
   nav.style.gridTemplateColumns = 'repeat(5,1fr)' }
 /* Tickets & bookings → Docs (top); saved places → Plan; Money keeps budget, EasyCard, expenses, FX, tax refund, gifts */
 function r3Move() { const w = $('walCard'), docs = $('v-docs'), plan = $('v-plan'); if (!w || !docs || !plan) return;
-  if (w.parentNode !== docs) docs.insertBefore(w, docs.firstChild);
+  if (docs.firstElementChild !== w) docs.insertBefore(w, docs.firstChild);
+  docs.querySelectorAll('.card > h2').forEach(x => { if (x.closest('#walCard') || x.dataset.r3d) return; if (/^\W*Wallet\s*$/.test(x.textContent.trim())) { x.dataset.r3d = 1; [...x.childNodes].filter(n => n.nodeType === 3 && /Wallet/.test(n.textContent)).forEach(n => n.textContent = n.textContent.replace('Wallet', 'Documents')) } });
   const h = w.querySelector('h2'); if (h && !h.dataset.r3) { h.dataset.r3 = 1; h.lastChild.textContent = ' Tickets & bookings' }
   const sv = [...w.querySelectorAll('h3')].find(x => /Saved places/.test(x.textContent));
   if (sv) { let n = sv.nextElementSibling; sv.remove(); while (n && !n.matches('.mxTools') && !n.querySelector('[onclick^="goTab"]')) { const nx = n.nextElementSibling; n.remove(); n = nx } }
