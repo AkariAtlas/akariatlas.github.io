@@ -1,7 +1,7 @@
 #!/bin/bash
 # Redesign preview: builds /preview/ (live app untouched). Extra modules: PREVIEW_MODS.
 set -e; cd "$(dirname "$0")"; ES=/home/claude/tools/node_modules/.bin/esbuild
-ORDER=$(grep '^ORDER=' build.sh | cut -d'"' -f2); PREVIEW_MODS="phasea artint rev3 rev5"
+ORDER=$(grep '^ORDER=' build.sh | cut -d'"' -f2); PREVIEW_MODS="phasea artint rev3 rev5 rev5today"
 mkdir -p preview; : > /tmp/akari.prev.js; for n in pvguard $ORDER $PREVIEW_MODS; do printf '\n/* ==== %s ==== */\n' $n >> /tmp/akari.prev.js; cat src/$n.js >> /tmp/akari.prev.js; printf '\n;\n' >> /tmp/akari.prev.js; done
 # Rev 5 (approved): Gmail booking auto-sync prompt back on in the preview
 sed -i 's/function gmBanner() { return; /function gmBanner() { /' /tmp/akari.prev.js; grep -q 'function gmBanner() { if' /tmp/akari.prev.js || { echo 'gmail patch failed'; exit 1; }

@@ -187,8 +187,9 @@ let R5E = null;
 function r5Enter() { const w = document.querySelector('.r5akw'), hd = document.querySelector('.r5hd'), im = document.querySelector('.r5ak'), wk = document.querySelector('.r5walk');
   if (!w || !hd || !im || !wk) return; if (R5RM) return r5Home();
   if (R5E) { R5E.cancel(); R5E = null }
-  const W = hd.clientWidth, wide = W >= 700, dist = Math.round(wide ? Math.min(W * .58, 1300) : Math.min(W * .32, 120));
-  const dur = Math.round(Math.max(1300, Math.min(4300, dist / (wide ? .3 : .1))));
+  // speed follows her stride: one walk cycle (0.88 s) covers about one body height, so feet never slide
+  const W = hd.clientWidth, wh = wk.offsetHeight || 96, pxPerMs = wh * 0.95 / 880;
+  const dist = Math.round(Math.min(W * .45, pxPerMs * 4500, W >= 700 ? 9999 : 120)), dur = Math.round(dist / pxPerMs);
   wk.hidden = false; im.hidden = true; R5M.walking = true; R5M.state = 'enter'; R5M.until = 0;
   const sb = document.querySelector('.r5say'); if (sb) sb.style.visibility = 'hidden';
   const a = w.animate([{ transform: `translateX(${-dist}px)` }, { transform: 'translateX(0)' }], { duration: dur, easing: 'linear' }); R5E = a;
