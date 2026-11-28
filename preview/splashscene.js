@@ -4,6 +4,10 @@
    Layouts: 1536 (3:2), 1820 (16:9), 2390 (21:9) scene widths; portrait phones get a camera that follows Akari.
    Reduced motion: one still frame, no animation. No progress steps are shown, so nothing pretends to be real status. */
 (function () {
+  // Rev 5: retire the old painted splash art — only the watercolor scene (or plain paper while it loads) is shown
+  (function () { const st = document.createElement('style'); st.textContent = `#akSplash{background:#F7F2E8 url(/art/loading/web/base_1536.webp) center 62%/cover!important}
+#akSplash>svg.sc,#akSplash>.akT,#akSplash .akSat{display:none!important}
+#akSplash .akGuide{background:#fffdf8f5!important}#akSplash .akGuide h3{color:#28546B!important}`; (document.head || document.documentElement).appendChild(st) })();
   const B = '/art/loading/web/', GROUND = 680, SEAT_Y = 641, J_T = 18.5, X0 = -160;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TL = [[0, 2.2, 'walk', null, 1], [2.2, 4.6, 'cycle', ['map_walk_a', 'map_walk_h', 'map_walk_b', 'map_walk_i', 'map_walk_c', 'map_walk_d', 'map_walk_e'], 1], [4.6, 5.3, 'pose', 'map_stand', 0],
