@@ -3,7 +3,8 @@ import cv2, numpy as np
 """Composes the loading screen from the current production assets and renders preview videos. Re-run after every new animation."""
 from PIL import Image, ImageDraw, ImageFont; import numpy as np, subprocess, os, glob, json, sys
 ART='/home/claude/akariatlas.github.io/art/loading'
-BG=Image.open(f'{ART}/layers/base.png').convert('RGBA')   # rebuilt from HD library layers (tools/build_bg.py)
+SCENE_W=int(os.environ.get('SCENE_W','1536'))
+BG=Image.open(f'{ART}/layers/'+('base.png' if SCENE_W==1536 else f'base_{SCENE_W}.png')).convert('RGBA'); DX=BG.width-1536   # rebuilt from HD library layers (tools/build_bg.py)
 F=lambda n,s: ImageFont.truetype(f'/home/claude/fonts/{n}',s)
 TEAL=(40,84,107); TXT=(52,59,59); MUT=(107,112,108)
 def frames(paths): return [Image.open(p).convert('RGBA') for p in sorted(glob.glob(paths))]
@@ -41,7 +42,7 @@ import math, random
 PET=[Image.open(p).convert('RGBA') for p in sorted(glob.glob(f'{ART}/env/petal_*.png'))]
 LOOP=7.04
 rng=random.Random(7)
-PETALS=[dict(i=rng.randrange(len(PET)),x0=rng.uniform(-80,1100),y0=rng.uniform(-200,500),k=rng.choice([1,1,2]),
+PETALS=[dict(i=rng.randrange(len(PET)),x0=rng.uniform(-80,BG.width-436),y0=rng.uniform(-200,500),k=rng.choice([1,1,2]),
             sway=rng.uniform(25,60),sw=rng.uniform(0.6,1.4),rot=rng.uniform(-90,90),rs=rng.choice([-1,1])*rng.uniform(40,110),sc=rng.uniform(0.55,1.0),ph=rng.uniform(0,6.28)) for _ in range(14)]
 def petals(im,t):
     for p in PETALS:
@@ -50,8 +51,8 @@ def petals(im,t):
         if y>1024 or x>1536: continue
         g=PET[p['i']].resize((max(4,round(PET[p['i']].width*p['sc'])),max(4,round(PET[p['i']].height*p['sc']))),Image.LANCZOS).rotate(p['rot']+p['rs']*u*LOOP,expand=True,resample=Image.BICUBIC)
         a=g.getchannel('A').point(lambda v:int(v*0.92)); g.putalpha(a); im.alpha_composite(g,(round(x),round(y)))
-LANT=(1080,516)
-_yy,_xx=np.mgrid[0:1024,0:1536]; _d=np.sqrt((_xx-LANT[0])**2+((_yy-LANT[1])*1.1)**2)
+LANT=(1080+DX,516)
+_yy,_xx=np.mgrid[0:BG.height,0:BG.width]; _d=np.sqrt((_xx-LANT[0])**2+((_yy-LANT[1])*1.1)**2)
 GLOW=np.clip(1-_d/150,0,1)**2
 def lantern(im,t):
     k=0.55+0.25*math.sin(2*math.pi*t/2.8)+0.08*math.sin(2*math.pi*t/0.9)   # slow breathing glow + tiny flicker
@@ -152,6 +153,29 @@ def video_phone(out,size=(432,768),secs=7.04,fps=25):
 # ---------- wide journey: characters walk across the scene to the cat ----------
 W_T=12.0; W_WALK=9.6
 WAVE=None
+
+# ---------- HD calico cat on the bench ----------
+CP='/home/claude/akariatlas.github.io/art/master/cat_poses/'
+def _cp(n,h): w=Image.open(CP+f'cat_poses_{n}.png').convert('RGBA'); return w.resize((round(w.width*h/w.height),h),Image.LANCZOS)
+CAT={'sleep':_cp('08',66),'loaf':_cp('06',70),'stretch':_cp('10',92),'happy':_cp('12',104),'lick':_cp('11',104),'calm':_cp('01',104)}
+ZZ=[_cp('03',22),_cp('04',18),_cp('07',20)]
+def cat_draw(im,t):
+    if t<14.3:
+        f=CAT['sleep'] if (t//6)%2==0 else CAT['loaf']
+        br=1+0.025*math.sin(2*math.pi*t/2.6)                     # breathing
+        f=f.resize((f.width,round(f.height*br)),Image.LANCZOS)
+        im.alpha_composite(f,(round(CAT_X-f.width/2),round(SEAT_Y-f.height+4)))
+        for i,z in enumerate(ZZ):                                 # floating Zs
+            u=((t+i*0.9)%2.7)/2.7; a=math.sin(math.pi*u)
+            zz=z.copy(); zz.putalpha(zz.getchannel('A').point(lambda v:int(v*a)))
+            im.alpha_composite(zz,(round(CAT_X+18+u*26+6*math.sin(u*6)),round(SEAT_Y-f.height-8-u*60)))
+        return
+    if t<15.1: f=CAT['stretch']
+    elif t<16.6: f=CAT['happy']
+    elif t<17.6: f=CAT['lick']
+    else: f=CAT['calm']
+    hop=-6*math.sin(math.pi*min(1,(t-15.1)/0.25)) if 15.1<=t<15.35 else 0
+    im.alpha_composite(f,(round(CAT_X+6-f.width/2),round(SEAT_Y-f.height+4+hop)))
 def render_wide_journey(t):
     global WAVE
     t=t%W_T; im=BG.copy()
@@ -191,7 +215,7 @@ TL=[(0.0,2.2,'walk',None,1),(2.2,4.6,'cycle',['map_walk_a','map_walk_h','map_wal
     (9.8,11.2,'walk',None,1),(11.2,11.8,'pose','celebrate',0),(11.8,12.3,'pose','cheer_both',0),(12.3,12.8,'pose','arms_open',0),
     (12.8,14.4,'cycle',['happy_stand_a','straps_stand_c','happy_stand_b','straps_stand_d'],0),(14.4,15.1,'walk',None,1),
     (15.1,18.5,'sit','sit_bench',0)]
-J_T=18.5; X0=-160; X1=1296
+J_T=18.5; X0=-160; X1=1290+DX
 MOVE=sum(e-s_ for s_,e,k,a,m in TL if m)
 def akari_x(t):
     d=0
@@ -208,7 +232,7 @@ def akari_frame(t):
     return pose_img('idle_hold_straps_a'),0
 
 # ---------- swaying plants (separate HD layers) ----------
-_LJ=json.load(open(f'{ART}/layers/layers.json'))
+_LJ=json.load(open(f'{ART}/layers/'+('layers.json' if SCENE_W==1536 else f'layers_{SCENE_W}.json')))
 SWAY=[]
 for d in _LJ['sway']:
     im=np.array(Image.open(f"{ART}/layers/sway_{d['name']}.png").convert('RGBA')); h,w=im.shape[:2]
@@ -231,14 +255,26 @@ def route(im,t,ax):
         walked=x<ax-40
         d.ellipse((x-7,y-4,x+7,y+4),fill=(233,139,115,235) if walked else (247,242,232,200),outline=(201,104,84,255) if walked else (233,139,115,160),width=2)
     im.alpha_composite(L)
-SEAT_Y=639; CAT_X=1442
+SEAT_Y=641; CAT_X=1418+DX
 def _cat(g,h=78): return [ (lambda w:w.resize((round(w.width*h/w.height),h),Image.LANCZOS))(Image.open(f).convert('RGBA')) for f in sorted(glob.glob(g))]
-CAT_SL=_cat(f'{ART}/cat/cat_sleep_0*.png'); CAT_TW=_cat(f'{ART}/cat/cat_eartwitch_0*.png')
+CP='/home/claude/akariatlas.github.io/art/master/cat_poses/cat_poses_'
+def _cp(n,k=0.30): w=Image.open(CP+n+'.png').convert('RGBA'); return w.resize((round(w.width*k),round(w.height*k)),Image.LANCZOS)
+CATW={'sleep':_cp('06'),'curl':_cp('08'),'stretch':_cp('10'),'lick':_cp('11'),'happy':_cp('12'),'calm':_cp('01')}
+ZZ=[_cp('03',.55),_cp('04',.55)]
+CAT_TL=[(0,14.2,'sleep'),(14.2,14.9,'stretch'),(14.9,15.5,'calm'),(15.5,16.7,'happy'),(16.7,17.7,'lick'),(17.7,99,'happy')]
+def draw_cat(im,t):
+    k=next(n for a,b,n in CAT_TL if a<=t<b); c=CATW[k]
+    if k=='sleep':   # slow breathing + floating z's
+        br=1+0.018*math.sin(2*math.pi*t/2.6); c=c.resize((c.width,round(c.height*br)),Image.LANCZOS)
+        for i,z in enumerate(ZZ):
+            u=((t+i*1.3)%2.6)/2.6; zz=z.copy(); zz.putalpha(zz.getchannel('A').point(lambda v:int(v*math.sin(math.pi*u))))
+            im.alpha_composite(zz,(round(CAT_X-30-i*8+u*14),round(SEAT_Y-c.height-20-u*46)))
+    im.alpha_composite(c,(round(CAT_X-c.width/2),round(SEAT_Y-c.height+4)))
 
 # ---------- water shimmer + drifting clouds ----------
 _bgA=np.array(BG.convert('RGB')).astype(np.int16)
 _yy,_xx=np.mgrid[0:BG.height,0:BG.width]
-WMASK=((_bgA[...,2]>_bgA[...,0]+25)&(_yy>568)&(_yy<640)&(_xx<960)).astype(np.float32)
+WMASK=((_bgA[...,2]>_bgA[...,0]+25)&(_yy>568)&(_yy<640)&(_xx<960+DX)).astype(np.float32)
 WMASK=cv2.GaussianBlur(WMASK,(9,9),0)
 _wy0,_wy1=560,648
 def water(im,t):
@@ -269,14 +305,12 @@ def render_wide_journey(t):
         if n in ('dog','akari'): continue
         S=SC[n]; k=int(t*1000/ms); f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
         im.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
-    # cat napping on the bench; ear twitch once Akari sits beside it
-    CF=CAT_TW if akari_frame(t)[1]=='sit' else CAT_SL; cf=CF[int(t*1000/(260 if CF is CAT_TW else 600))%len(CF)]
-    im.alpha_composite(cf,(round(CAT_X-cf.width/2),round(SEAT_Y-cf.height+6)))
+    if akari_frame(t)[1]!='sit': draw_cat(im,t)
     ax=akari_x(t); f,moving=akari_frame(t)
     if moving=='sit':
         D=SC['dog_wag']; df=D[int(t*1000/110)%len(D)]
         im.alpha_composite(df,(round(ax-200-df.width/2),round(GROUND+4-df.height)))
-        im.alpha_composite(f,(round(ax-f.width/2),round(SEAT_Y-0.79*f.height)))
+        im.alpha_composite(f,(round(ax-f.width/2),round(SEAT_Y-0.79*f.height))); draw_cat(im,t)
         sway_layer(im,t,('hydrangea','foliage')); petals(im,t); im.alpha_composite(text_layer(min(t,6))); return im.convert('RGB')
     bob=0 if moving else 0
     D=SC['dog'] if moving else SC['dog_wag']; df=D[int(t*1000/110)%len(D)]
