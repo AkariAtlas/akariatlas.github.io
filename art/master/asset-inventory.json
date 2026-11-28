@@ -1,0 +1,1148 @@
+{
+ "branch": "redesign (not merged, not deployed)",
+ "method": "background removed from each reference (real alpha where supplied; flood-fill of paper/checker otherwise); every asset at its native supplied resolution, nothing upscaled",
+ "assets": [
+  {
+   "sheet": "akari_ref",
+   "file": "akari_ref/akari_ref_01.png",
+   "size": [
+    912,
+    1286
+   ],
+   "pos_in_sheet": [
+    96,
+    10
+   ],
+   "usage": "canonical Akari master (912x1286); source of the HD walk"
+  },
+  {
+   "sheet": "hydrangea",
+   "file": "hydrangea/hydrangea_01.png",
+   "size": [
+    1523,
+    997
+   ],
+   "pos_in_sheet": [
+    9,
+    13
+   ],
+   "usage": "scene foreground / Plan & Explore decor"
+  },
+  {
+   "sheet": "shop",
+   "file": "shop/shop_01.png",
+   "size": [
+    1491,
+    995
+   ],
+   "pos_in_sheet": [
+    28,
+    13
+   ],
+   "usage": "loading-screen shop layer (replaces low-res painted shop)"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_01.png",
+   "size": [
+    387,
+    425
+   ],
+   "pos_in_sheet": [
+    1078,
+    24
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_02.png",
+   "size": [
+    94,
+    88
+   ],
+   "pos_in_sheet": [
+    967,
+    56
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_03.png",
+   "size": [
+    52,
+    54
+   ],
+   "pos_in_sheet": [
+    442,
+    75
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_04.png",
+   "size": [
+    46,
+    43
+   ],
+   "pos_in_sheet": [
+    376,
+    113
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_05.png",
+   "size": [
+    61,
+    62
+   ],
+   "pos_in_sheet": [
+    1397,
+    126
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_06.png",
+   "size": [
+    417,
+    288
+   ],
+   "pos_in_sheet": [
+    605,
+    136
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_07.png",
+   "size": [
+    53,
+    48
+   ],
+   "pos_in_sheet": [
+    314,
+    147
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_08.png",
+   "size": [
+    450,
+    274
+   ],
+   "pos_in_sheet": [
+    86,
+    164
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_09.png",
+   "size": [
+    99,
+    91
+   ],
+   "pos_in_sheet": [
+    978,
+    486
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_10.png",
+   "size": [
+    513,
+    463
+   ],
+   "pos_in_sheet": [
+    35,
+    490
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_11.png",
+   "size": [
+    414,
+    442
+   ],
+   "pos_in_sheet": [
+    638,
+    497
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_12.png",
+   "size": [
+    394,
+    445
+   ],
+   "pos_in_sheet": [
+    1073,
+    500
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_13.png",
+   "size": [
+    100,
+    90
+   ],
+   "pos_in_sheet": [
+    93,
+    519
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_14.png",
+   "size": [
+    53,
+    61
+   ],
+   "pos_in_sheet": [
+    1377,
+    520
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_15.png",
+   "size": [
+    54,
+    62
+   ],
+   "pos_in_sheet": [
+    1416,
+    574
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_16.png",
+   "size": [
+    53,
+    60
+   ],
+   "pos_in_sheet": [
+    1005,
+    605
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_17.png",
+   "size": [
+    54,
+    49
+   ],
+   "pos_in_sheet": [
+    62,
+    637
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_18.png",
+   "size": [
+    56,
+    50
+   ],
+   "pos_in_sheet": [
+    1462,
+    681
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_19.png",
+   "size": [
+    52,
+    50
+   ],
+   "pos_in_sheet": [
+    567,
+    891
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "cat_poses",
+   "file": "cat_poses/cat_poses_20.png",
+   "size": [
+    94,
+    83
+   ],
+   "pos_in_sheet": [
+    1410,
+    906
+   ],
+   "usage": "cat: sleeping, sitting, stretching, grooming, happy + sparkle/petal/zzz stickers"
+  },
+  {
+   "sheet": "fuji_set_a",
+   "file": "fuji_set_a/fuji_set_a_01.png",
+   "size": [
+    686,
+    410
+   ],
+   "pos_in_sheet": [
+    1352,
+    8
+   ],
+   "usage": "Fuji, ridge, sun layers"
+  },
+  {
+   "sheet": "fuji_set_a",
+   "file": "fuji_set_a/fuji_set_a_02.png",
+   "size": [
+    1345,
+    410
+   ],
+   "pos_in_sheet": [
+    10,
+    19
+   ],
+   "usage": "Fuji, ridge, sun layers"
+  },
+  {
+   "sheet": "fuji_set_a",
+   "file": "fuji_set_a/fuji_set_a_03.png",
+   "size": [
+    2150,
+    255
+   ],
+   "pos_in_sheet": [
+    10,
+    454
+   ],
+   "usage": "Fuji, ridge, sun layers"
+  },
+  {
+   "sheet": "fuji_sunrise_3",
+   "file": "fuji_sunrise_3/fuji_sunrise_3_01.png",
+   "size": [
+    2172,
+    702
+   ],
+   "pos_in_sheet": [
+    0,
+    18
+   ],
+   "usage": "Fuji header art"
+  },
+  {
+   "sheet": "sakura_branch_4",
+   "file": "sakura_branch_4/sakura_branch_4_01.png",
+   "size": [
+    1743,
+    858
+   ],
+   "pos_in_sheet": [
+    8,
+    15
+   ],
+   "usage": "corner branch"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_01.png",
+   "size": [
+    1525,
+    459
+   ],
+   "pos_in_sheet": [
+    0,
+    0
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_02.png",
+   "size": [
+    124,
+    283
+   ],
+   "pos_in_sheet": [
+    969,
+    419
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_03.png",
+   "size": [
+    385,
+    250
+   ],
+   "pos_in_sheet": [
+    1132,
+    422
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_04.png",
+   "size": [
+    438,
+    269
+   ],
+   "pos_in_sheet": [
+    13,
+    454
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_05.png",
+   "size": [
+    495,
+    248
+   ],
+   "pos_in_sheet": [
+    457,
+    467
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_06.png",
+   "size": [
+    121,
+    62
+   ],
+   "pos_in_sheet": [
+    1131,
+    626
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_07.png",
+   "size": [
+    572,
+    328
+   ],
+   "pos_in_sheet": [
+    951,
+    685
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "bridge_path",
+   "file": "bridge_path/bridge_path_08.png",
+   "size": [
+    1157,
+    305
+   ],
+   "pos_in_sheet": [
+    20,
+    706
+   ],
+   "usage": "bridge, posts, railings, stones, path, planters"
+  },
+  {
+   "sheet": "water",
+   "file": "water/water_01.png",
+   "size": [
+    1512,
+    468
+   ],
+   "pos_in_sheet": [
+    11,
+    13
+   ],
+   "usage": "lake layers, ripple, lotus, waves"
+  },
+  {
+   "sheet": "water",
+   "file": "water/water_02.png",
+   "size": [
+    459,
+    277
+   ],
+   "pos_in_sheet": [
+    1065,
+    441
+   ],
+   "usage": "lake layers, ripple, lotus, waves"
+  },
+  {
+   "sheet": "water",
+   "file": "water/water_03.png",
+   "size": [
+    578,
+    238
+   ],
+   "pos_in_sheet": [
+    13,
+    477
+   ],
+   "usage": "lake layers, ripple, lotus, waves"
+  },
+  {
+   "sheet": "water",
+   "file": "water/water_04.png",
+   "size": [
+    475,
+    188
+   ],
+   "pos_in_sheet": [
+    597,
+    522
+   ],
+   "usage": "lake layers, ripple, lotus, waves"
+  },
+  {
+   "sheet": "water",
+   "file": "water/water_05.png",
+   "size": [
+    764,
+    292
+   ],
+   "pos_in_sheet": [
+    12,
+    718
+   ],
+   "usage": "lake layers, ripple, lotus, waves"
+  },
+  {
+   "sheet": "water",
+   "file": "water/water_06.png",
+   "size": [
+    741,
+    291
+   ],
+   "pos_in_sheet": [
+    781,
+    719
+   ],
+   "usage": "lake layers, ripple, lotus, waves"
+  },
+  {
+   "sheet": "fuji_sunrise_4",
+   "file": "fuji_sunrise_4/fuji_sunrise_4_01.png",
+   "size": [
+    1733,
+    749
+   ],
+   "pos_in_sheet": [
+    21,
+    64
+   ],
+   "usage": "Fuji header art"
+  },
+  {
+   "sheet": "fuji_sunrise_7",
+   "file": "fuji_sunrise_7/fuji_sunrise_7_01.png",
+   "size": [
+    2166,
+    680
+   ],
+   "pos_in_sheet": [
+    0,
+    15
+   ],
+   "usage": "Fuji header art"
+  },
+  {
+   "sheet": "fuji_set_b",
+   "file": "fuji_set_b/fuji_set_b_01.png",
+   "size": [
+    317,
+    295
+   ],
+   "pos_in_sheet": [
+    866,
+    10
+   ],
+   "usage": "Fuji, sun and hill layers (parallax)"
+  },
+  {
+   "sheet": "fuji_set_b",
+   "file": "fuji_set_b/fuji_set_b_02.png",
+   "size": [
+    926,
+    205
+   ],
+   "pos_in_sheet": [
+    1234,
+    44
+   ],
+   "usage": "Fuji, sun and hill layers (parallax)"
+  },
+  {
+   "sheet": "fuji_set_b",
+   "file": "fuji_set_b/fuji_set_b_03.png",
+   "size": [
+    1058,
+    369
+   ],
+   "pos_in_sheet": [
+    26,
+    66
+   ],
+   "usage": "Fuji, sun and hill layers (parallax)"
+  },
+  {
+   "sheet": "fuji_set_b",
+   "file": "fuji_set_b/fuji_set_b_04.png",
+   "size": [
+    1131,
+    209
+   ],
+   "pos_in_sheet": [
+    1032,
+    272
+   ],
+   "usage": "Fuji, sun and hill layers (parallax)"
+  },
+  {
+   "sheet": "fuji_set_b",
+   "file": "fuji_set_b/fuji_set_b_05.png",
+   "size": [
+    1074,
+    218
+   ],
+   "pos_in_sheet": [
+    11,
+    470
+   ],
+   "usage": "Fuji, sun and hill layers (parallax)"
+  },
+  {
+   "sheet": "fuji_set_b",
+   "file": "fuji_set_b/fuji_set_b_06.png",
+   "size": [
+    1157,
+    189
+   ],
+   "pos_in_sheet": [
+    1005,
+    506
+   ],
+   "usage": "Fuji, sun and hill layers (parallax)"
+  },
+  {
+   "sheet": "fuji_land_1",
+   "file": "fuji_land_1/fuji_land_1_01.png",
+   "size": [
+    2155,
+    638
+   ],
+   "pos_in_sheet": [
+    14,
+    42
+   ],
+   "usage": "Fuji header art"
+  },
+  {
+   "sheet": "fuji_land_5",
+   "file": "fuji_land_5/fuji_land_5_01.png",
+   "size": [
+    2142,
+    679
+   ],
+   "pos_in_sheet": [
+    15,
+    19
+   ],
+   "usage": "Fuji header art"
+  },
+  {
+   "sheet": "fuji_misty_2",
+   "file": "fuji_misty_2/fuji_misty_2_01.png",
+   "size": [
+    2148,
+    662
+   ],
+   "pos_in_sheet": [
+    13,
+    32
+   ],
+   "usage": "Fuji header art"
+  },
+  {
+   "sheet": "sakura_bloom_1",
+   "file": "sakura_bloom_1/sakura_bloom_1_01.png",
+   "size": [
+    1761,
+    875
+   ],
+   "pos_in_sheet": [
+    0,
+    7
+   ],
+   "usage": "corner branch"
+  },
+  {
+   "sheet": "sakura_bloom_2",
+   "file": "sakura_bloom_2/sakura_bloom_2_01.png",
+   "size": [
+    1766,
+    848
+   ],
+   "pos_in_sheet": [
+    0,
+    0
+   ],
+   "usage": "corner branch"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_01.png",
+   "size": [
+    528,
+    211
+   ],
+   "pos_in_sheet": [
+    7,
+    9
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_02.png",
+   "size": [
+    501,
+    214
+   ],
+   "pos_in_sheet": [
+    1028,
+    10
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_03.png",
+   "size": [
+    545,
+    234
+   ],
+   "pos_in_sheet": [
+    533,
+    10
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_05.png",
+   "size": [
+    620,
+    116
+   ],
+   "pos_in_sheet": [
+    9,
+    241
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_06.png",
+   "size": [
+    621,
+    110
+   ],
+   "pos_in_sheet": [
+    891,
+    250
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_07.png",
+   "size": [
+    786,
+    268
+   ],
+   "pos_in_sheet": [
+    358,
+    285
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_08.png",
+   "size": [
+    478,
+    165
+   ],
+   "pos_in_sheet": [
+    1051,
+    359
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_09.png",
+   "size": [
+    445,
+    149
+   ],
+   "pos_in_sheet": [
+    7,
+    360
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_10.png",
+   "size": [
+    317,
+    254
+   ],
+   "pos_in_sheet": [
+    1209,
+    553
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_11.png",
+   "size": [
+    248,
+    247
+   ],
+   "pos_in_sheet": [
+    20,
+    555
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_12.png",
+   "size": [
+    610,
+    250
+   ],
+   "pos_in_sheet": [
+    599,
+    561
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_13.png",
+   "size": [
+    307,
+    245
+   ],
+   "pos_in_sheet": [
+    289,
+    567
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_14.png",
+   "size": [
+    613,
+    182
+   ],
+   "pos_in_sheet": [
+    38,
+    826
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_15.png",
+   "size": [
+    43,
+    36
+   ],
+   "pos_in_sheet": [
+    782,
+    841
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_16.png",
+   "size": [
+    97,
+    65
+   ],
+   "pos_in_sheet": [
+    1212,
+    841
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_17.png",
+   "size": [
+    79,
+    65
+   ],
+   "pos_in_sheet": [
+    928,
+    849
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_18.png",
+   "size": [
+    75,
+    31
+   ],
+   "pos_in_sheet": [
+    1069,
+    848
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_19.png",
+   "size": [
+    84,
+    49
+   ],
+   "pos_in_sheet": [
+    1388,
+    850
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_20.png",
+   "size": [
+    103,
+    51
+   ],
+   "pos_in_sheet": [
+    1269,
+    902
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_21.png",
+   "size": [
+    88,
+    68
+   ],
+   "pos_in_sheet": [
+    667,
+    904
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_22.png",
+   "size": [
+    119,
+    57
+   ],
+   "pos_in_sheet": [
+    1081,
+    911
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "sky",
+   "file": "sky/sky_23.png",
+   "size": [
+    56,
+    36
+   ],
+   "pos_in_sheet": [
+    780,
+    951
+   ],
+   "usage": "clouds, sun, sunrise, dusk/night skies, rays, petals, leaves (drift FX)"
+  },
+  {
+   "sheet": "taipei_skyline",
+   "file": "backgrounds/taipei_skyline.png",
+   "size": [
+    1774,
+    887
+   ],
+   "type": "background",
+   "usage": "background"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_01.png",
+   "size": [
+    579,
+    327
+   ],
+   "pos_in_sheet": [
+    14,
+    9
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_02.png",
+   "size": [
+    396,
+    762
+   ],
+   "pos_in_sheet": [
+    1126,
+    13
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_03.png",
+   "size": [
+    432,
+    395
+   ],
+   "pos_in_sheet": [
+    569,
+    29
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_04.png",
+   "size": [
+    224,
+    263
+   ],
+   "pos_in_sheet": [
+    957,
+    73
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_05.png",
+   "size": [
+    427,
+    316
+   ],
+   "pos_in_sheet": [
+    773,
+    334
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_06.png",
+   "size": [
+    471,
+    291
+   ],
+   "pos_in_sheet": [
+    14,
+    335
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_07.png",
+   "size": [
+    355,
+    274
+   ],
+   "pos_in_sheet": [
+    435,
+    385
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_08.png",
+   "size": [
+    678,
+    361
+   ],
+   "pos_in_sheet": [
+    843,
+    635
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  },
+  {
+   "sheet": "foliage",
+   "file": "foliage/foliage_09.png",
+   "size": [
+    1122,
+    361
+   ],
+   "pos_in_sheet": [
+    13,
+    643
+   ],
+   "usage": "bushes, leaves, grass, vines, rock"
+  }
+ ],
+ "akari_hd_walk": {
+  "dir": "akari_hd/walk",
+  "frames": 8,
+  "hd_frame": [
+   941,
+   1336
+  ],
+  "sizes": [
+   "hd",
+   "512"
+  ],
+  "timing_ms": 110,
+  "gif": "akari_hd/walk/akari_walk.gif"
+ }
+}
