@@ -9,12 +9,15 @@ html,body{margin:0;height:100%;background:#F7F2E8;color:#343B3B;font-family:Quic
 .title p{margin:.4em 0 0;font-size:clamp(14px,2.2vw,22px)}
 .walker{position:absolute;left:50%;bottom:31%;height:31%;aspect-ratio:295/330;transform:translateX(-50%);
  background:url(/art/loading/akari_walk_sheet.png) 0 0/800% 100% no-repeat;animation:walk .88s steps(8) infinite}
+
+.dog{position:absolute;left:calc(50% - 15.4%);bottom:31.6%;height:16.9%;aspect-ratio:210/173;transform:translateX(-50%);background:url(/art/loading/dog/dog_walk_sheet.png) 0 0/800% 100% no-repeat;animation:walk .88s steps(8) infinite}
+@media (prefers-reduced-motion:reduce){.dog{animation:none}}
 @keyframes walk{to{background-position:114.2857% 0}}
 @media (prefers-reduced-motion:reduce){.walker{animation:none}}
 .status{position:absolute;bottom:9%;left:0;right:0;text-align:center;font-weight:600}
 </style></head><body>
 <div class="stage"><picture><source type="image/avif" media="(max-aspect-ratio:3/4)" srcset="/art/loading/loading_bg_portrait.avif"><source type="image/webp" media="(max-aspect-ratio:3/4)" srcset="/art/loading/loading_bg_portrait.webp"><source type="image/avif" srcset="/art/loading/loading_bg_wide.avif"><img class="bg" src="/art/loading/loading_bg_wide.webp" alt=""></picture>
 <div class="title"><h1>Akari Atlas</h1><p>Your world, one journey at a time.</p></div>
-<div class="walker" role="img" aria-label="Akari walking"></div>
+<div class="dog" role="img" aria-label="Dog walking"></div><div class="walker" role="img" aria-label="Akari walking"></div>
 <div class="status">Preparing your journey…</div></div>
 </body></html>

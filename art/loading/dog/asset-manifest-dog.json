@@ -1,0 +1,84 @@
+{
+ "source": "ref_loading.png (approved loading screen)",
+ "dog_walk": {
+  "sheet": "dog_walk_sheet.png",
+  "frames": [
+   "frames/dog_walk_01.png",
+   "frames/dog_walk_02.png",
+   "frames/dog_walk_03.png",
+   "frames/dog_walk_04.png",
+   "frames/dog_walk_05.png",
+   "frames/dog_walk_06.png",
+   "frames/dog_walk_07.png",
+   "frames/dog_walk_08.png"
+  ],
+  "frame_w": 210,
+  "frame_h": 173,
+  "count": 8,
+  "direction": "walking right",
+  "timing": {
+   "frame_ms": 110,
+   "cycle_ms": 880,
+   "css": "animation: dogwalk .88s steps(8) infinite",
+   "note": "same clock as Akari so they stay in step"
+  },
+  "ground_line_y": 165,
+  "motion": "back and front legs swing in opposite phase with paws lifting, curled tail wags twice per cycle, head nods, gentle body bounce. Cut from the approved art at native size (178x141 drawing).",
+  "placement": "separate layer left of Akari: dog left = Akari left - 121 px (in 1536 px scene), dog bottom 6 px above Akari bottom",
+  "qa": {
+   "frame_size": [
+    210,
+    173
+   ],
+   "ground_line_y": 165,
+   "feet_bottom_row": [
+    167,
+    165,
+    164,
+    165,
+    167,
+    164,
+    164,
+    164
+   ],
+   "head_top_row": [
+    29,
+    28,
+    26,
+    26,
+    29,
+    29,
+    27,
+    27
+   ],
+   "clipped_edge_px": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "loop_diff_8_to_1": 21.12,
+   "avg_step_diff": 16.81,
+   "shift": [
+    11,
+    12,
+    14,
+    12,
+    11,
+    13,
+    15,
+    13
+   ]
+  }
+ },
+ "next": [
+  "dog idle 3",
+  "tail wag 4",
+  "sit 3",
+  "happy 3"
+ ]
+}
