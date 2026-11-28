@@ -1,0 +1,109 @@
+{
+ "source": "ref_dog.png (Happy_Trotting_Shiba_Inu.png, 1419x1108, canonical, untouched)",
+ "sha1": "01b98ce3071c8e15481ab24ed6788f0fbbb82f59",
+ "cutout": "checkerboard removed (border-connected flat greys/whites), light rim peeled, 2 px erosion + soft 1 px edge; no upscaling",
+ "walk": {
+  "count": 8,
+  "order": [
+   "01 near-hind back, far-hind & fore forward (contact)",
+   "02",
+   "03 passing, near-hind lifting",
+   "04",
+   "05 opposite contact",
+   "06",
+   "07 passing, fore & far-hind lifting",
+   "08"
+  ],
+  "sizes": {
+   "hd": {
+    "dir": "hd/",
+    "frame": [
+     1291,
+     1047
+    ]
+   },
+   "512": {
+    "dir": "512/",
+    "sheet": "dog_walk_sheet_512.png",
+    "frame": [
+     512,
+     415
+    ]
+   },
+   "256": {
+    "dir": "256/",
+    "sheet": "dog_walk_sheet_256.png",
+    "frame": [
+     256,
+     208
+    ]
+   }
+  },
+  "timing": {
+   "frame_ms": 110,
+   "cycle_ms": 880,
+   "css": "steps(8) .88s infinite"
+  },
+  "ground_line_hd_y": 1032,
+  "motion": "three visible legs swing about hips/shoulder with paw lift (far-hind + fore together, near-hind opposite), tail wags twice per cycle, head nods, bandana flutters",
+  "qa": {
+   "hd_frame": [
+    1291,
+    1047
+   ],
+   "feet_bottom_row": [
+    1032,
+    1035,
+    1033,
+    1035,
+    1032,
+    1033,
+    1030,
+    1033
+   ],
+   "top_row": [
+    26,
+    19,
+    10,
+    12,
+    26,
+    33,
+    29,
+    26
+   ],
+   "clipped_edge_px": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "halo_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stray_islands": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "loop_diff_8_to_1": 32.83,
+   "avg_step_diff": 25.26
+  }
+ },
+ "replaces": "dog_walk_sheet.png 210x173 (low-res, retired)"
+}
