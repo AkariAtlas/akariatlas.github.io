@@ -15,6 +15,8 @@ def scaled(fr,h):
     # cache resized frames (downscale only)
     return [f.resize((round(f.width*h/f.height),h),Image.LANCZOS) for f in fr]
 SC={n:scaled(fr,h) for n,fr,ms,pos,h,lk in LAYERS}
+SC['dog_wag']=scaled(frames(f'{ART}/dog_v3/dog_tailwag/512/dog_tailwag_0*.png'),172)
+SC['akari_idle']=[SC['akari'][0]]
 def text_layer(t):
     L=Image.new('RGBA',BG.size,(0,0,0,0)); d=ImageDraw.Draw(L)
     def ctext(s,y,font,fill):
@@ -77,7 +79,13 @@ def video(out,size,crop=None,secs=7.04,fps=25):
 # ---------- phone layout (portrait): own crop, own text sizes, steps in a 2x2 grid ----------
 PH_CROP=(392,0,968,1024)          # 576x1024 slice: Akari, the shiba and the Fuji logo fully inside
 def text_phone(t,W=576,H=1024):
-    L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L)
+    L=Image.new('RGBA',(W,H),(0,0,0,0))
+    # soft paper glow behind the title so it stays readable over roofs and blossoms
+    yy,xx=np.mgrid[0:H,0:W]; g=np.clip(1-np.sqrt(((xx-W/2)/300)**2+((yy-240)/95)**2),0,1)**1.4
+    glow=Image.new('RGBA',(W,H),(247,242,232,0)); glow.putalpha(Image.fromarray((g*215).astype(np.uint8))); L.alpha_composite(glow)
+    g2=np.clip(1-np.sqrt(((xx-W/2)/320)**2+((yy-850)/120)**2),0,1)**1.2
+    glow2=Image.new('RGBA',(W,H),(247,242,232,0)); glow2.putalpha(Image.fromarray((g2*190).astype(np.uint8))); L.alpha_composite(glow2)
+    d=ImageDraw.Draw(L)
     def ctext(s,y,font,fill):
         w=d.textlength(s,font=font); d.text(((W-w)/2,y),s,font=font,fill=fill)
     ctext('Akari Atlas',176,F('KaiseiDecol-700.ttf',74),TEAL)
@@ -102,15 +110,48 @@ def render_phone(t,reduced=False):
         im.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
     if not reduced: petals(im,t)
     im=im.crop(PH_CROP); im.alpha_composite(text_phone(t)); return im.convert('RGB')
+# ---------- phone journey: camera pans left -> right, characters stay in frame, arrive at the cat ----------
+PAN_T=11.0; PAN_X0=120; PAN_X1=905; WALK_END=8.6; HOLD=1.6
+def pan_x(t):
+    u=min(1,t/WALK_END); e=u if u<0.85 else 0.85+(u-0.85)*(1-(u-0.85)/0.3)   # glide, then ease in on arrival
+    return PAN_X0+(PAN_X1-PAN_X0)*min(1,e/0.925)
+def render_journey(t):
+    t=t%PAN_T; cx0=pan_x(t)
+    world=BG.copy()
+    for fx in EFFECTS: fx(world,t)
+    for n,fr,ms,(cx,gy),h,lk in LAYERS:
+        if n not in ('dog','akari'):
+            S=SC[n]; k=int(t*1000/ms); f=S[(list(range(len(S)))+list(range(len(S)-2,0,-1)))[k%(2*len(S)-2)]] if lk=='pingpong' else S[k%len(S)]
+            world.alpha_composite(f,(round(cx-f.width/2),round(gy-f.height)))
+    view=world.crop((round(cx0),0,round(cx0)+576,1024))
+    walking=t<WALK_END
+    for n,fr,ms,(cx,gy),h,lk in LAYERS:
+        if n in ('dog','akari'):
+            S=SC[n]
+            if n=='dog' and not walking: S=SC.get('dog_wag',S)
+            if n=='akari' and not walking: S=SC.get('akari_idle',S)
+            f=S[int(t*1000/ms)%len(S)]
+            sx={'dog':112,'akari':272}[n]
+            view.alpha_composite(f,(round(sx-f.width/2),round(gy-f.height)))
+    petals(view,t)
+    view.alpha_composite(text_phone(t if t<6 else 6))
+    if t>PAN_T-0.6:                                   # soft fade back to the start of the walk
+        a=(t-(PAN_T-0.6))/0.6; start=render_journey_start(); view=Image.blend(view.convert('RGB'),start,a).convert('RGBA')
+    return view.convert('RGB')
+_START=None
+def render_journey_start():
+    global _START
+    if _START is None: _START=render_journey(0.0)
+    return _START
 def video_phone(out,size=(432,768),secs=7.04,fps=25):
     for f in glob.glob('tmp/*.png'): os.remove(f)
-    for i in range(int(secs*fps)): render_phone(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
+    for i in range(int(PAN_T*fps)): render_journey(i/fps).resize(size,Image.LANCZOS).save(f'tmp/{i:04d}.png')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','tmp/%04d.png','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
     tag=sys.argv[1] if len(sys.argv)>1 else 'preview'
     video(f'/home/claude/art/loading_{tag}_wide.mp4',(1152,768))
     os.makedirs('tmp',exist_ok=True); video_phone(f'/home/claude/art/loading_{tag}_phone.mp4')
-    render_phone(2.0).save(f'/home/claude/art/loading_{tag}_phone_still.jpg',quality=88)
+    for tt in (0.5,4.5,9.5): render_journey(tt).save(f'/home/claude/art/loading_{tag}_phone_{tt}.jpg',quality=86)
     # short GIF (2 walk cycles) for quick viewing in chat
     fr=[render(i*0.055).resize((768,512),Image.LANCZOS).convert('P',palette=Image.ADAPTIVE,colors=200) for i in range(32)]
     fr[0].save(f'/home/claude/art/loading_{tag}.gif',save_all=True,append_images=fr[1:],duration=55,loop=0)
