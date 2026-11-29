@@ -82,7 +82,7 @@ function r5DepFix(d) {
 (function () {
   const so = window.smartOrder; if (so) window.smartOrder = function (d) { const o = so.apply(this, arguments); r5DepFix(d); return o };
   const rt = window.retimeDay; if (rt) window.retimeDay = function (d) { r5DepFix(d); return rt.apply(this, arguments) };
-  const rp = window.renderPlan; if (rp) window.renderPlan = function () { let ch = 0; (D.routes || []).forEach((_, d) => { if (r5DepFix(d)) ch = 1 }); if (ch) { try { save() } catch (e) { } } return rp.apply(this, arguments) };
+  const rp = window.renderPlan; if (rp) window.renderPlan = function () { let ch = 0; DAYS.forEach((_, d) => { try { if (r5DepFix(d)) ch = 1 } catch (e) { } }); if (ch) { try { save() } catch (e) { } } return rp.apply(this, arguments) };
 })();
 
 /* ---------- saved places: best day with weather, travel and traffic estimates ---------- */
