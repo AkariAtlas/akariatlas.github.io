@@ -145,3 +145,17 @@ async function r5StayVerdict() { const el = $('route'); if (!el) return; el.quer
 (function () { const st = document.createElement('style'); st.textContent = '.r5welk{--h:130px;height:var(--h);width:calc(var(--h)*232/330);margin:0 auto 8px;background:url(/art/loading/web/akari_walk.webp) 0 0/calc(var(--h)*232/330*8) var(--h) no-repeat;animation:r5welk .88s steps(8) infinite}@keyframes r5welk{to{background-position:calc(var(--h)*232/330*-8) 0}}@media (prefers-reduced-motion:reduce){.r5welk{animation:none}}'; document.head.appendChild(st) })();
 (function () { const rt = window.renderToday; if (!rt) return; window.renderToday = function () { const o = rt.apply(this, arguments);
   const sv = document.querySelector('#todayCard .empty > svg'); if (sv) { const d = document.createElement('div'); d.className = 'r5welk'; d.setAttribute('aria-hidden', 'true'); sv.replaceWith(d) } return o } })();
+
+/* ---------- place search backup: when OpenStreetMap search can't be reached, answer from ArcGIS in the same shape ---------- */
+(function () { const f0 = window.fetch; let osmDown = 0; const CC = { TWN: 'Taiwan', JPN: 'Japan', KOR: 'South Korea', PHL: 'Philippines', HKG: 'Hong Kong', SGP: 'Singapore', THA: 'Thailand', VNM: 'Vietnam', USA: 'United States' };
+  async function arc(u) { const q = u.searchParams.get('q') || '', lat = u.searchParams.get('lat'), lon = u.searchParams.get('lon'), n = Math.min(10, +(u.searchParams.get('limit') || 6));
+    const a = new URL('https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates'); a.search = new URLSearchParams({ f: 'json', SingleLine: q, maxLocations: n, outFields: 'PlaceName,StAddr,City,Region,Country,Type', ...(lat && lon ? { location: lon + ',' + lat } : {}) });
+    const j = await (await f0(a.toString())).json(); return (j.candidates || []).map(c => { const t = c.attributes || {}; return { name: t.PlaceName || c.address.split(',')[0], city: t.City, state: t.Region, country: CC[t.Country] || t.Country, street: t.StAddr, type: t.Type, lat: c.location.y, lon: c.location.x } }) }
+  const json = o => new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  async function sub(url) { const u = new URL(url); const L = await arc(u);
+    if (/photon/.test(u.host)) return json({ type: 'FeatureCollection', features: L.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { name: p.name, city: p.city, state: p.state, country: p.country, street: p.street, osm_value: (p.type || '').toLowerCase() } })) });
+    return json(L.map(p => ({ name: p.name, display_name: [p.name, p.street, p.city, p.state, p.country].filter(Boolean).join(', '), lat: String(p.lat), lon: String(p.lon), type: (p.type || '').toLowerCase() }))) }
+  window.fetch = function (u, o) { const url = String(u && u.url || u); const osm = /photon\.komoot\.io\/api|nominatim\.openstreetmap\.org\/search/.test(url);
+    if (!osm) return f0.apply(this, arguments);
+    if (osmDown && Date.now() - osmDown < 10 * 60e3) return sub(url);
+    return f0.apply(this, arguments).then(r => r.ok ? r : sub(url)).catch(() => { osmDown = Date.now(); return sub(url) }) }; })();
