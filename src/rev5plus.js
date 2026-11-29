@@ -18,7 +18,7 @@ async function r5ItinHtml() { const t = trip() || {}; const days = [];
   const css = `@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font:15px/1.5 Quicksand,system-ui,sans-serif;color:#343B3B;background:#F7F2E8 url(${A('ui/paper_wash.webp')}) center/cover fixed}
   header{position:relative;height:230px;background:url(${A('ui/header_wide.webp')}) 0 60%/cover;display:flex;align-items:flex-end;padding:18px 28px}
   header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#F7F2E8ee,#F7F2E866 50%,#F7F2E800),linear-gradient(0deg,#F7F2E8,#F7F2E800 40%)}
-  header>*{position:relative;z-index:1}header h1{margin:0;font:700 40px 'Kaisei Decol',serif;color:#28546B}header p{margin:2px 0 0;font-weight:700;color:#3C6E86}
+  header>*{position:relative;z-index:1}.trv{background:#fffdf8;border:2px solid #28546B;border-radius:18px;padding:16px 20px;margin:0 0 22px;break-inside:avoid}.trv h2{margin:0;font:700 22px 'Kaisei Decol',serif;color:#28546B}.trv h3{margin:0 0 2px;font-size:14px;color:#3C6E86}.trv .g{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:10px}.trv p,.trv ol{margin:0}.trv ol{padding-left:20px}.trv .hint{font-size:12px;color:#6b7a80}.fx{border-bottom:1px dashed #9bb3bd;min-width:220px;display:inline-block;outline:none}.fx:empty:before{content:attr(data-ph);color:#a9b4b8}@media print{.trv .hint{display:none}.fx{border-bottom-color:#cfd8dc}.fx:empty:before{content:'';}}@media (max-width:600px){.trv .g{grid-template-columns:1fr}}header h1{margin:0;font:700 40px 'Kaisei Decol',serif;color:#28546B}header p{margin:2px 0 0;font-weight:700;color:#3C6E86}
   header img{position:absolute;right:28px;bottom:0;height:200px;z-index:1}
   main{max-width:820px;margin:0 auto;padding:14px 18px 40px}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
   .bar button{min-height:44px;border:0;border-radius:999px;padding:0 18px;font:700 14px Quicksand,sans-serif;cursor:pointer;background:#28546B;color:#fff}.bar button+button{background:#fffdf8;color:#28546B;box-shadow:inset 0 0 0 1.5px #D9CFBC}
@@ -38,8 +38,20 @@ async function r5ItinHtml() { const t = trip() || {}; const days = [];
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${r5e(t.name || 'My trip')} · Akari Atlas itinerary</title>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet"><style>${css}</style></head><body>
   <header><div><h1>${r5e(t.name || 'My trip')}</h1><p>${r5e(t.start || '')} → ${r5e(t.end || '')}${stay ? ' · ' + stay : ''}</p></div><img src="${A('master/akari_hd/poses/akari_map_stand.png')}" alt=""></header>
-  <main><div class="bar"><button onclick="print()">⬇️ Save as PDF</button><button onclick="(()=>{const b=new Blob(['<!DOCTYPE html>'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/[^\\w.-]+/g,'_')+'.html';a.click()})()">💾 Download page</button></div>${body}
+  <main><div class="bar"><button onclick="print()">⬇️ Save as PDF</button><button onclick="(()=>{const b=new Blob(['<!DOCTYPE html>'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/[^\\w.-]+/g,'_')+'.html';a.click()})()">💾 Download page</button></div>${r5TravelerBlock(t)}${body}
   <footer>Made with Akari Atlas · times and fares are estimates — check before you go 🌸</footer></main></body></html>` }
+function r5TravelerBlock(t) { const b = t.base || {}, ppl = String(t.people || '').split(',').map(x => x.trim()).filter(Boolean);
+  let K = {}; try { K = JSON.parse(localStorage.getItem('ak_itin_ids') || '{}') } catch (e) { }
+  const f = (k, ph, v) => `<span class="fx" contenteditable="true" data-k="${k}" data-ph="${r5e(ph)}">${r5e(K[k] || v || '')}</span>`;
+  const names = (ppl.length ? ppl : ['', '']).map((n, i) => `<li>${f('n' + i, 'Full name as on passport', n)}</li>`).join('');
+  return `<section class="trv"><h2>Traveller & booking details</h2><p class="hint">Tap any line to fill in or fix it. It's kept on this device and prints with the page.</p>
+   <div class="g"><div><h3>👥 Travellers</h3><ol>${names}</ol></div>
+   <div><h3>🗓 Trip</h3><p>${r5e(t.start || '')} → ${r5e(t.end || '')} · Purpose: ${f('pur', 'e.g. Tourism / holiday', 'Tourism / holiday')}</p></div>
+   <div><h3>✈️ Flight out</h3><p>${f('out', 'Flight no. · date · time · route', t.out)}<br>Booking ref: ${f('outRef', 'e.g. ABC123')}</p></div>
+   <div><h3>↩️ Return flight</h3><p>${f('back', 'Flight no. · date · time · route', t.back)}<br>Booking ref: ${f('backRef', 'e.g. ABC123')}</p></div>
+   <div><h3>🏨 Accommodation</h3><p><b>${r5e(b.name || '')}</b><br>${r5e(b.addrEn || b.addr || '')}${b.addr && b.addrEn && b.addr !== b.addrEn ? '<br>' + r5e(b.addr) : ''}<br>Check-in ${r5e(t.start || '')} · check-out ${r5e(t.end || '')}<br>Booking ref: ${f('hRef', 'e.g. 1234567890')} · Phone: ${f('hTel', 'Hotel phone')}</p></div>
+   <div><h3>📞 Contacts</h3><p>In ${r5e(b.country || 'destination')}: ${f('tel', 'Your phone / roaming number')}<br>Emergency contact (PH): ${f('em', 'Name · relationship · number')}</p></div></div></section>
+  <script>document.querySelectorAll('.fx').forEach(e=>e.addEventListener('input',()=>{let K={};try{K=JSON.parse(localStorage.getItem('ak_itin_ids')||'{}')}catch(x){}K[e.dataset.k]=e.textContent.trim();try{localStorage.setItem('ak_itin_ids',JSON.stringify(K))}catch(x){}}))<\/script>` }
 async function r5ItinOpen() { const w = open('', '_blank'); if (!w) return toast('Allow pop-ups to open the itinerary'); w.document.write('<p style="font:16px sans-serif;padding:20px">Akari is writing your itinerary… 🌸</p>');
   try { const h = await r5ItinHtml(); w.document.open(); w.document.write(h); w.document.close() } catch (e) { w.document.body.textContent = 'Could not build the itinerary.' } }
 window.r5ItinOpen = r5ItinOpen;
