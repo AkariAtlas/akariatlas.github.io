@@ -70,3 +70,15 @@ body.dark #r5bar{background-color:#14262ff2}body.dark #r5bar:before{background:l
 .r5wxN{font-size:12.5px;margin:8px 2px 0}
 body.dark #r5wx{background:#1f3340}body.dark .r5wxD{background:#28414f}body.dark .r5wxD.wet{background:#24465a}body.dark .r5wxD b{color:#F7F2E8}body.dark .r5wxD .rp{color:#9fd3e6}body.dark .r5wxD .dd,body.dark .r5wxD .lo,body.dark .r5wxR label{color:#c9d4d8}
 `; document.head.appendChild(st) })();
+
+/* ---------- departure day: nothing goes after the airport ---------- */
+function r5DepFix(d) {
+  const r = D.routes[d] || []; const di = r.findIndex(x => /\(departure\)/i.test(x[0])); if (di < 0 || di === r.length - 1) return false;
+  const ex = dayX(d), idx = r.map((_, i) => i), order = [...idx.filter(i => i !== di), di];
+  D.routes[d] = order.map(i => r[i]); order.forEach((i, k) => { const x = ex[i]; if (x && Object.keys(x).length) D.stopx[d + ':' + k] = x; else delete D.stopx[d + ':' + k] });
+  return true }
+(function () {
+  const so = window.smartOrder; if (so) window.smartOrder = function (d) { const o = so.apply(this, arguments); r5DepFix(d); return o };
+  const rt = window.retimeDay; if (rt) window.retimeDay = function (d) { r5DepFix(d); return rt.apply(this, arguments) };
+  const rp = window.renderPlan; if (rp) window.renderPlan = function () { let ch = 0; (D.routes || []).forEach((_, d) => { if (r5DepFix(d)) ch = 1 }); if (ch) { try { save() } catch (e) { } } return rp.apply(this, arguments) };
+})();
