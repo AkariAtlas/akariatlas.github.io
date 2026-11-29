@@ -79,10 +79,27 @@ function r5DepFix(d) {
   const nx = {}; order.forEach((i, k) => { const x = ex[i]; if (x && Object.keys(x).length) nx[k] = x });
   Object.keys(D.stopx || {}).forEach(k => { if (k.startsWith(d + ':')) delete D.stopx[k] }); Object.entries(nx).forEach(([k, x]) => D.stopx[d + ':' + k] = x);
   D.routes[d] = order.map(i => r[i]); return true }
+
+/* ---------- last day: hotel check-out locked in; free time before/after; bag pick-up before the airport ---------- */
+function r5CoMin(t) { const v = String(t?.base?.checkout || t?.base?.check_out || t?.checkout || ''), m = v.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i); if (!m) return 11 * 60; let h = +m[1]; if (/pm/i.test(m[3] || '') && h < 12) h += 12; return h * 60 + (+m[2] || 0) }
+function r5CheckoutFix(d) { const t = trip(), L = DAYS.length - 1; if (d !== L || L < 1 || !t?.base) return false; const r = D.routes[d] || [], b = t.base;
+  const di = r.findIndex(x => /\(departure\)/i.test(x[0])); if (di < 0) return false; const atB = x => dist(x[1], x[2], b.lat, b.lon) < .15;
+  let ex = dayX(d), ch = false, co = r5CoMin(t), hh = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const rebuild = (order, extra) => { const nx = {}; order.forEach((i, k) => { const x = i < 0 ? extra[i] : ex[i]; if (x && Object.keys(x).length) nx[k] = x }); Object.keys(D.stopx || {}).forEach(k => { if (k.startsWith(d + ':')) delete D.stopx[k] }); D.stopx = D.stopx || {}; Object.entries(nx).forEach(([k, x]) => D.stopx[d + ':' + k] = x); const nr = order.map(i => i < 0 ? extra['r' + i] : r[i]); D.routes[d] = nr; return nr };
+  let ci = r.findIndex((x, i) => i < di && /check-?out/i.test(x[0]));
+  if (ci < 0) { /* add it where the clock says */ let at = 0; for (let i = 0; i < di; i++) { const m = itMin(ex[i]?.time); if (m != null && m < co) at = i + 1 } const order = r.map((_, i) => i); order.splice(at, 0, -1);
+    rebuild(order, { '-1': { time: hh(co), lock: 1, dur: 20, note: 'Check out · ask the front desk to keep your bags' }, 'r-1': [b.name + ' (check-out)', b.lat, b.lon, ''] }); ch = true }
+  else { const x = ex[ci] || {}; if (!x.lock || !x.time) { D.stopx[d + ':' + ci] = { ...x, time: x.time || hh(co), lock: 1, dur: x.dur || 20, note: x.note || 'Check out · ask the front desk to keep your bags' }; ch = true } }
+  /* bags: if you go somewhere after check-out, swing back for them before the airport */
+  const r2 = D.routes[d]; ex = dayX(d); const c2 = r2.findIndex(x => /check-?out/i.test(x[0])), d2 = r2.findIndex(x => /\(departure\)/i.test(x[0])), pk = r2.findIndex(x => /pick up bags/i.test(x[0]));
+  const outside = r2.some((x, i) => i > c2 && i < d2 && !atB(x));
+  if (outside && pk < 0) { const order = r2.map((_, i) => i); order.splice(d2, 0, -1); const rr = r2; r.length = 0; rr.forEach(x => r.push(x)); rebuild(order, { '-1': { dur: 15, note: 'Collect your bags, then head to the airport' }, 'r-1': ['Pick up bags at ' + b.name, b.lat, b.lon, ''] }); ch = true }
+  else if (!outside && pk >= 0) { const order = r2.map((_, i) => i).filter(i => i !== pk); r.length = 0; r2.forEach(x => r.push(x)); rebuild(order, {}); ch = true }
+  return ch }
 (function () {
-  const so = window.smartOrder; if (so) window.smartOrder = function (d) { const o = so.apply(this, arguments); r5DepFix(d); return o };
-  const rt = window.retimeDay; if (rt) window.retimeDay = function (d) { r5DepFix(d); return rt.apply(this, arguments) };
-  const rp = window.renderPlan; if (rp) window.renderPlan = function () { let ch = 0; DAYS.forEach((_, d) => { try { if (r5DepFix(d)) ch = 1 } catch (e) { } }); if (ch) { try { save() } catch (e) { } } return rp.apply(this, arguments) };
+  const so = window.smartOrder; if (so) window.smartOrder = function (d) { const o = so.apply(this, arguments); r5DepFix(d); try { r5CheckoutFix(d) } catch (e) { } return o };
+  const rt = window.retimeDay; if (rt) window.retimeDay = function (d) { r5DepFix(d); try { r5CheckoutFix(d) } catch (e) { } return rt.apply(this, arguments) };
+  const rp = window.renderPlan; if (rp) window.renderPlan = function () { let ch = 0; DAYS.forEach((_, d) => { try { if (r5DepFix(d)) ch = 1; if (r5CheckoutFix(d)) ch = 1 } catch (e) { } }); if (ch) { try { save() } catch (e) { } } return rp.apply(this, arguments) };
 })();
 
 /* ---------- saved places: best day with weather, travel and traffic estimates ---------- */
