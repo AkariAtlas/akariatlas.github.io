@@ -74,11 +74,52 @@ body.dark #r5wx{background:#1f3340}body.dark .r5wxD{background:#28414f}body.dark
 /* ---------- departure day: nothing goes after the airport ---------- */
 function r5DepFix(d) {
   const r = D.routes[d] || []; const di = r.findIndex(x => /\(departure\)/i.test(x[0])); if (di < 0 || di === r.length - 1) return false;
-  const ex = dayX(d), idx = r.map((_, i) => i), order = [...idx.filter(i => i !== di), di];
-  D.routes[d] = order.map(i => r[i]); order.forEach((i, k) => { const x = ex[i]; if (x && Object.keys(x).length) D.stopx[d + ':' + k] = x; else delete D.stopx[d + ':' + k] });
-  return true }
+  const b = trip()?.base, isStay = x => /^back to|hostel|hotel|check-?in/i.test(x[0]) || (b && dist(x[1], x[2], b.lat, b.lon) < .15);
+  const ex = dayX(d), after = r.map((_, i) => i).filter(i => i > di && !isStay(r[i])), order = [...r.map((_, i) => i).filter(i => i < di), ...after, di];
+  const nx = {}; order.forEach((i, k) => { const x = ex[i]; if (x && Object.keys(x).length) nx[k] = x });
+  Object.keys(D.stopx || {}).forEach(k => { if (k.startsWith(d + ':')) delete D.stopx[k] }); Object.entries(nx).forEach(([k, x]) => D.stopx[d + ':' + k] = x);
+  D.routes[d] = order.map(i => r[i]); return true }
 (function () {
   const so = window.smartOrder; if (so) window.smartOrder = function (d) { const o = so.apply(this, arguments); r5DepFix(d); return o };
   const rt = window.retimeDay; if (rt) window.retimeDay = function (d) { r5DepFix(d); return rt.apply(this, arguments) };
   const rp = window.renderPlan; if (rp) window.renderPlan = function () { let ch = 0; (D.routes || []).forEach((_, d) => { if (r5DepFix(d)) ch = 1 }); if (ch) { try { save() } catch (e) { } } return rp.apply(this, arguments) };
 })();
+
+/* ---------- saved places: best day with weather, travel and traffic estimates ---------- */
+const R5OUT = /park|mountain|trail|beach|view|scenic|forest|gondola|lake|falls|garden|hike|old street|night market/i;
+let R5SWX = null, R5SBusy = 0, R5SSig = '';
+async function r5SavedWx() { if (R5SWX) return R5SWX; const t = trip(); if (!t) return {}; const b = t.base || { lat: 25.05, lon: 121.52 }; const m = {};
+  try { let a = t.start; while (a <= t.end) { const z = r5add(a, 6) > t.end ? t.end : r5add(a, 6); (await r5WxFetch(b.lat, b.lon, a, z)).days.forEach(x => m[x.t] = { ...x, kind: undefined }); a = r5add(z, 1) } } catch (e) { }
+  return R5SWX = m }
+function r5Traffic(min) { if (min == null) return ''; const h = min / 60; return (h >= 7.5 && h < 9.5) || (h >= 17 && h < 19.5) ? '🚦 rush hour (est.)' : '🟢 light traffic (est.)' }
+async function r5SavedBest() { const list = $('r3SavedList'), S = (typeof WAL === 'function' ? WAL().saved : []) || []; if (!list || !S.length || R5SBusy) return;
+  const sig = JSON.stringify([S.map(p => p.name), D.routes]); if (sig === R5SSig && list.querySelector('.r5sb')) return; R5SSig = sig; R5SBusy = 1;
+  try { const t = trip(), wx = await r5SavedWx(), L = DAYS.length - 1, rows = list.querySelectorAll(':scope > .row');
+    for (let i = 0; i < S.length && i < rows.length; i++) { const p = S[i]; if (p.lat == null) continue; let R; try { R = await r5BestDays(p) } catch (e) { continue }
+      const iso = d => r5add(t.start, d), out = R5OUT.test(p.name);
+      const sc = R.all.filter(o => o.d !== L && !(o.d === 0 && L > 0)).map(o => { const w = wx[iso(o.d)] || {}; const rain = w.p != null ? w.p : w.mm != null ? Math.min(100, w.mm * 15) : 0; return { ...o, w, rain, s: o.score + (out ? rain * 2 : rain * .3) } }).sort((a, b) => a.s - b.s)[0];
+      if (!sc) continue; const w = sc.w, arr = sc.arrEst != null ? sc.arrEst : null;
+      const wtxt = w.hi != null ? `${R5WMO(w.c)} ${Math.round(w.hi)}°/${Math.round(w.lo)}° · 💧${w.p != null ? w.p + '%' : (w.mm || 0).toFixed(1) + ' mm last yr'}` : 'weather n/a';
+      const el = rows[i]; el.querySelector('.r5sb')?.remove();
+      el.insertAdjacentHTML('beforeend', `<div class="r5sb"><b>Best: ${esc(DAYS[sc.d])}</b> · ${wtxt} · 🚇 ~${sc.travelMin} min there (est.)${arr != null ? ' · ' + r5Traffic(arr) : ''}${out && sc.rain >= 50 ? ' · ☔ outdoor spot, rain likely' : ''} <button class="pill" onclick="curDay=${sc.d};walToDay(${i})">＋ Add to ${esc(DAYS[sc.d])}</button></div>`) } }
+  finally { R5SBusy = 0 } }
+(function () { const st = document.createElement('style'); st.textContent = '.r5sb{flex-basis:100%;font-size:12.5px;color:#4a5d66;background:#eef6f8;border-radius:10px;padding:6px 9px;margin-top:2px}.r5sb .pill{margin-left:6px;padding:2px 9px;font-size:12px}body.dark .r5sb{background:#24465a;color:#d6e3e8}'; document.head.appendChild(st);
+  document.addEventListener('toggle', e => { if (e.target.id === 'r5Ideas' && e.target.open) r5SavedBest() }, true);
+  const rw = window.renderWallet; if (rw) window.renderWallet = function () { const o = rw.apply(this, arguments); R5SSig = ''; if ($('r5Ideas')?.open) setTimeout(r5SavedBest, 50); return o };
+  const rp = window.renderPlan; if (rp) window.renderPlan = function () { const o = rp.apply(this, arguments); if ($('r5Ideas')?.open) setTimeout(r5SavedBest, 300); return o } })();
+
+/* ---------- each day: when to leave the stay, and whether to sleep out ---------- */
+async function r5LeaveCard() { const d = curDay, el = $('route'), t = trip(); if (!el || !t?.base) return; el.querySelector('.r5leave')?.remove();
+  const r = D.routes[d] || []; if (!r.length) return; const b = t.base, ex = dayX(d);
+  if (d === 0 && /airport|arrival/i.test(r[0][0])) return;
+  const i0 = r.findIndex(x => dist(x[1], x[2], b.lat, b.lon) >= .15 && !/^back to/i.test(x[0])); if (i0 < 0) return;
+  let S; try { S = await buildSched(d) } catch (e) { return } const st = (S.stops || S.rows || [])[i0], arr = st?.arr ?? st?.start ?? itMin(ex[i0]?.time); if (arr == null) return;
+  let leg; try { leg = await legInfo([b.name, b.lat, b.lon], r[i0]) } catch (e) { return } const m = leg.mode === 'walk' ? leg.walk : leg.transit || leg.drive || 0;
+  if (d !== curDay) return; const how = leg.mode === 'walk' ? `🚶 ${m} min walk` : `🚇 ~${m} min (est.)`;
+  el.insertAdjacentHTML('afterbegin', `<div class="r5leave">🏨 <b>Leave ${esc(b.name)} by ${fmtT(Math.max(0, arr - m - 10))}</b> · ${how} to ${esc(r[i0][0])}, 10 min buffer</div>`) }
+async function r5StayVerdict() { const el = $('route'); if (!el) return; el.querySelector('.r5verd')?.remove(); const t = trip(); let R0; try { R0 = await returnLeg(curDay) } catch (e) { return }
+  const ret = el.querySelector('.retLeg'); if (!R0 || R0.bad || !ret) return;
+  const far = dist(R0.from[1], R0.from[2], t.base.lat, t.base.lon), book = R0.late || (far > 60 && R0.mins > 75);
+  ret.insertAdjacentHTML('beforeend', `<div class="r5verd ${book ? 'bk' : ''}">${book ? `🛏️ <b>Suggest booking a night near ${esc(R0.from[0])}</b>: the ride back is ~${Math.round(R0.mins)} min, arriving ${fmtT(R0.home)}. Next morning starts close by.` : `✅ <b>No extra hotel needed</b>: back at ${esc(t.base.name)} by ${fmtT(R0.home)}.`}</div>`) }
+(function () { const st = document.createElement('style'); st.textContent = '.r5leave{margin:0 0 10px;padding:9px 12px;border-radius:14px;background:#eef6f8;font-size:14px;color:#24515f}.r5verd{margin-top:6px;font-size:13px;padding:6px 9px;border-radius:10px;background:#eef7ee}.r5verd.bk{background:#fdeee8}body.dark .r5leave,body.dark .r5verd{background:#24465a;color:#d6e3e8}'; document.head.appendChild(st);
+  on('plan:render', () => { r5LeaveCard(); setTimeout(r5StayVerdict, 900) }) })();
