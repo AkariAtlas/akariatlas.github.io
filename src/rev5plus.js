@@ -84,9 +84,9 @@ function r5AddDo(k) { const p = R5ADD.p, B = R5ADD.B, o = B?.opts[k]; if (!p || 
     const how = B.km0 > 120 ? 'HSR + bus/train' : 'train or bus', stay = base?.name || 'your stay';
     if (r.length && base) { /* light day: put the trip first and keep existing stops after it */ }
     if (base) ins(0, [`Leave ${stay} → ${p.name}`, base.lat, base.lon, `~${Math.round(tm / 6) / 10} h by ${how}`], { time: hh(leave), dur: 10 });
-    ins(base ? 1 : 0, [p.name, p.lat, p.lon, ''], { time: hh(arrive), dur: B.stayMin });
+    ins(base ? 1 : 0, [p.name, p.lat, p.lon, ''], base ? { dur: B.stayMin } : { time: hh(arrive), dur: B.stayMin });   // only the departure is locked; the rest follows it
     if (base && !r.slice(2).length) ins(r.length, [`Back to ${stay}`, base.lat, base.lon, `~${Math.round(tm / 6) / 10} h by ${how}`], { dur: 15 });
-    msg = `🚄 Day trip planned: leave ${hh(leave)}, arrive ~${hh(arrive)}, back in the evening` }
+    msg = `🚄 Day trip planned: leave ${hh(leave)}, arrive ~${hh(arrive)} · tap ✏️ on “Leave” to change the time` }
   else if (B.eve) { ins(r.length, [p.name, p.lat, p.lon, ''], { time: String(Math.floor(r5EveHour(p.name) / 60)).padStart(2, '0') + ':' + String(r5EveHour(p.name) % 60).padStart(2, '0') }); msg = `🌙 ${p.name} set for the evening` }
   else { ins(o.pos, [p.name, p.lat, p.lon, '']); msg = `📌 ${p.name} added — times re-planned` }
   D.manualStops = 1; save(); curDay = d; renderPlan(); try { renderToday() } catch (e) { } toast(msg + ' · ' + DAYS[d]); try { r5React('add', 2000) } catch (e) { }
