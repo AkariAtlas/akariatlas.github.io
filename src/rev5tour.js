@@ -1,34 +1,37 @@
 /* Revision 5 (PREVIEW ONLY): quick tour — Akari stands beside each highlighted spot and points at it.
    Runs once after the loading screen (per device, preview storage), can be replayed from the Docs sheet.
    Skip / Back / Next, Esc closes, arrow keys move; reduced motion = no bounce. Only highlights; never clicks anything for you. */
-const R5T = [
-  ['nav [data-v="today"]', 'Today', 'Your day at a glance: next stop, when to leave, and what to bring.'],
-  ['nav [data-v="plan"]', 'Plan', 'Your travel diary. Tap a day stamp, drag stops, or let me suggest a plan.'],
-  ['nav [data-v="docs"]', 'Docs, any time', 'Passport, tickets, packing, phrases and the translator, one tap from anywhere. Works offline!'],
-  ['nav [data-v="explore"]', 'Explore', 'Search the map, pick a category, and tap a place for directions and live transit.'],
-  ['nav [data-v="money"]', 'Wallet', 'My backpack: tickets & places, money, shopping and documents.'],
-  ['#r5talk', 'Translator', 'Talk with anyone. I translate both ways.'],
-  ['#sync', 'Where your trip is saved', 'This phone, or your Google Drive when you connect it.'],
-  ['.scene .topbtns [onclick^="weather("]', 'Hear the weather', 'I’ll read the weather aloud for where you are.'],
-  ['#themeBtn', 'Light or dark', 'Switch to the night theme for evening walks.'],
-  ['#setBtn', 'Settings', 'Trip dates, sharing, backups and more.'],
-  ['#r5Home .r5next', 'Your next stop', 'Leave-by time and directions. That’s it, let’s go! 🌸']];
+const R5T = [   // [selector, title, text, tab to show first]
+  ['nav [data-v="today"]', 'Today', 'Your day at a glance: next stop, when to leave, and what to bring.', 'today'],
+  ['#r5Home .r5next', 'Your next stop', 'Leave-by time and directions. Tap Directions and I’ll walk you there.', 'today'],
+  ['nav [data-v="plan"]', 'Plan', 'Your travel diary. Tap a day stamp, drag stops to reorder, or let me Suggest a day.', 'plan'],
+  ['#r5add', 'Add any place', 'Type any place and pick Morning, Midday, Afternoon or Evening. I’ll find the best day and time, and tell you if another day suits it better.', 'plan'],
+  ['#atBar', 'Times adjust themselves', 'Set a time on any stop with ✏️ (🔒 = your time) and I re-time the rest of the day. Far trips get early starts and travel back.', 'plan'],
+  ['#r5itin', 'Your itinerary page', 'Opens a pretty itinerary in your browser. Save it as a PDF or download it to share.', 'plan'],
+  ['nav [data-v="explore"]', 'Explore', 'Search the map, pick a sticker category, and tap a place for directions and live transit.', 'explore'],
+  ['nav [data-v="money"]', 'Wallet', 'My backpack: tickets & places, money, shopping and documents.', 'money'],
+  ['nav [data-v="docs"]', 'Docs, any time', 'Passport, tickets, packing, phrases and the translator — one tap from anywhere, even offline.', 'today'],
+  ['#r5gm', 'Bookings from Gmail', 'Connect once and I’ll keep finding your flights & stays until your trip is over. Read-only, and you can turn it off any time.', 'docs'],
+  ['#r5talk', 'Translator', 'Talk with anyone — I translate both ways.', 'today'],
+  ['#sync', 'Where your trip is saved', 'This phone, or your Google Drive when you connect it.', 'today'],
+  ['#themeBtn', 'Light or dark', 'Switch to the night theme for evening walks.', 'today'],
+  ['#setBtn', 'Settings', 'Trip dates, sharing, backups and more. That’s it — let’s go! 🌸', 'today']];
+function r5TourTab(t) { if (!t) return; if (t === 'docs') { try { r5ShowDocs() } catch (e) { } return } const b = document.querySelector(`nav [data-v="${t}"]`); if (b && !b.classList.contains('on')) b.click() }
 let R5TI = -1;
 function r5TourStart() { if (R5TI >= 0) return; if ($('akSplash') || $('akStory') || $('akOn')) return setTimeout(r5TourStart, 800);
-  try { localStorage.setItem('ak_tour5', '1') } catch (e) { } document.querySelector('nav [data-v="today"]')?.click(); scrollTo(0, 0);
+  try { localStorage.setItem('ak_tour5', '2') } catch (e) { } document.querySelector('nav [data-v="today"]')?.click(); scrollTo(0, 0);
   document.body.insertAdjacentHTML('beforeend', `<div id="r5Tour" role="dialog" aria-modal="true" aria-live="polite"><div class="r5spot"></div>
     <div class="r5guide"><img class="r5tak" alt=""><div class="r5card"><b></b><p></p><div class="r5tb"><button class="r5skip">Skip</button><span class="r5n"></span><button class="r5prev pill">‹</button><button class="r5next act">Next ›</button></div></div></div></div>`);
   const T = $('r5Tour'); T.querySelector('.r5skip').onclick = r5TourEnd; T.querySelector('.r5prev').onclick = () => r5TourGo(R5TI - 1); T.querySelector('.r5next').onclick = () => r5TourGo(R5TI + 1);
   T.addEventListener('keydown', e => { if (e.key === 'Escape') r5TourEnd(); if (e.key === 'ArrowRight') r5TourGo(R5TI + 1); if (e.key === 'ArrowLeft') r5TourGo(R5TI - 1) });
   addEventListener('resize', r5TourPlace); r5TourGo(0) }
-function r5TourGo(i) { const steps = R5T.filter(s => { const e = document.querySelector(s[0]); return e && e.getBoundingClientRect().width > 0 });
-  if (i >= steps.length) return r5TourEnd(); R5TI = Math.max(0, i); const [sel, h, p] = steps[R5TI], T = $('r5Tour');
+function r5TourGo(i) { const steps = R5T.filter(s => !!document.querySelector(s[0]) || s[3] === 'plan' || s[3] === 'docs');
+  if (i >= steps.length) return r5TourEnd(); R5TI = Math.max(0, i); const [sel, h, p, tab] = steps[R5TI], T = $('r5Tour'); r5TourTab(tab);
   T.dataset.sel = sel; T.querySelector('.r5card b').textContent = h; T.querySelector('.r5card p').textContent = p;
   T.querySelector('.r5n').textContent = `${R5TI + 1} / ${steps.length}`; T.querySelector(".r5prev").style.visibility = R5TI === 0 ? "hidden" : "";
   T.querySelector('.r5next').textContent = R5TI === steps.length - 1 ? 'Let’s go! ✨' : 'Next ›';
   const im = T.querySelector(".r5tak"); im.src = `/art/ui/react/${R5TI === steps.length - 1 ? 'jump' : R5TI === 0 ? 'hello' : 'point'}.webp`;
-  const el = document.querySelector(sel); if (el.getBoundingClientRect().bottom > innerHeight || el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'center' });
-  setTimeout(r5TourPlace, 60); T.querySelector('.r5next').focus() }
+  setTimeout(() => { const el = document.querySelector(sel); if (!el) return r5TourGo(R5TI + 1); const b = el.getBoundingClientRect(); if (b.bottom > innerHeight || b.top < 0) el.scrollIntoView({ block: 'center' }); setTimeout(r5TourPlace, 80) }, tab ? 450 : 0); T.querySelector('.r5next').focus() }
 function r5TourPlace() { const T = $('r5Tour'); if (!T) return; const el = document.querySelector(T.dataset.sel); if (!el) return;
   const r = el.getBoundingClientRect(), pad = 8, sp = T.querySelector('.r5spot'), g = T.querySelector('.r5guide'), im = T.querySelector(".r5tak");
   sp.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
@@ -38,10 +41,10 @@ function r5TourPlace() { const T = $('r5Tour'); if (!T) return; const el = docum
   g.classList.toggle('up', below);
   // Akari stands on the side away from the target and points toward it (sprite points to her right → mirror when target is to her left)
   const akRight = cx < innerWidth / 2; g.classList.toggle('akr', akRight); im.style.transform = akRight ? 'scaleX(-1)' : 'none' }
-function r5TourEnd() { $('r5Tour')?.remove(); R5TI = -1; removeEventListener('resize', r5TourPlace); try { r5React('save', 1500) } catch (e) { } }
+function r5TourEnd() { $('r5Tour')?.remove(); r5TourTab('today'); scrollTo(0, 0); R5TI = -1; removeEventListener('resize', r5TourPlace); try { r5React('save', 1500) } catch (e) { } }
 window.r5TourStart = r5TourStart;
 // first visit after the loading screen; replay button in the Docs sheet
-setTimeout(() => { try { if (!localStorage.getItem('ak_tour5')) r5TourStart() } catch (e) { } }, 2500);
+setTimeout(() => { try { if (localStorage.getItem('ak_tour5') !== '2') r5TourStart() } catch (e) { } }, 2500);
 setInterval(() => { const d = document.querySelector('#r5Docs .r5all'); if (d && !$('r5TourBtn')) d.insertAdjacentHTML('beforebegin', '<button id="r5TourBtn" class="pill" style="width:100%;margin-top:10px">✨ Quick tour with Akari</button>'), $('r5TourBtn').onclick = () => { r5Docs(false); setTimeout(r5TourStart, 300) } }, 1000);
 (function () { const st = document.createElement('style'); st.textContent = `
 #r5Tour{position:fixed;inset:0;z-index:9500}
