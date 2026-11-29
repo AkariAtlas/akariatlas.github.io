@@ -159,3 +159,17 @@ async function r5StayVerdict() { const el = $('route'); if (!el) return; el.quer
     if (!osm) return f0.apply(this, arguments);
     if (osmDown && Date.now() - osmDown < 10 * 60e3) return sub(url);
     return f0.apply(this, arguments).then(r => r.ok ? r : sub(url)).catch(() => { osmDown = Date.now(); return sub(url) }) }; })();
+
+/* ---------- booking emails → itinerary details (names, booking refs, hotel phone) ---------- */
+const R5REF = /(?:booking\s*(?:no\.?|number|reference|ref\.?|code|id)|pnr|confirmation\s*(?:no\.?|number|code|#)|reservation\s*(?:code|number|no\.?)|airline\s*(?:booking\s*)?reference|order\s*(?:no\.?|number|id))\s*[:：#]?\s*([A-Z0-9][A-Z0-9.-]{4,17}[A-Z0-9])\b/i;
+const R5PNR = /(?:airline\s*(?:booking\s*)?reference|pnr|airline\s*code|booking\s*code)\s*[:：#]?\s*([A-Z0-9]{5,8})\b/i;
+function r5IdsGet() { try { return JSON.parse(localStorage.getItem('ak_itin_ids') || '{}') } catch (e) { return {} } }
+function r5IdsSet(K) { try { localStorage.setItem('ak_itin_ids', JSON.stringify(K)) } catch (e) { } }
+function r5Names(t) { const out = []; const re = /(?:passenger|traveller|traveler|guest)(?:\s*name)?s?\s*(?:\d+)?\s*[:：]\s*([A-Z][A-Za-z'.-]+(?:[\/ ,]+[A-Z][A-Za-z'.-]+){1,3})/gi; let m;
+  while ((m = re.exec(t))) { let n = m[1].trim(); if (/\//.test(n)) { const [ln, fn] = n.split('/'); n = (fn || '').replace(/\b(MR|MRS|MS|MISS)\b\.?/i, '').trim() + ' ' + ln.trim() } n = n.replace(/\s+/g, ' ').replace(/\b(MR|MRS|MS|MISS)\.?$/i, '').trim(); if (n.length > 3 && !out.includes(n.toUpperCase())) out.push(n.toUpperCase()) } return out }
+(function () { const pf = window.parseFlights, ph = window.parseHotel;
+  if (pf) window.parseFlights = function (t) { const o = pf.apply(this, arguments); try { if (o.length) { const K = r5IdsGet(), ref = (String(t).match(R5PNR) || String(t).match(R5REF) || [])[1]; K.refs = K.refs || {}; o.forEach(f => { if (ref && !K.refs[f.no]) K.refs[f.no] = ref }); const N = r5Names(t); if (N.length && !K.names) K.names = N; r5IdsSet(K) } } catch (e) { } return o };
+  if (ph) window.parseHotel = function (t) { const o = ph.apply(this, arguments); try { if (o) { const K = r5IdsGet(), ref = (String(t).match(R5REF) || [])[1], tel = (String(t).match(/(?:tel|phone|電話)\s*[:：]?\s*(\+?\d[\d\s\-()]{6,18}\d)/i) || [])[1];
+    if (ref && !K.hRef) K.hRef = ref; if (tel && !K.hTel) K.hTel = tel.trim(); const N = r5Names(t); if (N.length && !K.names) K.names = N; r5IdsSet(K) } } catch (e) { } return o };
+  /* before opening the itinerary, read the booking emails once if Gmail is connected */
+  const io = window.r5ItinOpen; if (io) window.r5ItinOpen = async function () { try { if (typeof GMS !== 'undefined' && GMS.tok && Date.now() < GMS.exp && typeof gmSync === 'function') await Promise.race([gmSync(), new Promise(r => setTimeout(r, 12000))]) } catch (e) { } return io.apply(this, arguments) } })();

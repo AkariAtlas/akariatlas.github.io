@@ -43,8 +43,10 @@ async function r5ItinHtml() { const t = trip() || {}; const days = [];
 function r5TravelerBlock(t) { const b = t.base || {}, ppl = String(t.people || '').split(',').map(x => x.trim()).filter(Boolean);
   let K = {}; try { K = JSON.parse(localStorage.getItem('ak_itin_ids') || '{}') } catch (e) { }
   const f = (k, ph, v) => `<span class="fx" contenteditable="true" data-k="${k}" data-ph="${r5e(ph)}">${r5e(K[k] || v || '')}</span>`;
-  const names = (ppl.length ? ppl : ['', '']).map((n, i) => `<li>${f('n' + i, 'Full name as on passport', n)}</li>`).join('');
-  return `<section class="trv"><h2>Traveller & booking details</h2><p class="hint">Tap any line to fill in or fix it. It's kept on this device and prints with the page.</p>
+  const nm = K.names && K.names.length ? K.names : ppl, fno = v => (String(v || '').match(/\b([A-Z0-9]{2}\d{2,4})\b/) || [])[1], R = K.refs || {};
+  if (!K.outRef && R[fno(t.out)]) K.outRef = R[fno(t.out)]; if (!K.backRef && R[fno(t.back)]) K.backRef = R[fno(t.back)];
+  const names = (nm.length ? nm : ['', '']).map((n, i) => `<li>${f('n' + i, 'Full name as on passport', n)}</li>`).join('');
+  return `<section class="trv"><h2>Traveller & booking details</h2><p class="hint">Tap any line to fill in or fix it. Names and booking refs fill in from your booking emails when Gmail is connected. It's kept on this device and prints with the page.</p>
    <div class="g"><div><h3>👥 Travellers</h3><ol>${names}</ol></div>
    <div><h3>🗓 Trip</h3><p>${r5e(t.start || '')} → ${r5e(t.end || '')}${(() => { const n = t.start && t.end ? Math.round((new Date(t.end) - new Date(t.start)) / 864e5) : null; return n != null && n >= 0 ? ` · <b>${n + 1} day${n ? 's' : ''}, ${n} night${n === 1 ? '' : 's'}</b> in ${r5e((() => { const c = b.country || t.country || t.cc || b.cc || ''; try { return c.length === 2 ? new Intl.DisplayNames(['en'], { type: 'region' }).of(c.toUpperCase()) : c } catch (e) { return c } })() || 'country')}` : '' })()}<br>Purpose: ${f('pur', 'e.g. Tourism / holiday', 'Tourism / holiday')}</p></div>
    <div><h3>✈️ Flight out</h3><p>${f('out', 'Flight no. · date · time · route', t.out)}<br>Booking ref: ${f('outRef', 'e.g. ABC123')}</p></div>
