@@ -45,9 +45,13 @@ async function r5ItinOpen() { const w = open('', '_blank'); if (!w) return toast
 window.r5ItinOpen = r5ItinOpen;
 
 /* ---------- 2) Add any place → best day ---------- */
-async function r5PlaceSearch(q) { const b = trip()?.base || { lat: 25.05, lon: 121.52 };
-  const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${b.lat}&lon=${b.lon}&limit=6&lang=en`)).json();
-  return (j.features || []).filter(f => f.properties.name).map(f => { const p = f.properties; return { name: p.name, sub: [p.city || p.county, p.state, p.country].filter(Boolean).join(', '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] } }) }
+async function r5PlaceSearch(q) { const b = trip()?.base || { lat: 25.05, lon: 121.52 }; let out = [];
+  try { const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${b.lat}&lon=${b.lon}&limit=6&lang=en`, { signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined })).json();
+    out = (j.features || []).filter(f => f.properties.name).map(f => { const p = f.properties; return { name: p.name, sub: [p.city || p.county, p.state, p.country].filter(Boolean).join(', '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] } }) } catch (e) { }
+  if (!out.length) try { const j = await (await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&limit=6&accept-language=en`, { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined })).json();
+    out = j.map(x => ({ name: x.name || x.display_name.split(',')[0], lat: +x.lat, lon: +x.lon, sub: x.display_name.split(',').slice(1, 4).join(',') })) } catch (e) { }
+  if (!out.length && /\s/.test(q)) { const q2 = q.split(/\s+/).slice(0, -1).join(' '); if (q2.length >= 3) return r5PlaceSearch(q2) }
+  return out }
 const R5WIN = { any: null, morning: [8 * 60, 11 * 60 + 30], midday: [11 * 60 + 30, 14 * 60], afternoon: [14 * 60, 17 * 60 + 30], evening: [17 * 60 + 30, 21 * 60] };
 const R5EVE = /night ?market|夜市|nightlife|night view|bar\b|izakaya|pub\b|sunset|夕陽|夜景/i;
 const r5EveHour = n => /sunset|夕陽/i.test(n) ? 16 * 60 + 30 : 18 * 60;
@@ -108,7 +112,7 @@ function r5AddMount() { const v = $('v-plan'), rc = $('route')?.closest('.card')
     <div class="r5when" role="group" aria-label="When">${["any","morning","midday","afternoon","evening"].map(w => `<button class="pill${w === "any" ? " on" : ""}" data-w="${w}">${{ any: "Any time", morning: "🌅 Morning", midday: "☀️ Midday", afternoon: "🌤 Afternoon", evening: "🌙 Evening" }[w]}</button>`).join("")}</div><input id="r5addQ" placeholder="e.g. Alishan Forest Park, Jiufen Old Street…" autocomplete="off"><div id="r5addRes"></div><div id="r5addOut"></div></div>`);
   $('r5add').querySelectorAll('.r5when .pill').forEach(b => b.onclick = () => { R5ADD.when = b.dataset.w; $('r5add').querySelectorAll('.r5when .pill').forEach(x => x.classList.toggle('on', x === b)); if (R5ADD.p) r5AddPick(R5ADD.res.indexOf(R5ADD.p)) });
   $('r5addQ').oninput = e => { clearTimeout(R5ADD.t); const q = e.target.value.trim(); if (q.length < 3) { $('r5addRes').innerHTML = ''; return }
-    R5ADD.t = setTimeout(async () => { try { R5ADD.res = await r5PlaceSearch(q); $('r5addRes').innerHTML = R5ADD.res.map((p, i) => `<button class="r5ar" onclick="r5AddPick(${i})"><b>${r5e(p.name)}</b><span>${r5e(p.sub)}</span></button>`).join('') || '<p class="muted">No places found.</p>' } catch (err) { $('r5addRes').innerHTML = '<p class="muted">Search needs internet.</p>' } }, 350) } }
+    $('r5addRes').innerHTML = '<p class="muted">🔎 Searching…</p>'; R5ADD.t = setTimeout(async () => { try { R5ADD.res = await r5PlaceSearch(q); $('r5addRes').innerHTML = R5ADD.res.map((p, i) => `<button class="r5ar" onclick="r5AddPick(${i})"><b>${r5e(p.name)}</b><span>${r5e(p.sub)}</span></button>`).join('') || '<p class="muted">No places found. Try the English or Chinese name.</p>' } catch (err) { $('r5addRes').innerHTML = '<p class="muted">Search needs internet.</p>' } }, 350) } }
 function r5ItinBtn() { const pdf = document.querySelector('#route [onclick="openPdf()"]'); if (pdf && !$('r5itin')) pdf.insertAdjacentHTML('beforebegin', '<button class="act" id="r5itin" onclick="r5ItinOpen()">🌸 Open itinerary</button>') }
 setInterval(() => { if ($('v-plan')?.classList.contains('on')) { r5AddMount(); r5ItinBtn() } }, 800);
 (function () { const st = document.createElement('style'); st.textContent = `
