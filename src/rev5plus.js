@@ -48,7 +48,9 @@ window.r5ItinOpen = r5ItinOpen;
 async function r5PlaceSearch(q) { const b = trip()?.base || { lat: 25.05, lon: 121.52 };
   const j = await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${b.lat}&lon=${b.lon}&limit=6&lang=en`)).json();
   return (j.features || []).filter(f => f.properties.name).map(f => { const p = f.properties; return { name: p.name, sub: [p.city || p.county, p.state, p.country].filter(Boolean).join(', '), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] } }) }
-async function r5BestDays(p) { const base = trip()?.base, km0 = base ? dist(base.lat, base.lon, p.lat, p.lon) : 0, far = km0 > 60, stayMin = far ? 300 : (typeof visitMin === 'function' ? visitMin(p.name) : 90);
+const R5EVE = /night ?market|夜市|nightlife|night view|bar\b|izakaya|pub\b|sunset|夕陽|夜景/i;
+const r5EveHour = n => /sunset|夕陽/i.test(n) ? 16 * 60 + 30 : 18 * 60;
+async function r5BestDays(p) { const eve = R5EVE.test(p.name); const base = trip()?.base, km0 = base ? dist(base.lat, base.lon, p.lat, p.lon) : 0, far = km0 > 60, stayMin = far ? 300 : (typeof visitMin === 'function' ? visitMin(p.name) : 90);
   const today = typeof tripDayIndex === 'function' ? Math.max(0, tripDayIndex()) : 0, out = [];
   for (let d = today; d < DAYS.length; d++) { const r = D.routes[d] || []; let S = null; try { S = r.length ? await buildSched(d) : null } catch (e) { }
     const pts = r.length ? r.map(x => [x[1], x[2]]) : base ? [[base.lat, base.lon]] : [[p.lat, p.lon]];
@@ -56,24 +58,38 @@ async function r5BestDays(p) { const base = trip()?.base, km0 = base ? dist(base
     let pos = r.length, best = 1e9;
     for (let k = 0; k <= r.length; k++) { const a = k ? [r[k - 1][1], r[k - 1][2]] : base ? [base.lat, base.lon] : null, z = k < r.length ? [r[k][1], r[k][2]] : null;
       const add = (a ? dist(a[0], a[1], p.lat, p.lon) : 0) + (z ? dist(p.lat, p.lon, z[0], z[1]) : 0) - (a && z ? dist(a[0], a[1], z[0], z[1]) : 0); if (add < best) { best = add; pos = k } }
+    if (eve) { pos = r.length; best = r.length ? dist(r[r.length - 1][1], r[r.length - 1][2], p.lat, p.lon) : best }   // evening spots go last
     const near = Math.min(...pts.map(q => dist(q[0], q[1], p.lat, p.lon)));
-    const travelMin = Math.round(best * (far ? 1.1 : 3) + (far ? 60 : 15)), end = (S ? S.end : 9 * 60) + travelMin + stayMin, over = Math.max(0, end - 21 * 60);
+    const travelMin = Math.round(best * (far ? 1.1 : 3) + (far ? 60 : 15)); let end = (S ? S.end : 9 * 60) + travelMin + stayMin;
+    if (eve) end = Math.max(end, r5EveHour(p.name) + stayMin); const over = Math.max(0, end - 21 * 60);
+    const eveGap = eve && S && S.end > r5EveHour(p.name) + 60 ? (S.end - r5EveHour(p.name)) : 0;   // day already runs past the evening slot
     let budgetLeft = null; try { const b = dayBudget(); if (b) budgetLeft = b - ((S?.cost || 0) + (S?.transport || 0)) * (typeof R === 'function' ? R() : 1) } catch (e) { }
-    const score = near * 2 + over * 1.5 + (far ? r.length * 120 : r.length * 8) + (budgetLeft != null && budgetLeft < 0 ? 200 : 0);
+    const score = near * 2 + over * 1.5 + eveGap * 1.2 + (far ? r.length * 120 : r.length * 8) + (budgetLeft != null && budgetLeft < 0 ? 200 : 0);
     out.push({ d, pos, near, travelMin, end, over, score, n: r.length, budgetLeft }) }
-  out.sort((a, b) => a.score - b.score); return { far, km0, stayMin, opts: out.slice(0, 3) } }
+  out.sort((a, b) => a.score - b.score); return { far, eve, km0, stayMin, opts: out.slice(0, 3) } }
+const r5TripMin = km => Math.round(km < 120 ? km * 1.2 + 25 : km * 0.85 + 45);
 function r5Why(o, far) { const bits = []; if (far) bits.push(o.n ? `${o.n} other stop${o.n > 1 ? 's' : ''} that day` : 'a free day — it’s a day trip');
   else bits.push(o.n ? `${o.near.toFixed(1)} km from your nearest stop` : 'a free day');
   bits.push(`finishes ~${fmtT(Math.min(o.end, 23 * 60 + 59))}${o.over ? ' (late)' : ''}`); return bits.join(' · ') }
 async function r5AddPick(i) { const p = R5ADD.res[i]; if (!p) return; const el = $('r5addOut'); el.innerHTML = '<p class="muted">Akari is checking each day… 🗺️</p>';
   const B = await r5BestDays(p); R5ADD.p = p; R5ADD.B = B; if (!B.opts.length) { el.innerHTML = '<p class="muted">No trip days left to place it.</p>'; return }
   const o = B.opts[0];
-  el.innerHTML = `<div class="r5best"><img src="/art/ui/react/point.webp" alt=""><div><b>Best fit: ${r5e(DAYS[o.d])}</b>, as stop ${o.pos + 1}<div class="muted">${r5Why(o, B.far)}${B.far ? ` · ~${Math.round(B.km0)} km from your stay — Akari will plan the trip there (train/HSR) and back` : ''}</div>
+  el.innerHTML = `<div class="r5best"><img src="/art/ui/react/point.webp" alt=""><div><b>Best fit: ${r5e(DAYS[o.d])}</b>, as stop ${o.pos + 1}<div class="muted">${r5Why(o, B.far)}${B.far ? ` · ~${Math.round(B.km0)} km from your stay — leave ~07:00, about ${Math.round(r5TripMin(B.km0) / 6) / 10} h each way by ${B.km0 > 120 ? 'HSR + bus/train' : 'train or bus'}` : ''}${B.eve ? ' · best in the evening, so it goes last' : ''}</div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="act" onclick="r5AddDo(0)">＋ Add to ${r5e(DAYS[o.d])}</button>${B.opts.slice(1).map((x, k) => `<button class="pill" onclick="r5AddDo(${k + 1})">${r5e(DAYS[x.d])}</button>`).join('')}</div></div></div>` }
-function r5AddDo(k) { const p = R5ADD.p, o = R5ADD.B.opts[k]; if (!p || !o) return;
-  const stop = [p.name, p.lat, p.lon, ''], r = (D.routes[o.d] = D.routes[o.d] || []); r.splice(o.pos, 0, stop); D.manualStops = 1;
-  if (R5ADD.B.far) { (D.stopx = D.stopx || {}); const nx = {}; Object.entries(D.stopx).forEach(([key, v]) => { const [dd, ii] = key.split(':').map(Number); nx[dd === o.d && ii >= o.pos ? dd + ':' + (ii + 1) : key] = v }); D.stopx = nx; D.stopx[o.d + ':' + o.pos] = { ...(D.stopx[o.d + ':' + o.pos] || {}), dur: R5ADD.B.stayMin } }
-  save(); curDay = o.d; renderPlan(); try { renderToday() } catch (e) { } toast(`📌 ${p.name} added to ${DAYS[o.d]} — times re-planned`); try { r5React('add', 2000) } catch (e) { }
+function r5AddDo(k) { const p = R5ADD.p, B = R5ADD.B, o = B?.opts[k]; if (!p || !o) return;
+  const d = o.d, r = (D.routes[d] = D.routes[d] || []), base = trip()?.base; D.stopx = D.stopx || {};
+  const ins = (pos, stop, ex) => { const nx = {}; Object.entries(D.stopx).forEach(([key, v]) => { const [dd, ii] = key.split(':').map(Number); nx[dd === d && ii >= pos ? dd + ':' + (ii + 1) : key] = v }); D.stopx = nx; r.splice(pos, 0, stop); if (ex) D.stopx[d + ':' + pos] = ex };
+  let msg = '';
+  if (B.far) { const tm = r5TripMin(B.km0), leave = 7 * 60, arrive = Math.round((leave + tm) / 15) * 15, hh = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const how = B.km0 > 120 ? 'HSR + bus/train' : 'train or bus', stay = base?.name || 'your stay';
+    if (r.length && base) { /* light day: put the trip first and keep existing stops after it */ }
+    if (base) ins(0, [`Leave ${stay} → ${p.name}`, base.lat, base.lon, `~${Math.round(tm / 6) / 10} h by ${how}`], { time: hh(leave), dur: 10 });
+    ins(base ? 1 : 0, [p.name, p.lat, p.lon, ''], { time: hh(arrive), dur: B.stayMin });
+    if (base && !r.slice(2).length) ins(r.length, [`Back to ${stay}`, base.lat, base.lon, `~${Math.round(tm / 6) / 10} h by ${how}`], { dur: 15 });
+    msg = `🚄 Day trip planned: leave ${hh(leave)}, arrive ~${hh(arrive)}, back in the evening` }
+  else if (B.eve) { ins(r.length, [p.name, p.lat, p.lon, ''], { time: String(Math.floor(r5EveHour(p.name) / 60)).padStart(2, '0') + ':' + String(r5EveHour(p.name) % 60).padStart(2, '0') }); msg = `🌙 ${p.name} set for the evening` }
+  else { ins(o.pos, [p.name, p.lat, p.lon, '']); msg = `📌 ${p.name} added — times re-planned` }
+  D.manualStops = 1; save(); curDay = d; renderPlan(); try { renderToday() } catch (e) { } toast(msg + ' · ' + DAYS[d]); try { r5React('add', 2000) } catch (e) { }
   $('r5addOut').innerHTML = ''; $('r5addQ').value = '' }
 const R5ADD = { res: [], t: null };
 function r5AddMount() { const v = $('v-plan'), rc = $('route')?.closest('.card'); if (!v || !rc || $('r5add')) return;
@@ -90,3 +106,9 @@ setInterval(() => { if ($('v-plan')?.classList.contains('on')) { r5AddMount(); r
 .r5best{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:12px;border-radius:16px;background:#fff8e6;border:2px dashed #E7BD68}.r5best img{width:58px;flex:none}.r5best b{color:#28546B}
 body.dark .r5ar{background:#28414f;color:#F7F2E8}body.dark .r5ar b,body.dark .r5addH,body.dark .r5best b{color:#F7F2E8}body.dark .r5best{background:#2a2f36}
 `; document.head.appendChild(st) })();
+
+/* Intercity legs (> 60 km): the city estimator assumes ~20 km/h. Use HSR/train/bus speeds instead (estimate, labelled as such). */
+if (typeof legInfo === 'function') { const leg0 = legInfo;
+  legInfo = async function (a, b) { const km = dist(a[1], a[2], b[1], b[2]);
+    if (km > 60) { const m = r5TripMin(km); return { km, walk: Math.round(km * 16), drive: Math.round(km * 1.1 + 15), transit: m, mode: 'transit', mins: m, fare: null, intercity: true } }
+    return leg0.apply(this, arguments) } }
