@@ -57,18 +57,25 @@ const TW_PLAN = {
       ['Bus 7329 Alishan → Chiayi HSR', 23.5100, 120.8018, 'Your target 16:40 → ~19:10 · confirm', '16:40', 150, 1, 'transport'],
       ['THSR Chiayi → Taipei', 23.4594, 120.3236, 'Pick a departure ≥30 min after the bus arrives', '19:40', 90, 0, 'transport'],
       ['Back to PlainStay Hostel', null, null, '', '21:30', 30, 0, 'hotel']] },
-    { title: 'Beitou hot spring + Taipei', stops: [
-      ['Breakfast', null, null, '', '09:00', 45, 0, 'food'],
-      ['Private hot spring for two — Beitou', 25.1370, 121.5070, 'Compare and reserve a private bath', '10:00', 120, 0, 'attraction'],
-      ['Lunch', 25.1370, 121.5070, '', '12:00', 60, 0, 'food'],
-      ['Thermal Valley & Beitou', 25.1376, 121.5115, '', '13:00', 120, 0, 'attraction'],
-      ['Zhongshan or Ximending shopping', 25.0526, 121.5203, '', '16:00', 180, 0, 'shopping']] },
-    { title: 'Taipei shopping day (flexible)', stops: [
-      ['Breakfast', null, null, '', '09:30', 45, 0, 'food'],
-      ['Guanghua & Syntrend', 25.0449, 121.5322, '', '10:30', 150, 0, 'shopping'],
-      ['Lunch', 25.0449, 121.5322, '', '13:00', 60, 0, 'food'],
-      ['Gundam, figures & electronics', 25.0449, 121.5322, '', '14:00', 180, 0, 'shopping'],
-      ['Extra shopping — or Maokong backup', 24.9958, 121.5767, 'Use this slot for the gondola if Dec 12 was cancelled', '17:00', 120, 0, 'attraction']] },
+    { title: 'Shopping, then Beitou — night at Water House', overnight: { name: 'Water House (Beitou)', lat: 25.1366, lon: 121.5077, addr: 'No. 248, Guangming Road, Beitou District, Taipei 112', in: 'Dec 17, 18:00', out: 'Dec 18, 12:00' }, stops: [
+      ['Breakfast', null, null, 'Pack an overnight bag — tonight is at Water House', '09:00', 45, 0, 'food'],
+      ['Zhongshan or Ximending shopping', 25.0526, 121.5203, '', '10:00', 150, 0, 'shopping'],
+      ['Lunch', 25.0526, 121.5203, '', '12:30', 60, 0, 'food'],
+      ['MRT to Xinbeitou', 25.1369, 121.5031, 'Red line to Beitou, change to the Xinbeitou branch', '13:30', 35, 0, 'transport'],
+      ['Beitou Public Library & Hot Spring Museum', 25.1365, 121.5066, 'Both usually closed Mondays — Thursday is fine; check hours', '14:15', 75, 0, 'attraction'],
+      ['Thermal Valley (Hell Valley)', 25.1378, 121.5113, 'Usually closes ~17:00; closed Mondays', '15:40', 45, 0, 'attraction'],
+      ['Beitou Market snacks or Plum Garden', 25.1316, 121.5007, 'Optional — easy to drop if tired', '16:40', 60, 0, 'food'],
+      ['Water House (check-in)', 25.1366, 121.5077, 'No. 248, Guangming Road, Beitou · check-in 18:00', '18:00', 30, 1, 'hotel'],
+      ['Hot spring soak at Water House', 25.1366, 121.5077, 'Check what your room / booking includes', '18:30', 90, 0, 'attraction'],
+      ['Dinner — Beitou or Shilin Night Market', 25.0881, 121.5240, 'Shilin is ~20 min by MRT; or eat near the hotel', '20:15', 90, 0, 'food']] },
+    { title: 'Beitou morning, then Taipei shopping (flexible)', stops: [
+      ['Breakfast & morning soak', 25.1366, 121.5077, '', '08:30', 120, 0, 'food'],
+      ['Water House (check-out)', 25.1366, 121.5077, 'Check-out by 12:00', '11:45', 15, 1, 'hotel'],
+      ['Lunch', 25.1316, 121.5007, '', '12:15', 60, 0, 'food'],
+      ['Guanghua & Syntrend', 25.0449, 121.5322, 'Drop the overnight bag at PlainStay on the way if easy', '13:45', 150, 0, 'shopping'],
+      ['Gundam, figures & electronics', 25.0449, 121.5322, '', '16:15', 105, 0, 'shopping'],
+      ['Maokong backup or extra shopping', 24.9958, 121.5767, 'Use this slot for the gondola if Dec 12 was cancelled', '18:15', 120, 0, 'attraction'],
+      ['Back to PlainStay Hostel', null, null, 'Final packing', '20:30', 30, 0, 'hotel']] },
     { title: 'Final shopping + departure', stops: [
       ['Breakfast', null, null, '', '08:00', 40, 0, 'food'],
       ['PlainStay Hostel (check-out)', null, null, 'Check out · ask the front desk to keep your bags', '08:45', 15, 1, 'hotel'],
@@ -80,21 +87,24 @@ const TW_PLAN = {
 };
 /* your own estimates (TWD, for two) — editable in the budget card later */
 const TW_EST = { 0: [['Maokong Gondola', 720], ['Airport transfer', 320]], 2: [['Jiufen/Shifen transport', 700]], 3: [['THSR Taipei–Taichung', 1400], ['Bus 6670 return', 400], ['Sun Moon Lake Ropeway', 760], ['TRA Taichung–Chiayi', 630], ['Chiayi stay', 2300]],
-  4: [['Bus 7322C', 488], ['Alishan entry', 300], ['Zhaoping train', 250], ['Bus 7329', 566], ['THSR Chiayi–Taipei', 2160]], 5: [['Beitou hot spring', 1600]], 7: [['Airport transfer', 320]] };
+  4: [['Bus 7322C', 488], ['Alishan entry', 300], ['Zhaoping train', 250], ['Bus 7329', 566], ['THSR Chiayi–Taipei', 2160]], 5: [['Beitou MRT', 120], ['Thermal Valley & museum', 0]], 7: [['Airport transfer', 320]] };
 
 function twLoadPlan() { const t = trip(); if (!t) return toast('Create the trip first');
   if (DAYS.length !== 8 || t.start !== TW_PLAN.start) { if (!confirm(`This plan is for Dec 12–19 (8 days). Your trip is ${t.start} → ${t.end}. Load it anyway?`)) return }
   if (Object.values(D.routes || {}).some(r => r && r.length) && !confirm('Replace your current stops with this plan? A backup is kept and you can undo.')) return;
   try { localStorage.setItem('ak_plan_backup', JSON.stringify({ at: Date.now(), routes: D.routes, stopx: D.stopx })) } catch (e) { }
   const b = t.base || {}; D.routes = {}; D.stopx = {}; D.twNight = {};
-  TW_PLAN.days.forEach((day, d) => { if (d >= DAYS.length) return; const stay = d === 4 ? TW_PLAN.days[3].overnight : b;
-    D.routes[d] = day.stops.map((s, i) => { const lat = s[1] ?? stay.lat ?? b.lat, lon = s[2] ?? stay.lon ?? b.lon; let nm = s[0]; if (!s[1] && b.name && d !== 4) nm = nm.replace('PlainStay Hostel', b.name);
+  TW_PLAN.days.forEach((day, d) => { if (d >= DAYS.length) return; const stay = TW_PLAN.days[d - 1]?.overnight || b;
+    D.routes[d] = day.stops.map((s, i) => { const lat = s[1] ?? stay.lat ?? b.lat, lon = s[2] ?? stay.lon ?? b.lon; let nm = s[0]; if (!s[1] && b.name && !TW_PLAN.days[d - 1]?.overnight) nm = nm.replace('PlainStay Hostel', b.name);
       D.stopx[d + ':' + i] = { time: s[4], dur: s[5], ...(s[6] ? { lock: 1 } : {}), note: s[3] || '', kind: s[7] }; return [nm, lat, lon, ''] });
     if (day.overnight) D.twNight[d] = day.overnight });
-  D.manualStops = 1; D.twPlan = 1; try { save() } catch (e) { } toast('Your Taiwan plan is loaded 🌸'); try { renderPlan() } catch (e) { } }
+  D.manualStops = 1; D.twPlan = 1; D.twV = 2; try { save() } catch (e) { } toast('Your Taiwan plan is loaded 🌸'); try { renderPlan() } catch (e) { } }
 function twUndoPlan() { try { const k = JSON.parse(localStorage.getItem('ak_plan_backup') || 'null'); if (!k) return toast('No backup'); D.routes = k.routes; D.stopx = k.stopx; save(); renderPlan(); toast('Restored your previous plan') } catch (e) { } }
 window.twLoadPlan = twLoadPlan; window.twUndoPlan = twUndoPlan;
 
+function twUpgrade() { if (!D.twPlan || D.twV >= 2) return; const b = trip()?.base || {}; [5, 6].forEach(d => { const day = TW_PLAN.days[d]; if (!day || d >= DAYS.length) return; Object.keys(D.stopx || {}).forEach(k => { if (k.startsWith(d + ':')) delete D.stopx[k] });
+  D.routes[d] = day.stops.map((s, i) => { D.stopx[d + ':' + i] = { time: s[4], dur: s[5], ...(s[6] ? { lock: 1 } : {}), note: s[3] || '', kind: s[7] }; return [s[1] ? s[0] : s[0].replace('PlainStay Hostel', b.name || 'PlainStay Hostel'), s[1] ?? b.lat, s[2] ?? b.lon, ''] }) });
+  D.twNight = D.twNight || {}; D.twNight[5] = TW_PLAN.days[5].overnight; D.twV = 2; try { save() } catch (e) { } toast('Added your Water House night (Dec 17)') }
 /* ---------- 2) checks: chronology, airport target, tight connections ---------- */
 function twChecks(d) { const r = D.routes[d] || [], out = []; let prevEnd = null;
   r.forEach((x, i) => { const e = (D.stopx || {})[d + ':' + i] || {}, st = itMin(e.time); if (st == null) return;
@@ -196,13 +206,13 @@ window.twA11yShow = twA11yShow;
 /* ---------- 7) offline pack ---------- */
 function twPackBuild() { const t = trip() || {}, b = t.base || {}, ids = (() => { try { return JSON.parse(localStorage.getItem('ak_itin_ids') || '{}') } catch (e) { return {} } })();
   const days = DAYS.map((nm, d) => ({ nm, title: (D.twPlan && TW_PLAN.days[d]?.title) || '', stops: (D.routes[d] || []).map((x, i) => { const e = (D.stopx || {})[d + ':' + i] || {}; return [e.time || '', x[0], e.note || ''] }) }));
-  const P = { at: Date.now(), trip: t.name, start: t.start, end: t.end, stay: { name: b.name, addr: b.addrEn || b.addr, zh: b.addr }, night: D.twNight || {}, days, ids, track: twTrack(),
+  const P = { at: Date.now(), trip: t.name, start: t.start, end: t.end, stay: { name: b.name, addr: b.addrEn || b.addr, zh: b.addr }, night: D.twNight || {}, nights: Object.values(D.twNight || {}).map(n => [n.name, n.addr || '', n.in || '', n.out || '']), days, ids, track: twTrack(),
     phones: [['Police', '110'], ['Ambulance / fire', '119'], ['Tourist hotline (24h, English)', '0800-011-765']], ll: twLL() };
   try { localStorage.setItem('ak_offline_pack', JSON.stringify(P)) } catch (e) { return toast('Could not save — storage full') } return P }
 function twPackShow() { let P; try { P = JSON.parse(localStorage.getItem('ak_offline_pack') || 'null') } catch (e) { } if (navigator.onLine || !P) P = twPackBuild() || P; if (!P) return;
   twSheet(`<h2>📦 Offline pack</h2><p class="muted">Saved ${new Date(P.at).toLocaleString()} · works with no signal.</p>
    <h3>🏨 Stay</h3><p><b>${esc(P.stay.name || '')}</b><br>${esc(P.stay.addr || '')}${P.stay.zh && P.stay.zh !== P.stay.addr ? `<br><span lang="zh-Hant" style="font-size:20px">${esc(P.stay.zh)}</span>` : ''}</p>
-   <h3>📞 Numbers</h3><p>${P.phones.map(p => `${esc(p[0])}: <a href="tel:${p[1]}"><b>${p[1]}</b></a>`).join('<br>')}</p>
+   ${(P.nights || []).length ? `<h3>🛏 Other nights</h3><p>${P.nights.map(n => `<b>${esc(n[0])}</b>${n[1] ? '<br>' + esc(n[1]) : ''}${n[2] ? `<br><small>check-in ${esc(n[2])} · check-out ${esc(n[3])}</small>` : ''}`).join('<br><br>')}</p>` : ''}<h3>📞 Numbers</h3><p>${P.phones.map(p => `${esc(p[0])}: <a href="tel:${p[1]}"><b>${p[1]}</b></a>`).join('<br>')}</p>
    ${Object.keys(P.ids || {}).length ? `<h3>🎫 Booking refs</h3><p>${['outRef', 'backRef', 'hRef', 'hTel'].filter(k => P.ids[k]).map(k => `${{ outRef: 'Flight out', backRef: 'Return flight', hRef: 'Hotel', hTel: 'Hotel phone' }[k]}: <b>${esc(P.ids[k])}</b>`).join('<br>')}</p>` : ''}
    <h3>🗓 Days</h3>${P.days.map(d => `<details><summary><b>${esc(d.nm)}</b> ${esc(d.title)}</summary><ol>${d.stops.map(s => `<li>${esc(s[0])} ${esc(s[1])}${s[2] ? `<br><small class="muted">${esc(s[2])}</small>` : ''}</li>`).join('')}</ol></details>`).join('')}
    <p><button class="pill" onclick="twA11yShow()">🧏 Hearing cards</button> <button class="pill" onclick="twPackBuild();toast('Offline pack updated')">↻ Update pack</button></p>
@@ -224,7 +234,7 @@ window.twPackShow = twPackShow; window.twPackBuild = twPackBuild;
 body.dark .twask,body.dark .twsp,body.dark .twc{background:#1f3a4a;border-color:#3d6377;color:#e2ecef}body.dark .twr input,body.dark .twr select,body.dark .twzh{background:#163040;color:#e2ecef}`; document.head.appendChild(st);
 
   /* Plan: load button, special cards, checks */
-  const rp = window.renderPlan; if (rp) window.renderPlan = function () { const o = rp.apply(this, arguments); try { const route = $('route'); if (!route) return o; route.querySelectorAll('.twsp,.twchk,.twbtns').forEach(e => e.remove());
+  const rp = window.renderPlan; if (rp) window.renderPlan = function () { try { twUpgrade() } catch (e) { } const o = rp.apply(this, arguments); try { const route = $('route'); if (!route) return o; route.querySelectorAll('.twsp,.twchk,.twbtns').forEach(e => e.remove());
     route.insertAdjacentHTML('afterbegin', `<div class="twbtns">${D.twPlan ? '' : '<button class="pill" onclick="twLoadPlan()">🌸 Load our Taiwan plan</button>'}${localStorage.getItem('ak_plan_backup') ? '<button class="pill" onclick="twUndoPlan()">↶ Restore previous plan</button>' : ''}<button class="pill" onclick="twA11yShow()">🧏 Hearing access</button><button class="pill" onclick="twPackShow()">📦 Offline pack</button></div>${twSpecial(curDay)}`);
     const c = twChecks(curDay); route.insertAdjacentHTML('beforeend', c.length ? c.map(x => `<div class="twchk ${x[0]}">${x[0] === 'bad' ? '⛔' : '⚠️'} ${esc(x[1])}</div>`).join('') : (D.routes[curDay] || []).length ? '<div class="twchk ok">✅ Times are in order for this day</div>' : '') } catch (e) { } return o };
 

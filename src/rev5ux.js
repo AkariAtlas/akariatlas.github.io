@@ -127,14 +127,14 @@ async function r5SavedBest() { const list = $('r3SavedList'), S = (typeof WAL ==
 
 /* ---------- each day: when to leave the stay, and whether to sleep out ---------- */
 async function r5LeaveCard() { const d = curDay, el = $('route'), t = trip(); if (!el || !t?.base) return; el.querySelector('.r5leave')?.remove();
-  const r = D.routes[d] || []; if (!r.length) return; const b = t.base, ex = dayX(d);
+  const r = D.routes[d] || []; if (!r.length) return; const b = (D.twNight || {})[d - 1] || t.base, ex = dayX(d);
   if (d === 0 && /airport|arrival/i.test(r[0][0])) return;
   const i0 = r.findIndex(x => dist(x[1], x[2], b.lat, b.lon) >= .15 && !/^back to/i.test(x[0])); if (i0 < 0) return;
   let S; try { S = await buildSched(d) } catch (e) { return } const st = (S.stops || S.rows || [])[i0], arr = st?.arr ?? st?.start ?? itMin(ex[i0]?.time); if (arr == null) return;
   let leg; try { leg = await legInfo([b.name, b.lat, b.lon], r[i0]) } catch (e) { return } const m = leg.mode === 'walk' ? leg.walk : leg.transit || leg.drive || 0;
   if (d !== curDay) return; const how = leg.mode === 'walk' ? `🚶 ${m} min walk` : `🚇 ~${m} min (est.)`;
   el.insertAdjacentHTML('afterbegin', `<div class="r5leave">🏨 <b>Leave ${esc(b.name)} by ${fmtT(Math.max(0, arr - m - 10))}</b> · ${how} to ${esc(r[i0][0])}, 10 min buffer</div>`) }
-async function r5StayVerdict() { const el = $('route'); if (!el) return; el.querySelector('.r5verd')?.remove(); const t = trip(); let R0; try { R0 = await returnLeg(curDay) } catch (e) { return }
+async function r5StayVerdict() { const el = $('route'); if (!el) return; el.querySelector('.r5verd')?.remove(); const t = trip(); const tn = (D.twNight || {})[curDay]; if (tn) { const ret = el.querySelector('.retLeg'); (ret || el).insertAdjacentHTML('beforeend', `<div class="r5verd">🛏️ <b>Tonight: ${esc(tn.name)}</b>${tn.in ? ' · check-in ' + esc(tn.in) : ''}</div>`); return } let R0; try { R0 = await returnLeg(curDay) } catch (e) { return }
   const ret = el.querySelector('.retLeg'); if (!R0 || R0.bad || !ret) return;
   const far = dist(R0.from[1], R0.from[2], t.base.lat, t.base.lon), book = R0.late || (far > 60 && R0.mins > 75);
   ret.insertAdjacentHTML('beforeend', `<div class="r5verd ${book ? 'bk' : ''}">${book ? `🛏️ <b>Suggest booking a night near ${esc(R0.from[0])}</b>: the ride back is ~${Math.round(R0.mins)} min, arriving ${fmtT(R0.home)}. Next morning starts close by.` : `✅ <b>No extra hotel needed</b>: back at ${esc(t.base.name)} by ${fmtT(R0.home)}.`}</div>`) }
