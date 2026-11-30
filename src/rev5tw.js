@@ -14,97 +14,99 @@ const TW_OFFICIAL = {
 const twL = k => `<a href="${TW_OFFICIAL[k][1]}" target="_blank" rel="noopener">${TW_OFFICIAL[k][0]} ↗</a>`;
 
 /* ---------- 1) the plan as structured data ---------- */
-// stop: [name, lat, lon, note, time, durMin, lock, kind]
+// stop: [name, lat, lon, note, time, durMin, lock, kind] — times are suggested; fixed ones (lock) come from your bookings/plan
+const WANTAI = { name: 'Wan Tai Hotel (Chiayi)', lat: 23.4800, lon: 120.4475, addr: 'Central Chiayi — check exact address on your booking', in: 'Dec 15', out: 'Dec 16 morning' };
 const TW_PLAN = {
-  start: '2026-12-12', days: [
-    { title: 'Taipei arrival + Maokong Gondola', stops: [
-      ['Taiwan Taoyuan International Airport (arrival)', 25.0777, 121.2328, 'Immigration, bags, EasyCard/iCash, breakfast', '06:00', 180, 1, 'transport'],
-      ['PlainStay Hostel (drop bags)', null, null, 'Leave luggage', '09:00', 60, 0, 'hotel'],
-      ['Lunch & rest', null, null, 'Near the hostel', '10:30', 60, 0, 'food'],
-      ['Maokong Gondola & tea village', 24.9958, 121.5767, 'Your budget: NT$720 return for two. If wind, lightning or heavy rain stop it, move to Dec 18.', '12:00', 180, 0, 'attraction'],
-      ['Ximending & Animate', 25.0421, 121.5079, 'Animate Ximending', '16:00', 180, 0, 'shopping'],
-      ['Dinner & rest', null, null, '', '19:30', 60, 0, 'food']] },
-    { title: 'Gundam, anime & Zhongshan shopping', stops: [
-      ['Taipei 101 & Gundam Base', 25.0339, 121.5645, 'Check Gundam Base store hours on the day', '10:30', 120, 0, 'shopping'],
-      ['Lunch', 25.0339, 121.5645, '', '12:30', 60, 0, 'food'],
-      ['Syntrend Creative Park & Guanghua Digital Plaza', 25.0449, 121.5322, '', '13:30', 150, 0, 'shopping'],
-      ['Zhongshan shopping streets', 25.0526, 121.5203, '', '16:30', 150, 0, 'shopping'],
-      ['Ximending (evening)', 25.0421, 121.5079, '', '19:30', 90, 0, 'shopping']] },
-    { title: 'Jiufen + Shifen', stops: [
-      ['Leave Taipei for Jiufen', null, null, 'Bus 1062 from Zhongxiao Fuxing, or TRA to Ruifang then bus/taxi — check times', '07:30', 0, 1, 'transport'],
-      ['Jiufen Old Street', 25.1097, 121.8445, '', '09:00', 180, 0, 'attraction'],
-      ['Tea house & lunch', 25.1085, 121.8442, '', '12:00', 60, 0, 'food'],
-      ['Shifen Old Street & waterfall', 25.0425, 121.7745, 'Ruifang → Pingxi line, or taxi from Jiufen', '14:00', 120, 0, 'attraction'],
-      ['Back to PlainStay Hostel', null, null, '', '17:30', 90, 0, 'transport']] },
-    { title: 'Sun Moon Lake + Taichung + Chiayi', ambitious: 1, overnight: { name: 'Chiayi hotel (to book)', lat: 23.4791, lon: 120.4409 }, stops: [
-      ['Leave PlainStay Hostel', null, null, 'Bring overnight bag — you sleep in Chiayi', '05:45', 0, 1, 'transport'],
-      ['THSR Taipei → Taichung', 25.0478, 121.5170, 'Your plan 06:30–07:30 · reserve seats', '06:30', 60, 1, 'transport'],
-      ['Bus 6670 Taichung HSR → Sun Moon Lake', 24.1121, 120.6157, 'Your plan 08:00–10:00 · check the real departure first', '08:00', 120, 1, 'transport'],
-      ['Sun Moon Lake Ropeway', 23.8486, 120.9364, 'Your budget: NT$760 return for two · crystal cabin optional if offered · check hours & wind', '10:30', 120, 0, 'attraction'],
-      ['Lunch & lakeside', 23.8655, 120.9106, 'Shuishe', '12:30', 60, 0, 'food'],
-      ['Bus back to Taichung', 23.8655, 120.9106, 'Your plan 13:30–15:30', '13:30', 120, 1, 'transport'],
-      ['Taichung shopping (LaLaport or near TRA)', 24.1338, 120.6929, 'First thing to cut if anything runs late', '15:30', 150, 0, 'shopping'],
-      ['TRA Taichung → Chiayi', 24.1370, 120.6866, 'Your plan 18:00–20:00', '18:00', 120, 1, 'transport'],
-      ['Chiayi hotel check-in', 23.4791, 120.4409, 'Book a stay near Chiayi TRA', '20:10', 30, 0, 'hotel'],
-      ['Wenhua Road Night Market', 23.4805, 120.4495, '', '20:45', 75, 0, 'food']] },
-    { title: 'Alishan by bus + wooden train', special: 'wood', stops: [
-      ['Breakfast', 23.4791, 120.4409, '', '07:00', 60, 0, 'food'],
-      ['Chiayi TRA bus stop', 23.4791, 120.4409, 'Be there 08:30', '08:30', 40, 1, 'transport'],
-      ['Bus 7322C Chiayi → Alishan', 23.4791, 120.4409, 'Your target 09:10 → ~11:40 · confirm timetable · NOT the main-line train', '09:10', 150, 1, 'transport'],
-      ['Alishan Forest Recreation Area — lunch & entry', 23.5100, 120.8018, 'Entry ~NT$300 for two (your estimate)', '12:00', 60, 0, 'attraction'],
-      ['Zhaoping Line — cypress wooden carriage', 23.5149, 120.8049, 'Wednesday special carriage — confirm Dec 16 operation', '13:00', 150, 0, 'attraction'],
-      ['Back at Alishan Station', 23.5100, 120.8018, '', '16:00', 30, 0, 'transport'],
-      ['Bus 7329 Alishan → Chiayi HSR', 23.5100, 120.8018, 'Your target 16:40 → ~19:10 · confirm', '16:40', 150, 1, 'transport'],
-      ['THSR Chiayi → Taipei', 23.4594, 120.3236, 'Pick a departure ≥30 min after the bus arrives', '19:40', 90, 0, 'transport'],
-      ['Back to PlainStay Hostel', null, null, '', '21:30', 30, 0, 'hotel']] },
-    { title: 'Shopping, then Beitou — night at Water House', overnight: { name: 'Water House (Beitou)', lat: 25.1366, lon: 121.5077, addr: 'No. 248, Guangming Road, Beitou District, Taipei 112', in: 'Dec 17, 18:00', out: 'Dec 18, 12:00' }, stops: [
-      ['Breakfast', null, null, 'Pack an overnight bag — tonight is at Water House', '09:00', 45, 0, 'food'],
-      ['Zhongshan or Ximending shopping', 25.0526, 121.5203, '', '10:00', 150, 0, 'shopping'],
-      ['Lunch', 25.0526, 121.5203, '', '12:30', 60, 0, 'food'],
+  start: '2026-12-12', v: 3, days: [
+    { title: 'Arrival in Taipei', stops: [
+      ['Taiwan Taoyuan International Airport (arrival)', 25.0777, 121.2328, 'Immigration, bags, EasyCard/iCash, breakfast', '06:00', 150, 1, 'transport'],
+      ['PlainStay Hostel (drop bags)', null, null, 'Airport MRT to Taipei Main, then to the hostel', '09:00', 30, 0, 'hotel'],
+      ['Maokong Gondola & tea village', 24.9958, 121.5767, 'Weather permitting · NT$720 return for two (your budget) · backup slot Dec 18', '10:30', 120, 0, 'attraction'],
+      ['Lunch', 24.9681, 121.5881, 'Tea-house lunch at Maokong', '12:30', 60, 0, 'food'],
+      ['Ximending, Animate & shopping', 25.0421, 121.5079, '', '15:00', 180, 0, 'shopping'],
+      ['PlainStay Hostel (check-in)', null, null, 'Check in and rest', '18:30', 30, 0, 'hotel']] },
+    { title: 'Shifen and Jiufen', stops: [
+      ['Leave for Shifen', null, null, 'TRA to Ruifang, then the Pingxi Line — or bus/taxi; check times', '08:00', 0, 1, 'transport'],
+      ['Shifen Old Street', 25.0425, 121.7745, 'Sky lanterns', '09:30', 90, 0, 'attraction'],
+      ['Shifen Waterfall', 25.0477, 121.7870, '~15 min walk from the old street', '11:00', 75, 0, 'attraction'],
+      ['Lunch', 25.0425, 121.7745, '', '12:20', 50, 0, 'food'],
+      ['Jiufen Old Street', 25.1097, 121.8445, 'Afternoon & lanterns at dusk · taxi or bus via Ruifang', '14:00', 210, 0, 'attraction'],
+      ['Back to PlainStay Hostel', null, null, 'Bus 1062 or 965 to Taipei, or Ruifang → TRA', '17:45', 90, 0, 'transport']] },
+    { title: 'Taichung shopping day', stops: [
+      ['THSR Taipei → Taichung', 25.0478, 121.5170, 'Early train · reserve seats', '08:00', 60, 1, 'transport'],
+      ['LaLaport Taichung', 24.1338, 120.6929, 'From Taichung HSR: TRA Xinwuri → Taichung station, short walk', '09:45', 210, 0, 'shopping'],
+      ['Lunch', 24.1338, 120.6929, '', '13:15', 60, 0, 'food'],
+      ['Taichung Station area shopping & collectibles', 24.1370, 120.6866, '', '14:30', 180, 0, 'shopping'],
+      ['THSR Taichung → Taipei', 24.1121, 120.6157, 'Overnight in Taipei', '18:30', 60, 1, 'transport'],
+      ['Back to PlainStay Hostel', null, null, '', '19:45', 30, 0, 'hotel']] },
+    { title: 'Sun Moon Lake → Chiayi', ambitious: 1, overnight: WANTAI, stops: [
+      ['Leave PlainStay Hostel', null, null, 'Bring overnight bags — tonight is in Chiayi', '06:00', 0, 1, 'transport'],
+      ['THSR Taipei → Taichung', 25.0478, 121.5170, 'Early train · reserve', '06:30', 60, 1, 'transport'],
+      ['Bus 6670 Taichung HSR → Sun Moon Lake', 24.1121, 120.6157, 'Reserve your departure & return if possible', '08:00', 105, 1, 'transport'],
+      ['Sun Moon Lake Ropeway & lake views', 23.8486, 120.9364, 'Prioritise the ropeway & views · NT$760 return for two (your budget)', '10:00', 150, 0, 'attraction'],
+      ['Lunch at Shuishe', 23.8655, 120.9106, '', '12:30', 60, 0, 'food'],
+      ['Bus 6670 back to Taichung HSR', 23.8655, 120.9106, 'Your reserved return', '14:00', 105, 1, 'transport'],
+      ['THSR Taichung → Chiayi', 24.1121, 120.6157, '~25 min', '16:15', 30, 1, 'transport'],
+      ['BRT or taxi to central Chiayi', 23.4594, 120.3236, 'Chiayi HSR is outside the city — BRT ~30 min', '16:55', 40, 0, 'transport'],
+      ['Wan Tai Hotel (check-in)', WANTAI.lat, WANTAI.lon, 'Check in and rest', '17:45', 30, 1, 'hotel'],
+      ['Wenhua Road Night Market', 23.4805, 120.4495, 'Optional dinner', '19:00', 90, 0, 'food']] },
+    { title: 'Alishan → Taipei', special: 'wood', stops: [
+      ['Wan Tai Hotel (check-out)', WANTAI.lat, WANTAI.lon, 'Breakfast, then check out', '07:00', 60, 1, 'hotel'],
+      ['Chiayi TRA — store luggage', 23.4791, 120.4409, 'Station lockers, or hotel storage if confirmed', '08:15', 30, 0, 'transport'],
+      ['Bus 7322C Chiayi → Alishan', 23.4791, 120.4409, 'Morning bus · confirm Dec 16 timetable · NOT the main-line train', '09:10', 150, 1, 'transport'],
+      ['Alishan forest & scenic trails', 23.5100, 120.8018, 'Entry ~NT$300 for two (your estimate)', '11:45', 105, 0, 'attraction'],
+      ['Zhaoping cypress carriage (if operating)', 23.5149, 120.8049, 'Wednesday special — confirm with Alishan Forest Railway', '13:30', 90, 0, 'attraction'],
+      ['Back at Alishan Station', 23.5100, 120.8018, '', '15:30', 30, 0, 'transport'],
+      ['Bus 7329 Alishan → Chiayi HSR', 23.5100, 120.8018, 'Direct to the HSR · confirm times; luggage is at Chiayi TRA — plan the pickup', '16:10', 150, 1, 'transport'],
+      ['THSR Chiayi → Taipei', 23.4594, 120.3236, 'Leave a generous buffer after the bus', '19:20', 90, 0, 'transport'],
+      ['Taipei accommodation (verify booking)', null, null, 'Overnight in Taipei', '21:15', 30, 0, 'hotel']] },
+    { title: 'Beitou and Water House', overnight: { name: 'Water House (Beitou)', lat: 25.1366, lon: 121.5077, addr: 'No. 248, Guangming Road, Beitou District, Taipei 112', in: 'Dec 17, 18:00', out: 'Dec 18, 12:00' }, stops: [
+      ['Relaxed morning & breakfast', null, null, 'Pack an overnight bag', '09:30', 90, 0, 'food'],
+      ['Lunch', null, null, '', '12:00', 60, 0, 'food'],
       ['MRT to Xinbeitou', 25.1369, 121.5031, 'Red line to Beitou, change to the Xinbeitou branch', '13:30', 35, 0, 'transport'],
-      ['Beitou Public Library & Hot Spring Museum', 25.1365, 121.5066, 'Both usually closed Mondays — Thursday is fine; check hours', '14:15', 75, 0, 'attraction'],
-      ['Thermal Valley (Hell Valley)', 25.1378, 121.5113, 'Usually closes ~17:00; closed Mondays', '15:40', 45, 0, 'attraction'],
-      ['Beitou Market snacks or Plum Garden', 25.1316, 121.5007, 'Optional — easy to drop if tired', '16:40', 60, 0, 'food'],
-      ['Water House (check-in)', 25.1366, 121.5077, 'No. 248, Guangming Road, Beitou · check-in 18:00', '18:00', 30, 1, 'hotel'],
-      ['Hot spring soak at Water House', 25.1366, 121.5077, 'Check what your room / booking includes', '18:30', 90, 0, 'attraction'],
-      ['Dinner — Beitou or Shilin Night Market', 25.0881, 121.5240, 'Shilin is ~20 min by MRT; or eat near the hotel', '20:15', 90, 0, 'food']] },
-    { title: 'Beitou morning, then Taipei shopping (flexible)', stops: [
-      ['Breakfast & morning soak', 25.1366, 121.5077, '', '08:30', 120, 0, 'food'],
+      ['Beitou Public Library & Hot Spring Museum', 25.1365, 121.5066, 'Usually closed Mondays — Thursday is fine', '14:15', 75, 0, 'attraction'],
+      ['Thermal Valley', 25.1378, 121.5113, 'Usually closes ~17:00', '15:40', 45, 0, 'attraction'],
+      ['Beitou surroundings & snacks', 25.1316, 121.5007, 'Beitou Market or Plum Garden', '16:40', 60, 0, 'food'],
+      ['Water House (check-in)', 25.1366, 121.5077, 'Booked · check-in 18:00', '18:00', 30, 1, 'hotel'],
+      ['Hot spring stay', 25.1366, 121.5077, '', '18:30', 120, 0, 'attraction']] },
+    { title: 'Beitou and Taipei exploration', stops: [
+      ['Breakfast & morning around Beitou', 25.1366, 121.5077, '', '08:30', 120, 0, 'food'],
       ['Water House (check-out)', 25.1366, 121.5077, 'Check-out by 12:00', '11:45', 15, 1, 'hotel'],
-      ['Lunch', 25.1316, 121.5007, '', '12:15', 60, 0, 'food'],
-      ['Guanghua & Syntrend', 25.0449, 121.5322, 'Drop the overnight bag at PlainStay on the way if easy', '13:45', 150, 0, 'shopping'],
-      ['Gundam, figures & electronics', 25.0449, 121.5322, '', '16:15', 105, 0, 'shopping'],
-      ['Maokong backup or extra shopping', 24.9958, 121.5767, 'Use this slot for the gondola if Dec 12 was cancelled', '18:15', 120, 0, 'attraction'],
-      ['Back to PlainStay Hostel', null, null, 'Final packing', '20:30', 30, 0, 'hotel']] },
-    { title: 'Final shopping + departure', stops: [
-      ['Breakfast', null, null, '', '08:00', 40, 0, 'food'],
-      ['PlainStay Hostel (check-out)', null, null, 'Check out · ask the front desk to keep your bags', '08:45', 15, 1, 'hotel'],
-      ['Final shopping & souvenirs', 25.0421, 121.5079, '', '09:00', 180, 0, 'shopping'],
-      ['Lunch', 25.0421, 121.5079, '', '12:00', 60, 0, 'food'],
-      ['Pick up bags at PlainStay Hostel', null, null, '', '13:00', 60, 0, 'hotel'],
+      ['Local food & attractions', 25.1316, 121.5007, '', '12:15', 90, 0, 'food'],
+      ['Taipei shopping (if time)', 25.0449, 121.5322, 'Guanghua / Syntrend or Zhongshan', '14:30', 180, 0, 'shopping'],
+      ['Maokong backup slot', 24.9958, 121.5767, 'Only if Dec 12 was cancelled', '17:30', 120, 0, 'attraction'],
+      ['Taipei accommodation (verify booking)', null, null, 'Final night', '20:30', 30, 0, 'hotel']] },
+    { title: 'Departure', stops: [
+      ['Breakfast & packing', null, null, '', '08:00', 90, 0, 'food'],
+      ['Check-out (Taipei stay)', null, null, 'Ask to keep bags if you shop after', '09:45', 15, 1, 'hotel'],
+      ['Final shopping (if time)', 25.0421, 121.5079, '', '10:15', 165, 0, 'shopping'],
+      ['Lunch', 25.0421, 121.5079, '', '13:00', 60, 0, 'food'],
+      ['Pick up bags', null, null, '', '14:05', 20, 0, 'hotel'],
       ['Leave Taipei for the airport', null, null, 'Airport MRT ~40–50 min', '14:30', 30, 1, 'transport'],
-      ['Taiwan Taoyuan International Airport (departure)', 25.0777, 121.2328, 'Be there 17:30 · flight 20:30 to Manila', '17:30', 0, 1, 'transport']] }]
+      ['Taiwan Taoyuan International Airport (departure)', 25.0777, 121.2328, 'Arrive ~17:30 · EVA Air BR261 to Manila ~20:30', '17:30', 0, 1, 'transport']] }]
 };
+const TW_STAYS = [['PlainStay Taipei', 'Dec 12–14', 'Previously booked — verify checkout'], ['Wan Tai Hotel, Chiayi', 'Dec 15', 'Proposed'], ['Taipei accommodation', 'Dec 16', 'Verify existing booking'],
+  ['Water House, Beitou', 'Dec 17', 'Booked · ~₱11,000'], ['Taipei accommodation', 'Dec 18', 'Verify existing booking']];
 /* your own estimates (TWD, for two) — editable in the budget card later */
-const TW_EST = { 0: [['Maokong Gondola', 720], ['Airport transfer', 320]], 2: [['Jiufen/Shifen transport', 700]], 3: [['THSR Taipei–Taichung', 1400], ['Bus 6670 return', 400], ['Sun Moon Lake Ropeway', 760], ['TRA Taichung–Chiayi', 630], ['Chiayi stay', 2300]],
-  4: [['Bus 7322C', 488], ['Alishan entry', 300], ['Zhaoping train', 250], ['Bus 7329', 566], ['THSR Chiayi–Taipei', 2160]], 5: [['Beitou MRT', 120], ['Thermal Valley & museum', 0]], 7: [['Airport transfer', 320]] };
+const TW_EST = { 0: [['Maokong Gondola', 720], ['Airport transfer', 320]], 1: [['Jiufen/Shifen transport', 700]], 2: [['THSR Taipei–Taichung return', 1400]], 3: [['THSR Taipei–Taichung', 1400], ['Bus 6670 return', 400], ['Sun Moon Lake Ropeway', 760], ['THSR Taichung–Chiayi', 600], ['Chiayi BRT/taxi', 100]],
+  4: [['Bus 7322C', 488], ['Alishan entry', 300], ['Zhaoping train', 250], ['Bus 7329', 566], ['THSR Chiayi–Taipei', 2160]], 5: [['Beitou MRT', 120]], 7: [['Airport transfer', 320]] };
 
 function twLoadPlan() { const t = trip(); if (!t) return toast('Create the trip first');
   if (DAYS.length !== 8 || t.start !== TW_PLAN.start) { if (!confirm(`This plan is for Dec 12–19 (8 days). Your trip is ${t.start} → ${t.end}. Load it anyway?`)) return }
   if (Object.values(D.routes || {}).some(r => r && r.length) && !confirm('Replace your current stops with this plan? A backup is kept and you can undo.')) return;
   try { localStorage.setItem('ak_plan_backup', JSON.stringify({ at: Date.now(), routes: D.routes, stopx: D.stopx })) } catch (e) { }
-  const b = t.base || {}; D.routes = {}; D.stopx = {}; D.twNight = {};
+  twApply(); toast('Your Taiwan plan is loaded 🌸'); try { renderPlan() } catch (e) { } }
+function twApply() { const t = trip() || {}; const b = t.base || {}; D.routes = {}; D.stopx = {}; D.twNight = {};
   TW_PLAN.days.forEach((day, d) => { if (d >= DAYS.length) return; const stay = TW_PLAN.days[d - 1]?.overnight || b;
-    D.routes[d] = day.stops.map((s, i) => { const lat = s[1] ?? stay.lat ?? b.lat, lon = s[2] ?? stay.lon ?? b.lon; let nm = s[0]; if (!s[1] && b.name && !TW_PLAN.days[d - 1]?.overnight) nm = nm.replace('PlainStay Hostel', b.name);
+    D.routes[d] = day.stops.map((s, i) => { const st2 = /taipei accommodation|plainstay/i.test(s[0]) ? b : stay, lat = s[1] ?? st2.lat ?? b.lat, lon = s[2] ?? st2.lon ?? b.lon; let nm = s[0]; if (!s[1] && b.name && !TW_PLAN.days[d - 1]?.overnight) nm = nm.replace('PlainStay Hostel', b.name);
       D.stopx[d + ':' + i] = { time: s[4], dur: s[5], ...(s[6] ? { lock: 1 } : {}), note: s[3] || '', kind: s[7] }; return [nm, lat, lon, ''] });
     if (day.overnight) D.twNight[d] = day.overnight });
-  D.manualStops = 1; D.twPlan = 1; D.twV = 2; try { save() } catch (e) { } toast('Your Taiwan plan is loaded 🌸'); try { renderPlan() } catch (e) { } }
+  D.manualStops = 1; D.twPlan = 1; D.twV = TW_PLAN.v; try { save() } catch (e) { } }
 function twUndoPlan() { try { const k = JSON.parse(localStorage.getItem('ak_plan_backup') || 'null'); if (!k) return toast('No backup'); D.routes = k.routes; D.stopx = k.stopx; save(); renderPlan(); toast('Restored your previous plan') } catch (e) { } }
 window.twLoadPlan = twLoadPlan; window.twUndoPlan = twUndoPlan;
 
-function twUpgrade() { if (!D.twPlan || D.twV >= 2) return; const b = trip()?.base || {}; [5, 6].forEach(d => { const day = TW_PLAN.days[d]; if (!day || d >= DAYS.length) return; Object.keys(D.stopx || {}).forEach(k => { if (k.startsWith(d + ':')) delete D.stopx[k] });
-  D.routes[d] = day.stops.map((s, i) => { D.stopx[d + ':' + i] = { time: s[4], dur: s[5], ...(s[6] ? { lock: 1 } : {}), note: s[3] || '', kind: s[7] }; return [s[1] ? s[0] : s[0].replace('PlainStay Hostel', b.name || 'PlainStay Hostel'), s[1] ?? b.lat, s[2] ?? b.lon, ''] }) });
-  D.twNight = D.twNight || {}; D.twNight[5] = TW_PLAN.days[5].overnight; D.twV = 2; try { save() } catch (e) { } toast('Added your Water House night (Dec 17)') }
+function twUpgrade() { if (!D.twPlan || (D.twV || 1) >= TW_PLAN.v) return; try { localStorage.setItem('ak_plan_backup', JSON.stringify({ at: Date.now(), routes: D.routes, stopx: D.stopx })) } catch (e) { }
+  const ok = confirm('Akari has your revised Dec 12–19 plan (Taichung day, Wan Tai Hotel, 7329 bus). Update your Plan now? A backup is kept.'); if (!ok) { D.twV = TW_PLAN.v; try { save() } catch (e) { } return } twApply(); toast('Revised plan loaded 🌸') }
 /* ---------- 2) checks: chronology, airport target, tight connections ---------- */
 function twChecks(d) { const r = D.routes[d] || [], out = []; let prevEnd = null;
   r.forEach((x, i) => { const e = (D.stopx || {})[d + ':' + i] || {}, st = itMin(e.time); if (st == null) return;
@@ -129,18 +131,20 @@ function twSpecial(d) { const day = TW_PLAN.days[d]; if (!D.twPlan || !day) retu
     <p class="muted">The cypress wooden carriage normally runs on Wednesdays on the Zhaoping Line. Dec 16 operation is <b>not confirmed</b> — check ${twL('afr')}.</p>
     <h4>Special carriage</h4>${twRow('wood', 'Cypress carriage · Dec 16', 'confirm it runs')}
     <h4>Regular services</h4>${twRow('zp_out', 'Zhaoping Line departures')}${twRow('zp_back', 'Return train')}${twRow('shenmu', 'Shenmu Line (backup short ride)', 'alternative forest railway')}
-    <h4>Getting there and back</h4>${twRow('b7322', 'Bus 7322C Chiayi → Alishan', 'your target 09:10')}${twRow('b7329', 'Bus 7329 Alishan → Chiayi HSR', 'your target 16:40 → ~19:10')}${twRow('hsr16', 'THSR Chiayi → Taipei', 'leave ≥30 min after the bus')}
-    <p class="tip">⏱ If 16:40 can't connect safely, take an earlier bus: each hour earlier leaves an hour less in the forest — with an 11:40 arrival and a 15:40 bus you'd have ~3.5 h.</p>
+    <h4>Getting there and back</h4>${twRow('b7322', 'Bus 7322C Chiayi → Alishan', 'morning bus')}${twRow('b7329', 'Bus 7329 Alishan → Chiayi HSR', 'direct to HSR · confirm times')}${twRow('bags16', 'Luggage at Chiayi TRA / Wan Tai', 'locker or hotel storage')}${twRow('hsr16', 'THSR Chiayi → Taipei', 'leave ≥30 min after the bus')}
+    <p class="tip">⏱ 7322 and 7329 end in different places: 7329 goes straight to Chiayi HSR, but your bags are at Chiayi TRA. Either keep only a day bag, or take a bus that ends at TRA and allow time to reach the HSR. Each hour earlier you leave the mountain is an hour less in the forest.</p>
     <p class="muted">Mountain road & weather: check ${twL('cwa')} before 08:00. Links: ${twL('shuttle')} · ${twL('hsr')}</p></div>`;
   if (day.ambitious) return `<div class="twsp amb"><div class="twh">⚡ Ambitious day — Sun Moon Lake, Taichung and Chiayi</div>
     <p>Five legs back to back. Times are from <b>your plan</b> and need confirming; nothing here is live availability.</p>
-    ${twRow('h1', 'THSR Taipei → Taichung', 'your plan 06:30')}${twRow('b6670', 'Bus 6670 → Sun Moon Lake', 'your plan 08:00 · check real departure')}${twRow('rw', 'Sun Moon Lake Ropeway hours · Dec 15', 'check wind & hours')}${twRow('b6670r', 'Bus back to Taichung', 'your plan 13:30')}${twRow('tra15', 'TRA Taichung → Chiayi', 'your plan 18:00')}
-    <p class="tip">🛟 Fallback: if the morning runs late, cut Taichung shopping first — never the train to Chiayi.</p>
-    <p class="tip">🧳 Bags: coin lockers at Taichung HSR / TRA stations — check size and availability on the day.</p>
+    ${twRow('h1', 'THSR Taipei → Taichung', 'early train')}${twRow('b6670', 'Bus 6670 → Sun Moon Lake', 'reserve departure')}${twRow('rw', 'Sun Moon Lake Ropeway hours · Dec 15', 'check wind & hours')}${twRow('b6670r', 'Bus 6670 back to Taichung HSR', 'reserve return')}${twRow('h15', 'THSR Taichung → Chiayi', 'then BRT/taxi to the city')}${twRow('wantai', 'Wan Tai Hotel', 'proposed — confirm booking')}
+    <p class="tip">🎯 Don't try to see every lake sight — prioritise the ropeway and the views.</p>
+    <p class="tip">🛟 If the shuttle back runs late, take a later HSR to Chiayi — the hotel is the only fixed point tonight.</p>
+    <p class="tip">🧳 Bags: coin lockers at Taichung HSR — check size and availability on the day.</p>
     <p class="muted">Check: ${twL('hsr')} · ${twL('shuttle')} · ${twL('ropeway')} · ${twL('tra')}</p></div>`;
   if (d === 0 || d === 6) return `<div class="twsp"><div class="twh">🚡 Maokong Gondola ${d === 6 ? 'backup slot' : ''}</div><p class="muted">${d === 0 ? 'If wind, lightning or heavy rain suspend it, move it to Dec 18.' : 'Use this slot if Dec 12 was cancelled.'} Status: ${twL('gondola')}</p></div>`;
   return '' }
 
+function twStays() { return `<details class="twsp"><summary class="twh">🛏 Where you sleep</summary>${TW_STAYS.map((x, i) => twRow('stay' + i, `${x[0]} · ${x[1]}`, x[2])).join('')}</details>` }
 /* ---------- 4) Akari's travel assistant (rule-based, uses only your plan + real forecast) ---------- */
 function twNowDay() { const t = trip(); if (!t?.start) return null; const now = new Date(), s = new Date(t.start + 'T00:00:00'); return Math.floor((now - s) / 864e5) }
 async function twAssistant() { const vt = $('v-today'); if (!vt || !trip()) return; let el = $('twAsk'); if (!el || el.parentNode !== vt) { el?.remove(); const first = [...vt.children].find(c => !c.classList.contains('scene') && c.offsetHeight); (first || vt).insertAdjacentHTML(first ? 'beforebegin' : 'afterbegin', '<div class="card twask" id="twAsk"></div>'); el = $('twAsk') }
@@ -235,7 +239,7 @@ body.dark .twask,body.dark .twsp,body.dark .twc{background:#1f3a4a;border-color:
 
   /* Plan: load button, special cards, checks */
   const rp = window.renderPlan; if (rp) window.renderPlan = function () { try { twUpgrade() } catch (e) { } const o = rp.apply(this, arguments); try { const route = $('route'); if (!route) return o; route.querySelectorAll('.twsp,.twchk,.twbtns').forEach(e => e.remove());
-    route.insertAdjacentHTML('afterbegin', `<div class="twbtns">${D.twPlan ? '' : '<button class="pill" onclick="twLoadPlan()">🌸 Load our Taiwan plan</button>'}${localStorage.getItem('ak_plan_backup') ? '<button class="pill" onclick="twUndoPlan()">↶ Restore previous plan</button>' : ''}<button class="pill" onclick="twA11yShow()">🧏 Hearing access</button><button class="pill" onclick="twPackShow()">📦 Offline pack</button></div>${twSpecial(curDay)}`);
+    route.insertAdjacentHTML('afterbegin', `<div class="twbtns">${D.twPlan ? '' : '<button class="pill" onclick="twLoadPlan()">🌸 Load our Taiwan plan</button>'}${localStorage.getItem('ak_plan_backup') ? '<button class="pill" onclick="twUndoPlan()">↶ Restore previous plan</button>' : ''}<button class="pill" onclick="twA11yShow()">🧏 Hearing access</button><button class="pill" onclick="twPackShow()">📦 Offline pack</button></div>${D.twPlan ? twStays() : ''}${twSpecial(curDay)}`);
     const c = twChecks(curDay); route.insertAdjacentHTML('beforeend', c.length ? c.map(x => `<div class="twchk ${x[0]}">${x[0] === 'bad' ? '⛔' : '⚠️'} ${esc(x[1])}</div>`).join('') : (D.routes[curDay] || []).length ? '<div class="twchk ok">✅ Times are in order for this day</div>' : '') } catch (e) { } return o };
 
   /* Today: assistant; Wallet: Lucky Land */
