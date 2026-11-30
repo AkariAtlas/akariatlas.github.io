@@ -173,3 +173,35 @@ function r5Names(t) { const out = []; const re = /(?:passenger|traveller|travele
     if (ref && !K.hRef) K.hRef = ref; if (tel && !K.hTel) K.hTel = tel.trim(); const N = r5Names(t); if (N.length && !K.names) K.names = N; r5IdsSet(K) } } catch (e) { } return o };
   /* before opening the itinerary, read the booking emails once if Gmail is connected */
   const io = window.r5ItinOpen; if (io) window.r5ItinOpen = async function () { try { if (typeof GMS !== 'undefined' && GMS.tok && Date.now() < GMS.exp && typeof gmSync === 'function') await Promise.race([gmSync(), new Promise(r => setTimeout(r, 12000))]) } catch (e) { } return io.apply(this, arguments) } })();
+
+/* ---------- Plan ⇄ Explore ⇄ Ideas: one place, one spot in the plan ---------- */
+const R5UTIL = /\((?:arrival|departure|drop bags|check-?out|check-?in)\)|^back to |^leave |^pick up bags|airport/i;
+const r5Norm = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9㐀-鿿]+/g, ' ').trim();
+function r5IsUtil(x) { const b = trip()?.base; return R5UTIL.test(x[0]) || (b && dist(x[1], x[2], b.lat, b.lon) < .15) }
+function r5Same(a, b) { const na = r5Norm(a[0]), nb = r5Norm(b[0]); return (na && na === nb) || (a[1] != null && b[1] != null && dist(a[1], a[2], b[1], b[2]) < .08 && (na.includes(nb) || nb.includes(na) || dist(a[1], a[2], b[1], b[2]) < .03)) }
+function r5WhereInPlan(p) { const q = [p.name || p[0], p.lat ?? p[1], p.lon ?? p[2]]; for (let d = 0; d < DAYS.length; d++) { const r = D.routes[d] || []; for (let i = 0; i < r.length; i++) if (!r5IsUtil(r[i]) && r5Same(r[i], q)) return { d, i } } return null }
+function r5DropStop(d, i) { const r = D.routes[d]; r.splice(i, 1); const X = D.stopx || {}, nx = {}; Object.keys(X).forEach(k => { const [dd, ii] = k.split(':').map(Number); if (dd !== d) nx[k] = X[k]; else if (ii < i) nx[k] = X[k]; else if (ii > i) nx[d + ':' + (ii - 1)] = X[k] }); D.stopx = nx }
+function r5Dedupe() { const seen = [], gone = []; for (let d = 0; d < DAYS.length; d++) { const r = D.routes[d] || []; for (let i = 0; i < r.length; i++) { const x = r[i]; if (r5IsUtil(x)) continue;
+  const lock = (D.stopx || {})[d + ':' + i]?.lock, prev = seen.find(s => r5Same(s.x, x));
+  if (!prev) { seen.push({ x, d, i }); continue }
+  /* keep the one with a time you set; otherwise the first */
+  const pl = (D.stopx || {})[prev.d + ':' + prev.i]?.lock; if (lock && !pl) { r5DropStop(prev.d, prev.i); gone.push(prev.x[0]); seen.splice(seen.indexOf(prev), 1, { x, d, i: prev.d === d && prev.i < i ? i - 1 : i }); i = prev.d === d && prev.i < i ? i - 1 : i; continue }
+  r5DropStop(d, i); gone.push(x[0]); i-- } } return gone }
+(function () {
+  const rp = window.renderPlan; if (rp) window.renderPlan = function () { try { const g = r5Dedupe(); if (g.length) { try { save() } catch (e) { } toast('Removed duplicate' + (g.length > 1 ? 's' : '') + ': ' + g.slice(0, 3).join(', ')) } } catch (e) { } return rp.apply(this, arguments) };
+  /* adding from Explore, Ideas or Add any place: no second copy */
+  const pn = window.pin; if (pn) window.pin = function (a) { try { const w = a && r5WhereInPlan(a); if (w) { toast(`Already in your plan on ${DAYS[w.d]}`); if (typeof goTab === 'function') { curDay = w.d; goTab('plan'); renderPlan() } return } } catch (e) { } return pn.apply(this, arguments) };
+  /* Ideas & saved places: only what isn't planned yet */
+  function r5IdeasFilter() { const list = $('r3SavedList'), S = (typeof WAL === 'function' ? WAL().saved : []) || []; if (!list) return; const rows = list.querySelectorAll(':scope > .row'); let n = 0, names = [];
+    rows.forEach((el, i) => { const p = S[i], w = p && r5WhereInPlan(p); el.classList.toggle('r5planned', !!w); if (w) { n++; names.push(`${p.name} · ${DAYS[w.d]}`) } });
+    list.querySelector('.r5pl')?.remove(); if (n) list.insertAdjacentHTML('beforeend', `<details class="r5pl"><summary>✓ ${n} already in your plan</summary><p class="muted">${names.map(esc).join('<br>')}</p></details>`);
+    const left = rows.length - n; let e = list.querySelector('.r5none'); if (!left && rows.length) { if (!e) list.insertAdjacentHTML('afterbegin', '<p class="muted r5none">Every saved place is in your plan 🎉 Save more from Explore.</p>') } else e?.remove() }
+  window.r5IdeasFilter = r5IdeasFilter;
+  const rw = window.renderWallet; if (rw) window.renderWallet = function () { const o = rw.apply(this, arguments); setTimeout(r5IdeasFilter, 0); return o };
+  const rp2 = window.renderPlan; window.renderPlan = function () { const o = rp2.apply(this, arguments); setTimeout(r5IdeasFilter, 0); return o };
+  document.addEventListener('toggle', e => { if (e.target.id === 'r5Ideas' && e.target.open) r5IdeasFilter() }, true);
+  /* Explore place card: say when it's already planned */
+  setInterval(() => { const P = typeof curPlace !== 'undefined' ? curPlace : null; const btn = document.querySelector('[data-l2pin]'); if (btn && !btn.offsetParent) return;
+    if (!btn || !P) return; const w = r5WhereInPlan(P); const was = btn.dataset.r5was || btn.innerHTML;
+    if (w) { btn.dataset.r5was = was; const h = `<b>✓</b>On ${esc(DAYS[w.d].replace(/^\w+,?\s*/, ''))}`; if (btn.innerHTML !== h) btn.innerHTML = h } else if (btn.dataset.r5was) { btn.innerHTML = btn.dataset.r5was; delete btn.dataset.r5was } }, 1200);
+  const st = document.createElement('style'); st.textContent = '#r3SavedList .r5planned{display:none}.r5pl{margin-top:8px;font-size:13px}.r5pl summary{cursor:pointer;color:#3C6E86;font-weight:700}'; document.head.appendChild(st) })();
