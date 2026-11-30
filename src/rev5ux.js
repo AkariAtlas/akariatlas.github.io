@@ -175,14 +175,15 @@ function r5Names(t) { const out = []; const re = /(?:passenger|traveller|travele
   const io = window.r5ItinOpen; if (io) window.r5ItinOpen = async function () { try { if (typeof GMS !== 'undefined' && GMS.tok && Date.now() < GMS.exp && typeof gmSync === 'function') await Promise.race([gmSync(), new Promise(r => setTimeout(r, 12000))]) } catch (e) { } return io.apply(this, arguments) } })();
 
 /* ---------- Plan ⇄ Explore ⇄ Ideas: one place, one spot in the plan ---------- */
+const R5GEN = /^(breakfast|lunch|dinner|brunch|snack|rest|dinner & rest|lunch & rest|free time)\b/i;
 const R5UTIL = /\((?:arrival|departure|drop bags|check-?out|check-?in)\)|^back to |^leave |^pick up bags|airport/i;
 const r5Norm = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9㐀-鿿]+/g, ' ').trim();
-function r5IsUtil(x) { const b = trip()?.base; return R5UTIL.test(x[0]) || (b && dist(x[1], x[2], b.lat, b.lon) < .15) }
+function r5IsUtil(x) { const b = trip()?.base; return R5GEN.test(x[0]) || R5UTIL.test(x[0]) || (b && dist(x[1], x[2], b.lat, b.lon) < .15) }
 function r5Same(a, b) { const na = r5Norm(a[0]), nb = r5Norm(b[0]); return (na && na === nb) || (a[1] != null && b[1] != null && dist(a[1], a[2], b[1], b[2]) < .08 && (na.includes(nb) || nb.includes(na) || dist(a[1], a[2], b[1], b[2]) < .03)) }
 function r5WhereInPlan(p) { const q = [p.name || p[0], p.lat ?? p[1], p.lon ?? p[2]]; for (let d = 0; d < DAYS.length; d++) { const r = D.routes[d] || []; for (let i = 0; i < r.length; i++) if (!r5IsUtil(r[i]) && r5Same(r[i], q)) return { d, i } } return null }
 function r5DropStop(d, i) { const r = D.routes[d]; r.splice(i, 1); const X = D.stopx || {}, nx = {}; Object.keys(X).forEach(k => { const [dd, ii] = k.split(':').map(Number); if (dd !== d) nx[k] = X[k]; else if (ii < i) nx[k] = X[k]; else if (ii > i) nx[d + ':' + (ii - 1)] = X[k] }); D.stopx = nx }
 function r5Dedupe() { const seen = [], gone = []; for (let d = 0; d < DAYS.length; d++) { const r = D.routes[d] || []; for (let i = 0; i < r.length; i++) { const x = r[i]; if (r5IsUtil(x)) continue;
-  const lock = (D.stopx || {})[d + ':' + i]?.lock, prev = seen.find(s => r5Same(s.x, x));
+  const lock = (D.stopx || {})[d + ':' + i]?.lock, prev = seen.find(s => s.d === d && r5Norm(s.x[0]) === r5Norm(x[0]));
   if (!prev) { seen.push({ x, d, i }); continue }
   /* keep the one with a time you set; otherwise the first */
   const pl = (D.stopx || {})[prev.d + ':' + prev.i]?.lock; if (lock && !pl) { r5DropStop(prev.d, prev.i); gone.push(prev.x[0]); seen.splice(seen.indexOf(prev), 1, { x, d, i: prev.d === d && prev.i < i ? i - 1 : i }); i = prev.d === d && prev.i < i ? i - 1 : i; continue }
@@ -190,7 +191,7 @@ function r5Dedupe() { const seen = [], gone = []; for (let d = 0; d < DAYS.lengt
 (function () {
   const rp = window.renderPlan; if (rp) window.renderPlan = function () { try { const g = r5Dedupe(); if (g.length) { try { save() } catch (e) { } toast('Removed duplicate' + (g.length > 1 ? 's' : '') + ': ' + g.slice(0, 3).join(', ')) } } catch (e) { } return rp.apply(this, arguments) };
   /* adding from Explore, Ideas or Add any place: no second copy */
-  const pn = window.pin; if (pn) window.pin = function (a) { try { const w = a && r5WhereInPlan(a); if (w) { toast(`Already in your plan on ${DAYS[w.d]}`); if (typeof goTab === 'function') { curDay = w.d; goTab('plan'); renderPlan() } return } } catch (e) { } return pn.apply(this, arguments) };
+  const pn = window.pin; if (pn) window.pin = function (a) { try { const w = a && r5WhereInPlan(a); if (w && (w.d === curDay || !confirm(`${a[0]} is already in your plan on ${DAYS[w.d]}. Add it to ${DAYS[curDay]} too?`))) { toast(`Already in your plan on ${DAYS[w.d]}`); if (typeof goTab === 'function') { curDay = w.d; goTab('plan'); renderPlan() } return } } catch (e) { } return pn.apply(this, arguments) };
   /* Ideas & saved places: only what isn't planned yet */
   function r5IdeasFilter() { const list = $('r3SavedList'), S = (typeof WAL === 'function' ? WAL().saved : []) || []; if (!list) return; const rows = list.querySelectorAll(':scope > .row'); let n = 0, names = [];
     rows.forEach((el, i) => { const p = S[i], w = p && r5WhereInPlan(p); el.classList.toggle('r5planned', !!w); if (w) { n++; names.push(`${p.name} · ${DAYS[w.d]}`) } });
