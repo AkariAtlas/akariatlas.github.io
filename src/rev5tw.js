@@ -29,14 +29,14 @@ const TW_PLAN = {
       ['Ximending dinner & light shopping', 25.0421, 121.5079, '', '18:00', 150, 0, 'shopping'],
       ['PlainStay Hostel (check-in)', null, null, 'Large suitcases stay here Dec 12–16 (once approved)', '20:45', 30, 0, 'hotel']] },
     { title: 'Jiufen and Shifen', stops: [
-      ['Breakfast', null, null, '', '07:30', 30, 0, 'food'],
+      ['Breakfast', null, null, '', '07:10', 30, 0, 'food'],
       ['Leave Taipei — TRA to Ruifang', 25.0478, 121.5170, 'Then Pingxi Line to Shifen', '08:00', 75, 1, 'transport'],
       ['Shifen Old Street & waterfall', 25.0425, 121.7745, '', '09:45', 150, 0, 'attraction'],
       ['Lunch — local food', 25.0425, 121.7745, '', '12:15', 60, 0, 'food'],
       ['Jiufen Old Street, tea houses & lantern streets', 25.1097, 121.8445, 'Bus from Shifen/Ruifang to Jiufen', '13:45', 195, 0, 'attraction'],
       ['Return to Taipei', null, null, '17:00–19:00 · pack small bags for Taichung tonight', '17:00', 90, 0, 'transport']] },
     { title: 'Taichung city and Miyahara', overnight: H_MICASA, stops: [
-      ['Breakfast & small bags', null, null, 'Large suitcases stay at PlainStay', '07:00', 45, 0, 'food'],
+      ['Breakfast & small bags', null, null, 'Large suitcases stay at PlainStay', '07:00', 30, 0, 'food'],
       ['THSR Taipei → Taichung', 25.0478, 121.5170, '08:00–09:00 · book ahead', '08:00', 60, 1, 'transport'],
       ['Micasa — leave carry-ons', H_MICASA.lat, H_MICASA.lon, 'If early luggage storage is allowed', '09:20', 20, 0, 'hotel'],
       ['Miyahara Ice Cream', 24.1376, 120.6842, '', '10:00', 60, 0, 'food'],
