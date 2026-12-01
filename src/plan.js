@@ -54,6 +54,7 @@ async function famousNear(lat, lon) { const k = 'fam2_' + lat.toFixed(2) + ',' +
     for (const g of (r.query && r.query.geosearch) || []) { if (seen.has(g.title) || bad.test(g.title)) continue; seen.add(g.title); d.push({ name: g.title.replace(/\s*\(.*\)$/, '').replace(/, Taipei$/, ''), lat: g.lat, lon: g.lon, kind: kind(g.title), score: 1 }) } } catch (e) { } }
   try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d })) } catch (e) { } return d }
 async function autoPlanCore(force) {
+  if (D.twPlan && !(window.twAllowAuto && window.twAllowAuto())) return; /* a loaded plan is only replaced when the user asks */
   const t = trip(); if (!t || !t.base || !DAYS.length) return toast('Set your trip dates and stay first');
   if (!force && Object.values(D.routes || {}).some(r => r && r.length >= 3)) return;
   const st = $('autoSt'); if (st) st.textContent = '✨ Building your day-by-day plan from your flights, stay and budget…';
@@ -76,6 +77,7 @@ async function autoPlanCore(force) {
       day.push([p.name, p.lat, p.lon, c ? `${cur}${c}` : 'Free']); ex.push({ time: times[k] || '' }) }
     if (last) { day.push([t.base.name + ' (check-out)', t.base.lat, t.base.lon, '']); ex.push({ time: '12:00', note: 'Check out, keep bags until airport' });
       if (ap) { day.push([ap.name + ' (departure)', ap.lat, ap.lon, '']); ex.push({ time: dep ? hm(dep[0] - 3, dep[1]) : '', note: 'Be at the airport ~3 h before. ' + (t.back || '') }) } }
+    if (D.twPlan) return; /* a plan was loaded while this was running — keep it */
     D.routes[i] = day; day.forEach((_, k) => D.stopx[i + ':' + k] = ex[k] || {});
     const theme = first ? 'Arrival day' : last ? 'Departure day' : THEMES2[(i - 1) % THEMES2.length][0];
     D.notes[i] = `✨ ${theme} · est. ${cur}${Math.round(spend)}${perDay ? ` of ${cur}${Math.round(perDay)}/day` : ''}`;
