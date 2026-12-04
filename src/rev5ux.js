@@ -13,7 +13,10 @@ function r5Slim(on) { const bar = $('r5bar'), tb = document.querySelector('.scen
   const btns = document.querySelector('.topbtns'); if (btns) (on ? $('r5barBtns') : document.querySelector('.scene')).appendChild(btns);
   bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); document.body.classList.toggle('r5slim', on);
   if (on) { $('r5barT').textContent = (typeof trip === 'function' && trip()?.name) || 'Akari Atlas'; const w = $('wx')?.textContent || ''; $('r5barW').textContent = (w.match(/-?\d+°C?[^·]*/) || [''])[0].trim().slice(0, 22) } }
-addEventListener('scroll', () => { const sc = document.querySelector('.scene'); if (!sc) return; r5BarMount(); r5Slim(sc.getBoundingClientRect().bottom < 40) }, { passive: true });
+let R5RAF = 0; addEventListener('scroll', () => { if (R5RAF) return; R5RAF = requestAnimationFrame(() => { R5RAF = 0; const sc = document.querySelector('.scene'); if (!sc) return; r5BarMount();
+  /* hysteresis + frozen header height so moving the buttons can't bounce the page */
+  if (!sc.style.minHeight) sc.style.minHeight = sc.offsetHeight + 'px'; const b = sc.getBoundingClientRect().bottom; if (!R5SLIM && b < 30) r5Slim(true); else if (R5SLIM && b > 110) r5Slim(false) }) }, { passive: true });
+addEventListener('resize', () => { const sc = document.querySelector('.scene'); if (sc) sc.style.minHeight = '' });
 // mini Akari mirrors the big one's pose
 setInterval(() => { const big = document.querySelector('.r5ak'), m = $('r5barAk'); if (big && m && R5SLIM && big.src && !big.hidden && m.src !== big.src) m.src = big.src }, 700);
 
