@@ -88,7 +88,7 @@ const TW_PLAN = {
       ['Taiwan Taoyuan International Airport (departure)', 25.0777, 121.2328, 'Arrive ~17:30 · EVA Air BR261 to Manila ~20:30', '17:30', 0, 1, 'transport']] }]
 };
 const H_PLAIN = { name: 'PlainStay Hostel', ref: 'Booking.com 5322400507', tel: '+886 968 672 961', addr: '2F, No. 4, Lane 21, Zhengzhou Rd, Datong District, Taipei 103 · 鄭州路21巷4號2樓', price: 'NT$9,495 for 7 nights · pay at hotel', cancel: 'Free cancel ended Dec 4 — now 1st night (NT$1,710)', in: 'Dec 12, from 15:00', out: 'Booked to Dec 19, 10:00' };
-const TW_STAYS = [[H_PLAIN, 'Need Dec 12–14 & Dec 16', '⚠️ Still booked Dec 12–19 — overlaps your other hotels. Change dates to the nights you need.'], [H_MICASA, 'Dec 14', 'Confirmed · deposit taken Dec 1'], [H_LOOK, 'Dec 15', '⚠️ Booking.com asked you to confirm your card — check it is still active'],
+const TW_STAYS = [[H_PLAIN, 'Need Dec 12–14 & Dec 16', '⚠️ Still booked Dec 12–19 — overlaps your other hotels. Change dates to the nights you need.'], [H_MICASA, 'Dec 14', 'Confirmed · deposit taken Dec 1'], [H_LOOK, 'Dec 15', 'Confirmed · arrival 15:00–16:00 approved'],
   [H_WATER, 'Dec 17', 'Confirmed on Klook (the Booking.com one was cancelled)'], [H_PAPA, 'Dec 18', 'Confirmed · prepaid']];
 const TW_LUGGAGE = [['Dec 12–16', 'Both 23 kg suitcases stay at PlainStay (only once PlainStay approves)'], ['Dec 14–15', 'Carry-ons at Micasa'], ['Dec 15', 'Carry-ons in Taichung HSR lockers during Sun Moon Lake'], ['Dec 15–16', 'Chiayi Look'],
   ['Dec 16', 'Carry-ons in Chiayi HSR lockers during Alishan'], ['Dec 16 evening', 'Collect everything and go back to Taipei'], ['Dec 17–19', 'Water House, then PaPa Whale']];
