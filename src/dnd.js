@@ -29,7 +29,9 @@ async function ohLoad(day) { const r = D.routes[day] || []; if (!r.length || OH.
         .filter(o => o.m || o.d < 0.04).sort((a, b) => (b.m - a.m) || a.d - b.d)[0];
       if (el) { const raw = el.e.tags.opening_hours, today = ohForDate(raw, date); ex[k] = { ...ex[k], ohSrc: 'map', ohRaw: raw, ...(today && today !== 'closed' ? { hours: today } : {}), ...(today === 'closed' ? { warn: 'closed that day' } : {}) } }
       else { const o = openOf(x[0], ex[k]); ex[k] = { ...ex[k], ohSrc: o ? 'typical' : 'none' } } });
-    setDayX(day, ex); save() } catch (e) { } finally { OH.busy = false } if (day === curDay) renderPlan() }
+    setDayX(day, ex); save(); OH.ok = 1 } catch (e) { /* lookup failed (offline / blocked): use typical hours and don't retry this session */
+    need.forEach(([x, k]) => { const o = openOf(x[0], ex[k]); ex[k] = { ...ex[k], ohSrc: o ? 'typical' : 'none', ohTry: Date.now() } }); try { setDayX(day, ex); save() } catch (e2) { } OH.ok = 0 }
+  finally { OH.busy = false } if (day === curDay && OH.ok) renderPlan() }
 function ohBadges() { dndRows().forEach(({ i, row }) => { const e = (D.stopx || {})[curDay + ':' + i] || {}; if (row.querySelector('.ohB')) return; let txt = '';
   if (e.ohSrc === 'map') txt = e.warn === 'closed that day' ? '⛔ Closed that day' : `🕒 Open ${e.hours || ''}`.trim(); else if (e.hours || openOf(D.routes[curDay][i][0], e)) { const o = openOf(D.routes[curDay][i][0], e); txt = o ? `🕒 Usually ${itHm(o[0])}–${o[1] >= 1440 ? '24:00' : itHm(o[1])} (typical)` : '' }
   if (!txt) return; const b = row.querySelector('b'); b && b.insertAdjacentHTML('afterend', `<div class="ohB" title="${esc(e.ohRaw ? 'Weekly hours: ' + ohFmt(e.ohRaw) : 'Typical hours for this kind of place — check before you go')}">${esc(txt)}${e.ohRaw ? ` <span class="muted">· ${esc(ohFmt(e.ohRaw)).slice(0, 80)}</span>` : ''}</div>`) }) }
