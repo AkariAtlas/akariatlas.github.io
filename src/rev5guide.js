@@ -129,4 +129,47 @@ function gdCalm() { const home = $('r5Home'), more = $('r5MoreIn') || $('r5More'
   const ul = $('twAsk')?.querySelector('ul'); if (ul && !ul.dataset.calm) { const li = [...ul.children]; if (li.length > 3) { ul.dataset.calm = 1; const d = document.createElement('details'); d.className = 'gdMore'; d.innerHTML = `<summary>More tips (${li.length - 3})</summary>`; const u2 = document.createElement('ul'); li.slice(3).forEach(x => u2.appendChild(x)); d.appendChild(u2); ul.after(d) } } }
 (function () { const st = document.createElement('style'); st.textContent = '.gdMore{margin-top:4px}.gdMore summary{cursor:pointer;color:#3C6E86;font-weight:700;font-size:14px}.gdMore ul{margin:4px 0 0;padding-left:20px}'; document.head.appendChild(st);
   const rt = window.renderToday; if (rt) window.renderToday = function () { const o = rt.apply(this, arguments); setTimeout(gdCalm, 50); setTimeout(gdCalm, 1500); return o };
-  const ta = window.twAssistant; if (ta) window.twAssistant = async function () { const o = await ta.apply(this, arguments); gdCalm(); return o } })();
+  const ta = window.twAssistant; if (ta) window.twAssistant = async function () { const o = await ta.apply(this, arguments); gdCalm(); const l = $('gdLater'), a = $('twAsk'); if (l && a && a.parentNode !== l) l.prepend(a); return o } })();
+
+/* ---------- 8) Today "Now" card: one big next action, a slim strip, four big tiles ---------- */
+async function gdNow() { const vt = $('v-today'), t = trip(); if (!vt || !t) return; let el = $('gdNowBox');
+  if (!el) { vt.insertAdjacentHTML('afterbegin', '<div id="gdNowBox"></div>'); el = $('gdNowBox') } if (vt.firstElementChild !== el) vt.prepend(el);
+  const s = await gdSteps().catch(() => []), di = gdDayIdx(), L = DAYS.length - 1, now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), dn = gdDone();
+  const get = k => s.find(x => x.k === k || x.k.startsWith(k));
+  let lab = '', big = '', sub = '', note = '', go = null, tel = null;
+  if (di == null || di < 0) { const d = di == null ? '' : -di; lab = 'COMING UP'; big = d ? `${d} day${d > 1 ? 's' : ''} until ${esc(t.name || 'your trip')}` : esc(t.name || 'Your trip'); sub = `First day ${esc(DAYS[0] || '')}`;
+    const b = get('book'); note = twIsMine() && typeof twTrack === 'function' ? 'Check the bookings still to confirm in Plan → Trip setup' : 'Save the offline pack before you fly' }
+  else if (di > L) { lab = 'WELCOME HOME'; big = 'Trip complete 🌸'; sub = 'Your diary and photos are still here' }
+  else { const r = D.routes[di] || [], X = i => (D.stopx || {})[di + ':' + i] || {}, lv = get('leave');
+    const nxi = r.findIndex((x, i) => itMin(X(i).time) > nm), nx = nxi >= 0 ? r[nxi] : null;
+    if (lv && lv.at > nm) { const m = lv.at - nm; lab = `NEXT · IN ${m >= 60 ? Math.floor(m / 60) + ' H ' : ''}${m % 60} MIN`; big = esc(lv.title); sub = esc(lv.body); go = lv.go }
+    else if (nx) { const m = itMin(X(nxi).time) - nm; lab = `NEXT · ${X(nxi).time} · IN ${m >= 60 ? Math.floor(m / 60) + ' H ' : ''}${m % 60} MIN`; big = esc(nx[0]); sub = esc(X(nxi).note || ''); go = [nx[1], nx[2]];
+      const after = r[nxi + 1]; if (after) note = `then ${esc(after[0])}${X(nxi + 1).time ? ' ' + X(nxi + 1).time : ''}` }
+    else { const tn = get('tonight'); lab = 'REST OF TODAY'; big = tn ? esc(tn.title) : 'All done for today'; sub = tn ? esc(tn.body) : ''; go = tn?.go }
+    tel = get('tonight')?.tel || get('pay')?.tel }
+  const doneN = s.filter(x => dn[x.k]).length;
+  const wx = get('wx'), tn = get('tonight'), pay = s.filter(x => x.k.startsWith('pay_'));
+  const wxm = (wx?.body || '').match(/(-?\d+)–(-?\d+)°C · 💧(\d+)%/);
+  el.innerHTML = `<div class="gdNow"><img src="/art/master/akari_hd/poses/akari_map_stand.png" alt=""><div class="lab">${lab}</div><h2>${big}</h2>${sub ? `<p>${sub}</p>` : ''}${note ? `<p class="muted">${note}</p>` : ''}
+    <div class="gdBtns">${go ? `<button class="act" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${go[0]},${go[1]}','_blank')">🧭 Go</button>` : `<button class="act" onclick="goTab('plan')">📅 Open plan</button>`}${tel ? `<a class="pill" href="tel:${String(tel).replace(/\s/g, '')}">📞 Hotel</a>` : `<button class="pill" onclick="twPackShow?.()">📦 Offline pack</button>`}</div>
+    <button class="gdWalk" onclick="gdOpen()">▶ Walk me through today${s.length ? ` · ${doneN} of ${s.length} done` : ''}</button></div>
+   <div class="gdStrip"><div>${wxm ? '🌤' : '🌤'} Weather<b>${wxm ? `${wxm[2]}° · ${wxm[3]}%` : '—'}</b></div><div>🏨 Tonight<b>${tn ? esc(tn.title.replace(/^Tonight:\s*/, '')) : '—'}</b></div><div>💳 ${pay.length ? 'Pay today' : 'To pay'}<b>${pay.length ? esc(pay[0].body.split('·')[0].trim()) : 'Nothing'}</b></div></div>
+   <div class="gdTiles"><button onclick="r5Docs(true)"><span>🎫</span>Tickets<small>passes & bookings</small></button><button onclick="goTab('plan')"><span>🗺️</span>Map<small>today's route</small></button><button onclick="goTab('money')"><span>💰</span>Budget<small>spending & wallets</small></button><button onclick="${typeof twA11yShow === 'function' ? 'twA11yShow()' : "r5Open('taxiAddr')"}"><span>🧏</span>Help<small>Chinese cards · SOS</small></button></div>`;
+  /* everything else lives in More for today */
+  const later = $('gdLater') || (() => { $('r5MoreIn')?.insertAdjacentHTML('afterbegin', '<div id="gdLater"></div>'); return $('gdLater') })(); if (!later) return;
+  ['twAsk'].forEach(id => { const n = $(id); if (n && n.parentNode !== later) later.prepend(n) });
+  const home = $('r5Home'); if (home) [...home.querySelectorAll(':scope > .r5gs, :scope > .r5day, :scope > .r5next, :scope > .r5ess')].forEach(n => later.appendChild(n));
+  document.body.classList.toggle('gdT', !!$('v-today')?.classList.contains('on')) }
+window.gdNow = gdNow;
+(function () { const st = document.createElement('style'); st.textContent = `
+#gdNowBox{padding:0 2px}.gdNow{position:relative;background:#fffdf8;border-radius:24px;padding:16px 16px 14px;box-shadow:0 2px 0 #E6DCCB,0 10px 26px #28546b1a;overflow:hidden;margin:10px 0}
+.gdNow img{position:absolute;right:-4px;top:6px;width:88px;pointer-events:none}.gdNow .lab{font-size:12px;letter-spacing:.12em;color:#c0573e;font-weight:700;padding-right:80px}
+.gdNow h2{margin:4px 90px 2px 0;font:700 26px/1.15 'Kaisei Decol',serif;color:#28546B}.gdNow p{margin:2px 0;font-size:15px;padding-right:70px}
+.gdBtns{display:flex;gap:8px;margin-top:12px}.gdBtns>*{flex:1;text-align:center;padding:12px!important;border-radius:16px!important;font-size:15px!important}
+.gdWalk{display:block;width:100%;margin-top:8px;padding:11px;border:0;border-radius:16px;background:#fdeee8;color:#8a3b2a;font:700 15px Quicksand,sans-serif;cursor:pointer}
+.gdStrip{display:flex;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:13px;background:#fffdf8;border-radius:16px;padding:10px 12px;box-shadow:0 2px 0 #E6DCCB}.gdStrip>div{min-width:0}.gdStrip b{display:block;font-size:15px;color:#28546B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdTiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.gdTiles button{background:#fffdf8;border:0;border-radius:20px;padding:14px;text-align:left;font:700 16px Quicksand,sans-serif;color:#28546B;box-shadow:0 2px 0 #E6DCCB;cursor:pointer}.gdTiles span{font-size:28px;display:block}.gdTiles small{display:block;font-weight:500;color:#6b7a80;font-size:12px}
+body.dark .gdNow,body.dark .gdStrip,body.dark .gdTiles button{background:#1f3a4a;color:#e2ecef}body.dark .gdNow h2,body.dark .gdStrip b,body.dark .gdTiles button{color:#cfe4ec}`; document.head.appendChild(st);
+  const rt = window.renderToday; if (rt) window.renderToday = function () { const o = rt.apply(this, arguments); setTimeout(gdNow, 60); return o };
+  setInterval(() => { if ($('v-today')?.offsetParent) gdNow() }, 60e3); setInterval(() => { const v = $('v-today'); if (v?.offsetParent && v.firstElementChild?.id !== 'gdNowBox') gdNow() }, 1200);
+  document.addEventListener('click', e => { if (e.target.closest('nav button, .rail button')) setTimeout(() => document.body.classList.toggle('gdT', !!$('v-today')?.classList.contains('on')), 100) }, true) })();
