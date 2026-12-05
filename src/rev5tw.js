@@ -20,7 +20,7 @@ const H_LOOK = { pay: { on: '2026-12-15', amt: 'NT$1,490', where: 'At the front 
 const H_WATER = { pay: { on: '2026-12-12', amt: 'NT$4,738 (charged in PHP)', where: 'Automatic — Klook charges your card ending 2147', how: 'Make sure that card has enough limit on Dec 12' }, checkin: 'after 18:00',  ref: 'Klook BNS324646', tel: '+886 2 2892 8288', price: 'NT$4,738 · card charged Dec 12 · breakfast incl.', cancel: 'Free cancel until Dec 14, 16:00',  name: 'Water House (Beitou)', lat: 25.1366, lon: 121.5077, addr: 'No. 248, Guangming Road, Beitou District, Taipei 112', in: 'Dec 17, after 18:00', out: 'Dec 18, by 12:00' };
 const H_PAPA = { pay: { on: null, amt: '₱3,792.55', where: 'Already paid online on Trip.com', how: 'Nothing to pay at the hotel' }, checkin: 'after 15:00',  ref: 'Trip.com 1521777506533978 · hotel ORD0033488871', tel: '+886 2 2331 1419', price: '₱3,792.55 prepaid · breakfast Dec 19 incl.', cancel: 'Free cancel until Dec 10, 23:59',  name: 'Hotel Papa Whale (Kunming)', lat: 25.04678, lon: 121.50581, addr: '46 Kunming St, Wanhua District, Taipei · 萬華區昆明街46號', in: 'Dec 18, after 15:00', out: 'Dec 19, before 11:00' };
 const TW_PLAN = {
-  start: '2026-12-12', v: 5, days: [
+  start: '2026-12-12', v: 6, days: [
     { title: 'Arrival and Maokong Gondola', stops: [
       ['Taiwan Taoyuan International Airport (arrival)', 25.0777, 121.2328, 'Immigration, bags, Lucky Land verification & EasyCard/iCash redemption at 7-Eleven', '06:00', 180, 1, 'transport'],
       ['PlainStay Hostel (drop bags)', null, null, 'Ask for luggage drop', '09:30', 30, 0, 'hotel'],
@@ -110,12 +110,12 @@ function twApply() { const t = trip() || {}; const b = t.base || {}; D.routes = 
     D.routes[d] = day.stops.map((s, i) => { const st2 = /taipei accommodation|plainstay/i.test(s[0]) ? b : stay, lat = s[1] ?? st2.lat ?? b.lat, lon = s[2] ?? st2.lon ?? b.lon; let nm = s[0]; if (!s[1] && b.name && !TW_PLAN.days[d - 1]?.overnight) nm = nm.replace('PlainStay Hostel', b.name);
       D.stopx[d + ':' + i] = { time: s[4], dur: s[5], ...(s[6] ? { lock: 1 } : {}), note: s[3] || '', kind: s[7] }; return [nm, lat, lon, ''] });
     if (day.overnight) D.twNight[d] = day.overnight });
-  D.manualStops = 1; D.twPlan = 1; D.twV = TW_PLAN.v; try { save() } catch (e) { } }
+  D.manualStops = 1; D.twPlan = 1; D.twV = TW_PLAN.v; try { localStorage.setItem('ak_autotime', '0') } catch (e) { } /* keep the times from your itinerary */ try { save() } catch (e) { } }
 function twUndoPlan() { try { const k = JSON.parse(localStorage.getItem('ak_plan_backup') || 'null'); if (!k) return toast('No backup'); D.routes = k.routes; D.stopx = k.stopx; save(); renderPlan(); toast('Restored your previous plan') } catch (e) { } }
 window.twLoadPlan = twLoadPlan; window.twUndoPlan = twUndoPlan;
 
 function twUpgrade() { if (!D.twPlan || (D.twV || 1) >= TW_PLAN.v) return; try { localStorage.setItem('ak_plan_backup', JSON.stringify({ at: Date.now(), routes: D.routes, stopx: D.stopx })) } catch (e) { }
-  const ok = confirm('Akari has your final Dec 12–19 plan (Micasa, Chiayi Look, Water House, PaPa Whale). Update your Plan now? A backup is kept.'); if (!ok) { D.twV = TW_PLAN.v; try { save() } catch (e) { } return } twApply(); toast('Revised plan loaded 🌸') }
+  const ok = confirm('Akari found that the times in your plan were shifted by automatic estimates. Put back the times from your final itinerary? A backup is kept.'); if (!ok) { D.twV = TW_PLAN.v; try { save() } catch (e) { } return } twApply(); toast('Revised plan loaded 🌸') }
 /* ---------- 2) checks: chronology, airport target, tight connections ---------- */
 function twChecks(d) { const r = D.routes[d] || [], out = []; let prevEnd = null;
   r.forEach((x, i) => { const e = (D.stopx || {})[d + ':' + i] || {}, st = itMin(e.time); if (st == null) return;
