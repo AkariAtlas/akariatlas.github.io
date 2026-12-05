@@ -66,14 +66,14 @@ function mxBudget() { const r = typeof R === 'function' ? R() : 0, G = MX_G;
   const est = typeof TW_EST !== 'undefined' ? Object.values(TW_EST).flat().reduce((s, x) => s + x[1], 0) : 0;
   const hot = (typeof H_PLAIN !== 'undefined' ? [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA] : []).map(h => { const a = String(h.pay?.amt || ''), nt = a.match(/NT\$([\d,]+)/), ph = a.match(/₱([\d,.]+)/);
     const php = nt ? +nt[1].replace(/,/g, '') * r : ph ? +ph[1].replace(/,/g, '') : 0; return { n: h.name, a: nt ? 'NT$' + nt[1] : a, php, on: h.pay?.on, where: h.pay?.where || '' } });
-  const hotP = hot.reduce((s, x) => s + x.php, 0), estP = est * r, left = G - paid - hotP - spent, after = left - estP, pc = v => Math.max(0, Math.min(100, v / G * 100));
+  const hotP = hot.reduce((s, x) => s + x.php, 0), estP = est * r, left = G - hotP - spent, after = left - estP, pc = v => Math.max(0, Math.min(100, v / G * 100));
   const fd = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
   twSheet(`<h2>💰 ₱150,000 trip budget</h2><p class="muted">${r ? `Hotel amounts in NT$ are converted at today's rate, NT$1 = ₱${r.toFixed(3)}, so the peso figures move a little with the rate.` : 'Exchange rate not loaded yet, so the NT$ amounts are not converted.'}</p>
-   <div class="mxBar"><i style="width:${pc(paid)}%;background:#6E9BB0"></i><i style="width:${pc(hotP)}%;background:#F2C14E"></i><i style="width:${pc(spent)}%;background:#E98B73"></i><i style="width:${pc(estP)}%;background:#8FB9A8"></i></div>
-   <div class="mxCard"><span>✅</span><div><b>Already paid · ${peso(paid)}</b><p>${MX_PAID.map(x => `${esc(x[0])}: ${peso(x[1])}`).join('<br>')}</p></div></div>
+   <div class="mxBar"><i style="width:${pc(hotP)}%;background:#F2C14E"></i><i style="width:${pc(spent)}%;background:#E98B73"></i><i style="width:${pc(estP)}%;background:#8FB9A8"></i></div>
+   <div class="mxCard"><span>✅</span><div><b>Already paid before the trip · ${peso(paid)}</b><p>Not counted against the ₱150,000.<br>${MX_PAID.map(x => `${esc(x[0])}: ${peso(x[1])}`).join('<br>')}</p></div></div>
    <div class="mxCard"><span>🏨</span><div><b>Hotels still to pay · ${peso(hotP)}</b><p>${hot.map(h => `<b>${esc(h.n)}</b>: ${esc(h.a)}${h.php && /NT/.test(h.a) ? ` ≈ ${peso(h.php)}` : ''}${h.on ? ` · ${fd(h.on)}` : ''}<br><small class="muted">${esc(h.where)}</small>`).join('<br>')}</p></div></div>
    ${spent ? `<div class="mxCard"><span>🧾</span><div><b>Spent on the trip · ${peso(spent)}</b><p>From your Wallet entries.</p></div></div>` : ''}
-   <div class="mxCard"><span>${left >= 0 ? '🌸' : '⚠️'}</span><div><b>${left >= 0 ? 'Remaining after flights & hotels' : 'Over budget by'} · ${peso(Math.abs(left))}</b><p>This is what's left for transport, tickets, food and shopping.</p></div></div>
+   <div class="mxCard"><span>${left >= 0 ? '🌸' : '⚠️'}</span><div><b>${left >= 0 ? 'Remaining after hotels' : 'Over budget by'} · ${peso(Math.abs(left))}</b><p>This is what's left for transport, tickets, food and shopping.</p></div></div>
    <div class="mxCard"><span>🚄</span><div><b>Planned tickets & rides · ${peso(estP)} (estimate)</b><p>NT$${est.toLocaleString()} for two from your plan (trains, buses, the gondola and the ropeway). After these: <b>${peso(after)}</b>, about ${peso(after / Math.max(1, DAYS.length))} a day for food and shopping.</p></div></div>
    ${D.total !== G ? `<button class="act" style="width:100%;margin-top:8px" onclick="D.total=${G};save();toast('Trip budget set to ₱150,000');closeSheet()">Use ₱150,000 as my trip budget in Wallet</button>` : '<p class="muted">✓ ₱150,000 is your trip budget in Wallet.</p>'}`) }
 window.mxBudget = mxBudget;
