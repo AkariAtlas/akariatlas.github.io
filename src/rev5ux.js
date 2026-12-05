@@ -165,7 +165,7 @@ async function r5StayVerdict() { const el = $('route'); if (!el) return; el.quer
 
 /* ---------- booking emails → itinerary details (names, booking refs, hotel phone) ---------- */
 const R5REF = /(?:booking\s*(?:no\.?|number|reference|ref\.?|code|id)|pnr|confirmation\s*(?:no\.?|number|code|#)|reservation\s*(?:code|number|no\.?)|airline\s*(?:booking\s*)?reference|order\s*(?:no\.?|number|id))\s*[:：#]?\s*([A-Z0-9][A-Z0-9.-]{4,17}[A-Z0-9])\b/i;
-const R5PNR = /(?:airline\s*(?:booking\s*)?reference|pnr|airline\s*code|booking\s*code)\s*[:：#]?\s*([A-Z0-9]{5,8})\b/i;
+const R5PNR = /(?:airline\s*(?:booking\s*)?reference|pnr|airline\s*code|booking\s*code)(?:\s*\(pnr\))?\s*[:：#]?\s*\**\s*([A-Z0-9]{5,8})\b/i;
 function r5IdsGet() { try { return JSON.parse(localStorage.getItem('ak_itin_ids') || '{}') } catch (e) { return {} } }
 function r5IdsSet(K) { try { localStorage.setItem('ak_itin_ids', JSON.stringify(K)) } catch (e) { } }
 function r5Names(t) { const out = []; const re = /(?:passenger|traveller|traveler|guest)(?:\s*name)?s?\s*(?:\d+)?\s*[:：]\s*([A-Z][A-Za-z'.-]+(?:[\/ ,]+[A-Z][A-Za-z'.-]+){1,3})/gi; let m;
