@@ -59,19 +59,23 @@ function mxWish() { const W = D.twWish || [];
      <a class="pill" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(w.n + ' Taiwan')}">🧭</a><button class="pill" aria-label="Remove" onclick="D.twWish.splice(${i},1);save();mxWish()">✕</button></div>`).join('') : '<p class="muted">Nothing yet.</p>'}</div>`) }
 window.mxWish = mxWish;
 
-/* 5c) ₱50k budget */
-function mxBudget() { const G = 50000, r = typeof R === 'function' ? R() : 0, today = r5iso(new Date());
-  const spent = (D.exps || []).reduce((s, e) => s + e.a * r, 0);
+/* 5c) Trip budget (₱150k): paid so far + every hotel's total + planned rides */
+const MX_G = 150000, MX_PAID = [['EVA Air round trip for two (Trip.com 1521774950532403)', 36032], ['Philippine travel tax for two (paid with the flights)', 3240]];
+function mxBudget() { const r = typeof R === 'function' ? R() : 0, G = MX_G;
+  const spent = (D.exps || []).reduce((s, e) => s + e.a * r, 0), paid = MX_PAID.reduce((s, x) => s + x[1], 0);
   const est = typeof TW_EST !== 'undefined' ? Object.values(TW_EST).flat().reduce((s, x) => s + x[1], 0) : 0;
-  const hot = (typeof H_PLAIN !== 'undefined' ? [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA] : []).filter(h => h.pay?.on && h.pay.on >= today && !/prepaid|charged/i.test(h.pay.amt + h.pay.where)).map(h => [h.name, +(String(h.pay.amt).match(/NT\$([\d,]+)/)?.[1] || '0').replace(/,/g, '')]);
-  const hotT = hot.reduce((s, x) => s + x[1], 0), estP = est * r, hotP = hotT * r, left = G - spent - estP - hotP, pc = v => Math.max(0, Math.min(100, v / G * 100));
-  twSheet(`<h2>💰 ₱50,000 budget</h2><p class="muted">${r ? `At NT$1 = ₱${r.toFixed(3)}. ` : 'Exchange rate not loaded yet. '}"Planned" amounts are your own estimates, not live prices.</p>
-   <div class="mxBar"><i style="width:${pc(spent)}%;background:#E98B73"></i><i style="width:${pc(hotP)}%;background:#F2C14E"></i><i style="width:${pc(estP)}%;background:#8FB9A8"></i></div>
-   <div class="mxCard"><span>🧾</span><div><b>Spent so far · ${peso(spent)}</b><p>From your Wallet entries.</p></div></div>
-   <div class="mxCard"><span>🏨</span><div><b>Hotels still to pay · ${peso(hotP)} (estimate)</b><p>${hot.map(h => `${esc(h[0])}: NT$${h[1].toLocaleString()}`).join('<br>') || 'Nothing left to pay.'}</p></div></div>
-   <div class="mxCard"><span>🚄</span><div><b>Planned tickets & rides · ${peso(estP)} (estimate)</b><p>NT$${est.toLocaleString()} for two, from your plan.</p></div></div>
-   <div class="mxCard"><span>${left >= 0 ? '🌸' : '⚠️'}</span><div><b>${left >= 0 ? 'Left for food & shopping' : 'Over budget by'} · ${peso(Math.abs(left))}</b><p>${left >= 0 ? `About ${peso(left / Math.max(1, DAYS.length))} a day for ${DAYS.length} days.` : 'Trim shopping or a paid attraction to stay on track.'}</p></div></div>
-   ${D.total !== G ? `<button class="act" style="width:100%;margin-top:8px" onclick="D.total=${G};save();toast('Trip budget set to ₱50,000');closeSheet()">Use ₱50,000 as my trip budget</button>` : '<p class="muted">✓ This is your trip budget in Wallet.</p>'}`) }
+  const hot = (typeof H_PLAIN !== 'undefined' ? [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA] : []).map(h => { const a = String(h.pay?.amt || ''), nt = a.match(/NT\$([\d,]+)/), ph = a.match(/₱([\d,.]+)/);
+    const php = nt ? +nt[1].replace(/,/g, '') * r : ph ? +ph[1].replace(/,/g, '') : 0; return { n: h.name, a: nt ? 'NT$' + nt[1] : a, php, on: h.pay?.on, where: h.pay?.where || '' } });
+  const hotP = hot.reduce((s, x) => s + x.php, 0), estP = est * r, left = G - paid - hotP - spent, after = left - estP, pc = v => Math.max(0, Math.min(100, v / G * 100));
+  const fd = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+  twSheet(`<h2>💰 ₱150,000 trip budget</h2><p class="muted">${r ? `Hotel amounts in NT$ are converted at today's rate, NT$1 = ₱${r.toFixed(3)}, so the peso figures move a little with the rate.` : 'Exchange rate not loaded yet, so the NT$ amounts are not converted.'}</p>
+   <div class="mxBar"><i style="width:${pc(paid)}%;background:#6E9BB0"></i><i style="width:${pc(hotP)}%;background:#F2C14E"></i><i style="width:${pc(spent)}%;background:#E98B73"></i><i style="width:${pc(estP)}%;background:#8FB9A8"></i></div>
+   <div class="mxCard"><span>✅</span><div><b>Already paid · ${peso(paid)}</b><p>${MX_PAID.map(x => `${esc(x[0])}: ${peso(x[1])}`).join('<br>')}</p></div></div>
+   <div class="mxCard"><span>🏨</span><div><b>Hotels still to pay · ${peso(hotP)}</b><p>${hot.map(h => `<b>${esc(h.n)}</b>: ${esc(h.a)}${h.php && /NT/.test(h.a) ? ` ≈ ${peso(h.php)}` : ''}${h.on ? ` · ${fd(h.on)}` : ''}<br><small class="muted">${esc(h.where)}</small>`).join('<br>')}</p></div></div>
+   ${spent ? `<div class="mxCard"><span>🧾</span><div><b>Spent on the trip · ${peso(spent)}</b><p>From your Wallet entries.</p></div></div>` : ''}
+   <div class="mxCard"><span>${left >= 0 ? '🌸' : '⚠️'}</span><div><b>${left >= 0 ? 'Remaining after flights & hotels' : 'Over budget by'} · ${peso(Math.abs(left))}</b><p>This is what's left for transport, tickets, food and shopping.</p></div></div>
+   <div class="mxCard"><span>🚄</span><div><b>Planned tickets & rides · ${peso(estP)} (estimate)</b><p>NT$${est.toLocaleString()} for two from your plan (trains, buses, the gondola and the ropeway). After these: <b>${peso(after)}</b>, about ${peso(after / Math.max(1, DAYS.length))} a day for food and shopping.</p></div></div>
+   ${D.total !== G ? `<button class="act" style="width:100%;margin-top:8px" onclick="D.total=${G};save();toast('Trip budget set to ₱150,000');closeSheet()">Use ₱150,000 as my trip budget in Wallet</button>` : '<p class="muted">✓ ₱150,000 is your trip budget in Wallet.</p>'}`) }
 window.mxBudget = mxBudget;
 
 /* 5d) Map layers: street / satellite (Esri) and a hotels layer; auto-switch when OSM tiles are blocked */
@@ -85,7 +89,7 @@ function mxLayers() { if (typeof map === 'undefined' || !map || !window.L || map
 
 /* Entry chips on Today + Help tile */
 function mxChips() { const tl = document.querySelector('#gdNowBox .gdTiles'); if (!tl || $('mxChips')) return;
-  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱50k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button></div>`) }
+  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱150k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button></div>`) }
 
 (function () { const st = document.createElement('style'); st.textContent = `
 #mxChips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none}#mxChips button{flex:none;border:0;border-radius:999px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB;padding:9px 14px;font:700 14px Quicksand,sans-serif;color:#28546B;cursor:pointer}
