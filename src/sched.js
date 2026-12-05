@@ -21,7 +21,7 @@ async function buildSched(day) { const r = D.routes[day] || [], out = []; let cl
   for (let i = 0; i < r.length; i++) { const ex = (D.stopx || {})[day + ':' + i] || {}; let leg = null;
     if (i) { try { leg = await legInfo(r[i - 1], r[i]) } catch (e) { leg = null } if (!leg || !isFinite(leg.mins)) { const km = dist(r[i - 1][1], r[i - 1][2], r[i][1], r[i][2]) || 1; leg = { km, walk: Math.round(km * 16), drive: Math.round(km * 3), transit: Math.round(km * 3 + 15), mode: km < 1.2 ? 'walk' : 'transit', mins: Math.round(km < 1.2 ? km * 16 : km * 3 + 15), fare: null } } clock += leg.mins; if (leg.fare && leg.mode !== 'walk') transport += leg.fare.transit }
     const set = toMin(ex.time); if (clock == null) clock = set ?? 9 * 60; let wait = 0; if (set != null && set > clock) { wait = set - clock; clock = set }
-    const late = set != null && clock > set + 10 ? clock - set : 0, arr = clock, stay = ex.dur ? +ex.dur : visitMin(r[i][0]); clock += stay;
+    const late = set != null && clock > set + 10 ? clock - set : 0; if (D.twPlan && set != null) clock = set; /* your own plan's times stay as written; estimates only warn */ const arr = clock, stay = ex.dur ? +ex.dur : visitMin(r[i][0]); clock += stay;
     out.push({ arr, dep: clock, stay, leg, wait, late, open: hoursOk(ex.hours, arr) }) }
   return { stops: out, end: clock, transport, cost: r.reduce((s, x) => s + costNum(x[3]), 0) } }
 async function renderSched() { try { return await renderSched0() } catch (e) { console.warn('sched', e) } }
