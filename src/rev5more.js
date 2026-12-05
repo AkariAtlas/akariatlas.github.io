@@ -1,0 +1,99 @@
+/* Rev 5 extras: Taiwan basics, one itinerary button, nights calendar, per-city weather, hot springs, wishlist, ₱50k budget, map layers */
+function mxCity(lat, lon) { if (lat == null) return ''; if (lat > 24.85) return lon < 121.4 ? 'Taoyuan' : 'Taipei'; if (lat > 24.0) return lon > 120.8 ? 'Sun Moon Lake' : 'Taichung'; if (lat > 23.85) return 'Sun Moon Lake'; return lon > 120.7 ? 'Alishan' : 'Chiayi' }
+window.mxCity = mxCity;
+
+/* 1) Taiwan basics — general, stable tips (not live data) */
+function mxBasics() { const lim = typeof TW_LIM !== 'undefined' ? TW_LIM.easy : null;
+  const C = [['💳', 'EasyCard & iCash', `Tap in and out on MRT, buses and the gondola. Top up with cash at 7-Eleven, FamilyMart or MRT machines.${lim ? ` Store purchases are capped at about NT$${(lim.tx || 1500).toLocaleString()} per payment and NT$${(lim.day || 3000).toLocaleString()} per day.` : ''} Keep each card with its owner.`],
+    ['🏪', 'Convenience stores', 'Open 24 hours. Use them for ATMs, SIM top-ups, snacks, hot water, card top-ups and paying bills. The ibon kiosk at 7-Eleven prints tickets.'],
+    ['💵', 'Tipping', 'Tipping isn\'t expected. Sit-down restaurants and hotels often add a 10% service charge to the bill. Taxi drivers don\'t expect a tip; rounding up is fine.'],
+    ['🚇', 'Getting around', 'The Taipei MRT runs from about 6:00 to midnight. No eating or drinking past the yellow line, which also covers gum and water. Stand on the right of escalators.'],
+    ['🔌', 'Plugs & power', 'Taiwan uses Type A/B plugs at 110 V. Most Philippine plugs fit. Phone and laptop chargers marked 100–240 V are fine. Check hair dryers and straighteners before using them.'],
+    ['🚰', 'Water', 'Don\'t drink tap water. Use bottled water or the hot-and-cold dispensers in hotels and stations.'],
+    ['🧾', 'Tax refund', 'Stores with the TRS sign can refund VAT when you spend at least NT$2,000 in one store on one day. Bring your passport and ask at the counter.'],
+    ['🆘', 'Emergency numbers', '<b>110</b> Police · <b>119</b> Fire & ambulance · <b>0800-011-765</b> 24-hour tourist hotline (English). For texting only, the 119 SMS service works for deaf and hard-of-hearing callers.']];
+  twSheet(`<h2>📘 Taiwan basics</h2><p class="muted">General tips that work offline. Rules and prices can change, so check anything important on the spot.</p>${C.map(c => `<div class="mxCard"><span>${c[0]}</span><div><b>${c[1]}</b><p>${c[2]}</p></div></div>`).join('')}
+   <div class="row" style="gap:8px;margin-top:10px"><a class="act" href="tel:110">📞 110</a><a class="act" href="tel:119">📞 119</a><a class="pill" href="tel:0800011765">📞 Tourist hotline</a></div>`) }
+window.mxBasics = mxBasics;
+
+/* 2) One itinerary button */
+function mxItin() { twSheet(`<h2>📄 Itinerary</h2><p class="muted">Same itinerary, two ways to see it.</p>
+  <button class="act" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();r5ItinOpen()">🌸 View on screen</button>
+  <button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();r5ItinOpen(1)">🖨️ Save as PDF or print</button>`) }
+window.mxItin = mxItin;
+function mxItinMerge() { const r = $('route'); if (!r) return; const pdf = r.querySelector('[onclick="openPdf()"]'), it = $('r5itin');
+  if (pdf) pdf.style.display = 'none'; if (it) it.style.display = 'none';
+  if (pdf && !$('mxIt')) pdf.insertAdjacentHTML('beforebegin', '<button class="act" id="mxIt" onclick="mxItin()">📄 Itinerary</button>') }
+
+/* 3 + 4) Nights & payments calendar with weather for each city */
+async function mxNights() { const t = trip(); const HB = h => h === H_PLAIN && h.lat == null ? { ...h, lat: t?.base?.lat, lon: t?.base?.lon } : h; if (!t || typeof TW_PLAN === 'undefined' || !twIsMine()) return toast('Nights calendar is set up for your Taiwan trip');
+  const N = TW_PLAN.days.length - 1, rows = [];
+  for (let i = 0; i < N; i++) { const d = r5add(t.start, i), h = HB(TW_PLAN.days[i].overnight || H_PLAIN), pays = [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA].filter(x => x.pay?.on === d);
+    const overlap = h.name !== H_PLAIN.name && d >= '2026-12-12' && d < '2026-12-19';
+    rows.push(`<div class="mxNight" data-d="${d}" data-lat="${h.lat}" data-lon="${h.lon}"><div class="mxD"><b>${new Date(d + 'T00:00').toLocaleDateString('en-US', { weekday: 'short' })}</b><span>${+d.slice(8)}</span></div>
+      <div class="mxB"><b>🛏️ ${esc(h.name)}</b><small>${esc(mxCity(h.lat, h.lon))}${h.checkin ? ' · check-in ' + esc(h.checkin) : ''}</small>
+      ${pays.map(p => `<em class="pay">💳 Pay ${esc(p.pay.amt)} · ${esc(p.pay.where)}</em>`).join('')}${overlap ? '<em class="warn">⚠️ PlainStay is also booked tonight</em>' : ''}</div><div class="mxW">…</div></div>`) }
+  const last = r5add(t.start, N);
+  rows.push(`<div class="mxNight"><div class="mxD"><b>${new Date(last + 'T00:00').toLocaleDateString('en-US', { weekday: 'short' })}</b><span>${+last.slice(8)}</span></div><div class="mxB"><b>✈️ Fly home</b><small>Check out of PaPa Whale before 11:00</small></div><div class="mxW"></div></div>`);
+  twSheet(`<h2>📅 Nights & payments</h2><p class="muted">Where you sleep each night, what to pay, and that city's forecast (Open-Meteo; shows "—" until the date is within 16 days).</p><div id="mxNights">${rows.join('')}</div>`);
+  document.querySelectorAll('#mxNights .mxNight[data-d]').forEach(async el => { const w = el.querySelector('.mxW'); try { const r = await r5WxFetch(+el.dataset.lat, +el.dataset.lon, el.dataset.d, el.dataset.d), x = r.days[0];
+    w.innerHTML = x && r.kind === 'forecast' ? `${R5WMO(x.c)}<b>${Math.round(x.hi)}°</b><small>💧${x.p}%</small>` : '—' } catch (e) { w.textContent = '—' } }) }
+window.mxNights = mxNights;
+
+/* 5a) Hot springs — general guide, no live prices */
+const MX_HS = [['Beitou', 25.1366, 121.5065, 'Closest to the city. Take the MRT to Xinbeitou (change at Beitou). Has a cheap public bath (swimwear needed), Thermal Valley and the free library. Your Water House stay on Dec 17 is here.', 'Easy · ~40 min from Main Station'],
+  ['Yangmingshan', 25.1556, 121.5482, 'Sulfur springs up in the mountains with views. Take a bus from Jiantan or Beitou MRT. Can be cool and misty in December.', 'Medium · ~1 h by bus'],
+  ['Wulai', 24.8637, 121.5513, 'Riverside springs in an Atayal village with an old street, a mini train and a waterfall. Take the MRT to Xindian, then bus 849.', 'Medium · ~1–1.5 h'],
+  ['Jiaoxi (Yilan)', 24.8277, 121.7735, 'A flat spa town with a free foot-bath park and many hotel baths. Take a direct bus from Taipei City Hall.', 'Longer · ~1 h by bus']];
+function mxSprings() { twSheet(`<h2>♨️ Hot springs near Taipei</h2><p class="muted">A general guide. Check opening hours and prices before you go.</p>${MX_HS.map(h => `<div class="mxCard"><span>♨️</span><div><b>${h[0]}</b> <small class="muted">${h[4]}</small><p>${h[3]}</p>
+   <div class="row" style="gap:6px"><a class="pill" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h[0] + ' hot spring Taiwan')}">🧭 Map</a><button class="pill" onclick="mxWishAdd('${h[0]} hot spring');toast('Added to wishlist')">⭐ Wishlist</button></div></div></div>`).join('')}`) }
+window.mxSprings = mxSprings;
+
+/* 5b) Wishlist */
+function mxWishAdd(n) { n = String(n || '').trim(); if (!n) return; D.twWish = D.twWish || []; if (!D.twWish.some(x => x.n.toLowerCase() === n.toLowerCase())) D.twWish.push({ n, ok: 0 }); save() }
+window.mxWishAdd = mxWishAdd;
+function mxWish() { const W = D.twWish || [];
+  twSheet(`<h2>⭐ Wishlist</h2><p class="muted">Places you'd like to fit in. Tick them off when you've been.</p>
+   <div class="row" style="gap:6px"><input id="mxWi" placeholder="e.g. Raohe Night Market" style="flex:1" onkeydown="if(event.key==='Enter')document.getElementById('mxWb').click()"><button class="act" id="mxWb" onclick="mxWishAdd($('mxWi').value);mxWish()">Add</button></div>
+   <div style="margin-top:8px">${W.length ? W.map((w, i) => `<div class="row mxWr"><label style="flex:1"><input type="checkbox" ${w.ok ? 'checked' : ''} onchange="D.twWish[${i}].ok=this.checked?1:0;save()"> ${w.ok ? '<s>' + esc(w.n) + '</s>' : esc(w.n)}</label>
+     <a class="pill" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(w.n + ' Taiwan')}">🧭</a><button class="pill" aria-label="Remove" onclick="D.twWish.splice(${i},1);save();mxWish()">✕</button></div>`).join('') : '<p class="muted">Nothing yet.</p>'}</div>`) }
+window.mxWish = mxWish;
+
+/* 5c) ₱50k budget */
+function mxBudget() { const G = 50000, r = typeof R === 'function' ? R() : 0, today = r5iso(new Date());
+  const spent = (D.exps || []).reduce((s, e) => s + e.a * r, 0);
+  const est = typeof TW_EST !== 'undefined' ? Object.values(TW_EST).flat().reduce((s, x) => s + x[1], 0) : 0;
+  const hot = (typeof H_PLAIN !== 'undefined' ? [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA] : []).filter(h => h.pay?.on && h.pay.on >= today && !/prepaid|charged/i.test(h.pay.amt + h.pay.where)).map(h => [h.name, +(String(h.pay.amt).match(/NT\$([\d,]+)/)?.[1] || '0').replace(/,/g, '')]);
+  const hotT = hot.reduce((s, x) => s + x[1], 0), estP = est * r, hotP = hotT * r, left = G - spent - estP - hotP, pc = v => Math.max(0, Math.min(100, v / G * 100));
+  twSheet(`<h2>💰 ₱50,000 budget</h2><p class="muted">${r ? `At NT$1 = ₱${r.toFixed(3)}. ` : 'Exchange rate not loaded yet. '}"Planned" amounts are your own estimates, not live prices.</p>
+   <div class="mxBar"><i style="width:${pc(spent)}%;background:#E98B73"></i><i style="width:${pc(hotP)}%;background:#F2C14E"></i><i style="width:${pc(estP)}%;background:#8FB9A8"></i></div>
+   <div class="mxCard"><span>🧾</span><div><b>Spent so far · ${peso(spent)}</b><p>From your Wallet entries.</p></div></div>
+   <div class="mxCard"><span>🏨</span><div><b>Hotels still to pay · ${peso(hotP)} (estimate)</b><p>${hot.map(h => `${esc(h[0])}: NT$${h[1].toLocaleString()}`).join('<br>') || 'Nothing left to pay.'}</p></div></div>
+   <div class="mxCard"><span>🚄</span><div><b>Planned tickets & rides · ${peso(estP)} (estimate)</b><p>NT$${est.toLocaleString()} for two, from your plan.</p></div></div>
+   <div class="mxCard"><span>${left >= 0 ? '🌸' : '⚠️'}</span><div><b>${left >= 0 ? 'Left for food & shopping' : 'Over budget by'} · ${peso(Math.abs(left))}</b><p>${left >= 0 ? `About ${peso(left / Math.max(1, DAYS.length))} a day for ${DAYS.length} days.` : 'Trim shopping or a paid attraction to stay on track.'}</p></div></div>
+   ${D.total !== G ? `<button class="act" style="width:100%;margin-top:8px" onclick="D.total=${G};save();toast('Trip budget set to ₱50,000');closeSheet()">Use ₱50,000 as my trip budget</button>` : '<p class="muted">✓ This is your trip budget in Wallet.</p>'}`) }
+window.mxBudget = mxBudget;
+
+/* 5d) Map layers: street / satellite (Esri) and a hotels layer; auto-switch when OSM tiles are blocked */
+function mxLayers() { if (typeof map === 'undefined' || !map || !window.L || map._mx) return; map._mx = 1; let osm = null; map.eachLayer(l => { if (l._url && /openstreetmap/.test(l._url)) osm = l });
+  const E = s => L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/${s}/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, attribution: '© Esri' });
+  const street = E('World_Street_Map'), sat = E('World_Imagery'), hotels = L.layerGroup();
+  if (typeof TW_STAYS !== 'undefined' && twIsMine()) TW_STAYS.forEach(s => L.marker([s[0].lat, s[0].lon], { title: s[0].name }).bindPopup(`🏨 <b>${esc(s[0].name)}</b><br>${esc(s[1])}`).addTo(hotels));
+  const base = { 'Street': osm || street, 'Street (Esri)': street, 'Satellite': sat }; if (!osm) street.addTo(map);
+  L.control.layers(base, { '🏨 Hotels': hotels }, { position: 'topright' }).addTo(map);
+  if (osm) { let bad = 0; osm.on('tileerror', () => { if (++bad === 4 && map.hasLayer(osm)) { map.removeLayer(osm); street.addTo(map); toast('Map switched to Esri tiles') } }) } }
+
+/* Entry chips on Today + Help tile */
+function mxChips() { const tl = document.querySelector('#gdNowBox .gdTiles'); if (!tl || $('mxChips')) return;
+  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱50k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button></div>`) }
+
+(function () { const st = document.createElement('style'); st.textContent = `
+#mxChips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none}#mxChips button{flex:none;border:0;border-radius:999px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB;padding:9px 14px;font:700 14px Quicksand,sans-serif;color:#28546B;cursor:pointer}
+.mxCard{display:flex;gap:12px;padding:12px;margin:8px 0;background:#fffdf8;border-radius:16px;box-shadow:0 2px 0 #E6DCCB}.mxCard>span{font-size:26px}.mxCard p{margin:4px 0 6px;font-size:14px;line-height:1.45}
+.mxNight{display:flex;gap:10px;align-items:center;padding:10px;margin:6px 0;background:#fffdf8;border-radius:16px;box-shadow:0 2px 0 #E6DCCB}.mxD{width:44px;text-align:center;color:#c0573e}.mxD b{display:block;font-size:12px}.mxD span{font:700 22px 'Kaisei Decol',serif}
+.mxB{flex:1;min-width:0}.mxB small{display:block;color:#6b7a80}.mxB em{display:block;font-style:normal;font-size:13px;margin-top:3px;padding:3px 8px;border-radius:8px}.mxB em.pay{background:#fdf3d8}.mxB em.warn{background:#fde5df;color:#8a3b2a}.mxW{text-align:center;min-width:48px;font-size:20px}.mxW b{display:block;font-size:15px;color:#28546B}.mxW small{font-size:11px}
+.mxBar{display:flex;height:14px;border-radius:8px;background:#eee6d8;overflow:hidden;margin:10px 0}.mxWr{gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+body.dark .mxCard,body.dark .mxNight,body.dark #mxChips button{background:#1f3a4a;color:#e2ecef}`; document.head.appendChild(st);
+  const ib = window.r5ItinBtn; if (ib) window.r5ItinBtn = function () { const o = ib.apply(this, arguments); mxItinMerge(); return o };
+  const im = window.initMap; if (im) window.initMap = function () { const o = im.apply(this, arguments); try { mxLayers() } catch (e) { } return o };
+  setInterval(() => { mxChips(); mxItinMerge(); try { mxLayers() } catch (e) { } }, 1200) })();
