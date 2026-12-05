@@ -118,3 +118,15 @@ body.dark .gdS,body.dark .gdC{background:#1f3a4a;color:#e2ecef}`; document.head.
   setTimeout(gdStart, 2500); setTimeout(gdNotifPlan, 4000); setInterval(gdNotifPlan, 30 * 60e3);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) gdNotifPlan() });
 })();
+
+/* ---------- 7) Calm Today: Akari + next stop + quick tiles up top; the rest one tap away ---------- */
+function gdCalm() { const home = $('r5Home'), more = $('r5MoreIn') || $('r5More'); if (!home || !more) return;
+  /* spending, checklist and trip weather go into "More for today" */
+  const mv = []; let grab = 0; [...home.children].forEach(c => { if (c.classList.contains('r5sec')) grab = /spending|getting ready/i.test(c.textContent) ? 1 : 0; if (c.id === 'r5wxH') grab = 1; if (/r5meter|r5spend|r5ck|r5wx\b/.test(c.className) || c.id === 'r5wx' || c.id === 'r5wxCard') grab = grab || 1; if (grab) mv.push(c) });
+  if (mv.length) { let box = $('gdLater'); if (!box) { more.insertAdjacentHTML('afterbegin', '<div id="gdLater"></div>'); box = $('gdLater') } box.innerHTML = ''; mv.forEach(c => box.appendChild(c)) }
+  document.querySelector('#v-today > .tabHint')?.remove();
+  /* Akari's card: three lines, the rest behind "More tips" */
+  const ul = $('twAsk')?.querySelector('ul'); if (ul && !ul.dataset.calm) { const li = [...ul.children]; if (li.length > 3) { ul.dataset.calm = 1; const d = document.createElement('details'); d.className = 'gdMore'; d.innerHTML = `<summary>More tips (${li.length - 3})</summary>`; const u2 = document.createElement('ul'); li.slice(3).forEach(x => u2.appendChild(x)); d.appendChild(u2); ul.after(d) } } }
+(function () { const st = document.createElement('style'); st.textContent = '.gdMore{margin-top:4px}.gdMore summary{cursor:pointer;color:#3C6E86;font-weight:700;font-size:14px}.gdMore ul{margin:4px 0 0;padding-left:20px}'; document.head.appendChild(st);
+  const rt = window.renderToday; if (rt) window.renderToday = function () { const o = rt.apply(this, arguments); setTimeout(gdCalm, 50); setTimeout(gdCalm, 1500); return o };
+  const ta = window.twAssistant; if (ta) window.twAssistant = async function () { const o = await ta.apply(this, arguments); gdCalm(); return o } })();
