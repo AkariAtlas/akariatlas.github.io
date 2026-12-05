@@ -165,10 +165,10 @@ async function r5StayVerdict() { const el = $('route'); if (!el) return; el.quer
 
 /* ---------- booking emails → itinerary details (names, booking refs, hotel phone) ---------- */
 const R5REF = /(?:booking\s*(?:no\.?|number|reference|ref\.?|code|id)|pnr|confirmation\s*(?:no\.?|number|code|#)|reservation\s*(?:code|number|no\.?)|airline\s*(?:booking\s*)?reference|order\s*(?:no\.?|number|id))\s*[:：#]?\s*([A-Z0-9][A-Z0-9.-]{4,17}[A-Z0-9])\b/i;
-const R5PNR = /(?:airline\s*(?:booking\s*)?reference|pnr|airline\s*code|booking\s*code)\s*[:：#]?\s*([A-Z0-9]{5,8})\b/i;
+const R5PNR = /(?:airline\s*(?:booking\s*)?reference|pnr|airline\s*code|booking\s*code)(?:\s*\(pnr\))?\s*[:：#]?\s*\**\s*([A-Z0-9]{5,8})\b/i;
 function r5IdsGet() { try { return JSON.parse(localStorage.getItem('ak_itin_ids') || '{}') } catch (e) { return {} } }
 function r5IdsSet(K) { try { localStorage.setItem('ak_itin_ids', JSON.stringify(K)) } catch (e) { } }
-function r5Names(t) { const out = []; const re = /(?:passenger|traveller|traveler|guest)(?:\s*name)?s?\s*(?:\d+)?\s*[:：]\s*([A-Z][A-Za-z'.-]+(?:[\/ ,]+[A-Z][A-Za-z'.-]+){1,3})/gi; let m;
+function r5Names(t) { const out = []; { const re2 = /([A-Z][A-Z' -]+?)\s*\(First name\)\s*([A-Z][A-Z' -]+?)\s*\(Last name\)/g; let m2; while ((m2 = re2.exec(t))) { const n = (m2[1].trim() + ' ' + m2[2].trim()).toUpperCase(); if (!out.includes(n)) out.push(n) } } const re = /(?:passenger|traveller|traveler|guest)(?:\s*name)?s?\s*(?:\d+)?\s*[:：]\s*([A-Z][A-Za-z'.-]+(?:[\/ ,]+[A-Z][A-Za-z'.-]+){1,3})/gi; let m;
   while ((m = re.exec(t))) { let n = m[1].trim(); if (/\//.test(n)) { const [ln, fn] = n.split('/'); n = (fn || '').replace(/\b(MR|MRS|MS|MISS)\b\.?/i, '').trim() + ' ' + ln.trim() } n = n.replace(/\s+/g, ' ').replace(/\b(MR|MRS|MS|MISS)\.?$/i, '').trim(); if (n.length > 3 && !out.includes(n.toUpperCase())) out.push(n.toUpperCase()) } return out }
 (function () { const pf = window.parseFlights, ph = window.parseHotel;
   if (pf) window.parseFlights = function (t) { const o = pf.apply(this, arguments); try { if (o.length) { const K = r5IdsGet(), ref = (String(t).match(R5PNR) || String(t).match(R5REF) || [])[1]; K.refs = K.refs || {}; o.forEach(f => { if (ref && !K.refs[f.no]) K.refs[f.no] = ref }); const N = r5Names(t); if (N.length && !K.names) K.names = N; r5IdsSet(K) } } catch (e) { } return o };

@@ -42,6 +42,7 @@ async function r5ItinHtml() { const t = trip() || {}; const days = [];
   <footer>Made with Akari Atlas · times and fares are estimates — check before you go 🌸</footer></main></body></html>` }
 function r5TravelerBlock(t) { const b = t.base || {}, ppl = String(t.people || '').split(',').map(x => x.trim()).filter(Boolean);
   let K = {}; try { K = JSON.parse(localStorage.getItem('ak_itin_ids') || '{}') } catch (e) { }
+  if (typeof twIsMine === 'function' && twIsMine()) { if (!K.names || !K.names.length) K.names = ['GLAIZA ALIENAE KITAKADO', 'DAICHIRO AIDAN KITAKADO']; if (!K.outRef) K.outRef = 'FNGOXV (EVA Air) · Trip.com 1521774950532403'; if (!K.backRef) K.backRef = 'FNGOXV (EVA Air) · Trip.com 1521774950532403' }
   if (typeof H_PLAIN !== 'undefined' && /plainstay/i.test(b.name || '') && typeof twIsMine === 'function' && twIsMine()) { const bad = typeof TW_STAYS !== 'undefined' ? TW_STAYS.map(x => x[0]).filter(h => h !== H_PLAIN) : []; if (!K.hRef || bad.some(h => (h.ref || '').includes(K.hRef))) K.hRef = H_PLAIN.ref; if (!K.hTel || bad.some(h => (h.tel || '').replace(/\D/g, '') === String(K.hTel).replace(/\D/g, ''))) K.hTel = H_PLAIN.tel }
   const f = (k, ph, v) => `<span class="fx" contenteditable="true" data-k="${k}" data-ph="${r5e(ph)}">${r5e(K[k] || v || '')}</span>`;
   const nm = K.names && K.names.length ? K.names : ppl, fno = v => (String(v || '').match(/\b([A-Z0-9]{2}\d{2,4})\b/) || [])[1], R = K.refs || {};
