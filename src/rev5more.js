@@ -19,7 +19,8 @@ window.mxBasics = mxBasics;
 /* 2) One itinerary button */
 function mxItin() { twSheet(`<h2>📄 Itinerary</h2><p class="muted">Same itinerary, two ways to see it.</p>
   <button class="act" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView()">🌸 View on screen</button>
-  <button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView(1)">🖨️ Save as PDF or print</button>`) }
+  <button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView(1)">📥 Download PDF</button>
+  ${twIsMine() ? `<button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView(0,1)">🛂 Immigration copy</button><p class="muted" style="font-size:13px">Immigration copy: PlainStay Hostel (Booking.com 5322400507) as your accommodation for Dec 12–19, with your day plans as day trips. The other hotel names are left out. It's a real booking, but bring the other confirmations in case an officer asks.</p>` : ''}`) }
 window.mxItin = mxItin;
 function mxItinMerge() { const r = $('route'); if (!r) return; const pdf = r.querySelector('[onclick="openPdf()"]'), it = $('r5itin');
   if (pdf) pdf.style.display = 'none'; if (it) it.style.display = 'none';
@@ -103,10 +104,10 @@ body.dark .mxCard,body.dark .mxNight,body.dark #mxChips button{background:#1f3a4
   setInterval(() => { mxChips(); mxItinMerge(); try { mxLayers() } catch (e) { } }, 1200) })();
 
 /* Itinerary inside the app (works in the installed iPhone app): full-screen view with Back, and Save as PDF via the print sheet */
-async function mxItinView(print) { document.getElementById('mxIV')?.remove();
-  document.body.insertAdjacentHTML('beforeend', `<div id="mxIV" role="dialog" aria-label="Itinerary"><div class="mxIVbar"><button class="act" onclick="mxItinClose()">‹ Back</button><b>Itinerary</b><button class="act" id="mxIVpdf" onclick="mxItinPrint()">🖨️ Save as PDF</button></div><iframe id="mxIVf" title="Itinerary"></iframe><p id="mxIVwait">Akari is writing your itinerary… 🌸</p></div>`);
+async function mxItinView(print, imm) { window.MXIMM = !!imm; document.getElementById('mxIV')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="mxIV" role="dialog" aria-label="Itinerary"><div class="mxIVbar"><button class="act" onclick="mxItinClose()">‹ Back</button><b>${imm ? '🛂 Immigration copy' : 'Itinerary'}</b><button class="act" id="mxIVpdf" onclick="mxPdf()">📥 PDF</button></div><iframe id="mxIVf" title="Itinerary"></iframe><p id="mxIVwait">Akari is writing your itinerary… 🌸</p></div>`);
   document.body.style.overflow = 'hidden'; history.pushState({ mxIV: 1 }, '');
-  try { const h = await r5ItinHtml(), f = $('mxIVf'); f.srcdoc = h.replace('</head>', '<style>body>.bar,.bar:has(button[onclick="print()"]){display:none!important}</style></head>'); f.onload = () => { $('mxIVwait')?.remove(); if (print === 1) setTimeout(mxItinPrint, 400) } }
+  try { let h = await r5ItinHtml(); if (imm) h = mxImm(h); const f = $('mxIVf'); f.srcdoc = h.replace('</head>', '<style>body>.bar,.bar:has(button[onclick="print()"]){display:none!important}</style></head>'); f.onload = () => { $('mxIVwait')?.remove(); if (print === 1) setTimeout(mxPdf, 400) } }
   catch (e) { $('mxIVwait').textContent = 'Could not build the itinerary. Check your connection and try again.' } }
 function mxItinPrint() { const f = $('mxIVf'); try { f.contentWindow.focus(); f.contentWindow.print() } catch (e) { toast('Use your browser’s Share → Print to save it as a PDF') } }
 function mxItinClose() { const o = $('mxIV'); if (!o) return; o.remove(); document.body.style.overflow = ''; if (history.state?.mxIV) history.back() }
@@ -116,3 +117,28 @@ window.r5ItinOpen = mxItinView; window.openPdf = () => mxItinView(1);
 (function () { const st = document.createElement('style'); st.textContent = `#mxIV{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column}
 .mxIVbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB}.mxIVbar b{font:700 17px 'Kaisei Decol',serif;color:#28546B}
 #mxIVf{flex:1;width:100%;border:0;background:#fff}#mxIVwait{position:absolute;top:45%;width:100%;text-align:center;font:16px Quicksand,sans-serif}`; document.head.appendChild(st) })();
+
+/* Immigration copy: PlainStay as the accommodation, other hotels removed, overnight stops read as day trips */
+function mxImm(h) { if (typeof H_PLAIN === 'undefined') return h; const O = [H_MICASA, H_LOOK, H_WATER, H_PAPA], doc = new DOMParser().parseFromString(h, 'text/html');
+  doc.querySelectorAll('.oth').forEach(e => e.remove());
+  const names = O.flatMap(x => [x.name, x.name.replace(/\s*\(.*\)/, ''), x.ref].filter(Boolean));
+  doc.querySelectorAll('li, .st').forEach(e => { if (names.some(n => e.textContent.includes(n))) e.remove() });
+  const w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) O.forEach(x => { [x.name, x.name.replace(/\s*\(.*\)/, '')].forEach(nm => { if (nm && n.nodeValue.includes(nm)) n.nodeValue = n.nodeValue.split(nm).join('day trip to ' + mxCity(x.lat, x.lon)) }) });
+  return '<!DOCTYPE html>' + doc.documentElement.outerHTML }
+window.mxImm = mxImm;
+
+/* One-tap PDF: builds a real .pdf file. Android/tablets/laptops: saved to Downloads. iPhone: opens Share → Save to Files */
+function mxLoadH2P() { return new Promise((res, rej) => { if (window.html2pdf) return res(); const s = document.createElement('script'); s.src = '/vendor/html2pdf.bundle.min.js'; s.onload = res; s.onerror = () => rej(); document.head.appendChild(s) }) }
+async function mxPdf() { const f = $('mxIVf'), b = $('mxIVpdf'); if (!f?.contentDocument?.body) return toast('Itinerary is still loading');
+  const name = (window.MXIMM ? 'Immigration-itinerary' : 'Itinerary') + '-' + ((trip()?.name || 'trip').replace(/[^\w]+/g, '-')) + '.pdf';
+  b.disabled = true; b.textContent = '⏳ Making PDF…';
+  try { const d = f.contentDocument, fw = f.contentWindow; if (!fw.html2pdf) await new Promise((res, rej) => { const sc = d.createElement('script'); sc.src = location.origin + '/vendor/html2pdf.bundle.min.js'; sc.onload = res; sc.onerror = rej; d.head.appendChild(sc) }); st = d.createElement('style'); st.textContent = '.bar,button{display:none!important}html,body{width:760px!important;max-width:760px!important;margin:0 auto!important;overflow:visible!important}*{box-sizing:border-box}.day,.trv{max-width:100%!important}.day li,.st,.trv p{break-inside:avoid;page-break-inside:avoid}'; d.head.appendChild(st);
+    const opt = fw.JSON.parse(JSON.stringify({ margin: [8, 8, 10, 8], image: { type: 'jpeg', quality: .92 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 760, width: 760 }, jsPDF: { unit: 'mm', format: 'a4' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['li', '.st', '.dh'] } }));
+    const blob = await fw.html2pdf().set(opt).from(d.body).outputPdf('blob');
+    st.remove(); const file = new File([blob], name, { type: 'application/pdf' });
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: name }) } catch (e) { } }
+    else { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); toast('PDF saved to Downloads') } }
+  catch (e) { console.warn('mxPdf', e); toast('Could not make the PDF offline. Using the print screen instead.'); mxItinPrint() }
+  b.disabled = false; b.textContent = '📥 PDF' }
+window.mxPdf = mxPdf;
