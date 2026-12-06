@@ -18,8 +18,8 @@ window.mxBasics = mxBasics;
 
 /* 2) One itinerary button */
 function mxItin() { twSheet(`<h2>📄 Itinerary</h2><p class="muted">Same itinerary, two ways to see it.</p>
-  <button class="act" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();r5ItinOpen()">🌸 View on screen</button>
-  <button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();r5ItinOpen(1)">🖨️ Save as PDF or print</button>`) }
+  <button class="act" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView()">🌸 View on screen</button>
+  <button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView(1)">🖨️ Save as PDF or print</button>`) }
 window.mxItin = mxItin;
 function mxItinMerge() { const r = $('route'); if (!r) return; const pdf = r.querySelector('[onclick="openPdf()"]'), it = $('r5itin');
   if (pdf) pdf.style.display = 'none'; if (it) it.style.display = 'none';
@@ -101,3 +101,18 @@ body.dark .mxCard,body.dark .mxNight,body.dark #mxChips button{background:#1f3a4
   const ib = window.r5ItinBtn; if (ib) window.r5ItinBtn = function () { const o = ib.apply(this, arguments); mxItinMerge(); return o };
   const im = window.initMap; if (im) window.initMap = function () { const o = im.apply(this, arguments); try { mxLayers() } catch (e) { } return o };
   setInterval(() => { mxChips(); mxItinMerge(); try { mxLayers() } catch (e) { } }, 1200) })();
+
+/* Itinerary inside the app (works in the installed iPhone app): full-screen view with Back, and Save as PDF via the print sheet */
+async function mxItinView(print) { document.getElementById('mxIV')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="mxIV" role="dialog" aria-label="Itinerary"><div class="mxIVbar"><button class="act" onclick="mxItinClose()">‹ Back</button><b>Itinerary</b><button class="act" id="mxIVpdf" onclick="mxItinPrint()">🖨️ Save as PDF</button></div><iframe id="mxIVf" title="Itinerary"></iframe><p id="mxIVwait">Akari is writing your itinerary… 🌸</p></div>`);
+  document.body.style.overflow = 'hidden'; history.pushState({ mxIV: 1 }, '');
+  try { const h = await r5ItinHtml(), f = $('mxIVf'); f.srcdoc = h.replace('</head>', '<style>body>.bar,.bar:has(button[onclick="print()"]){display:none!important}</style></head>'); f.onload = () => { $('mxIVwait')?.remove(); if (print === 1) setTimeout(mxItinPrint, 400) } }
+  catch (e) { $('mxIVwait').textContent = 'Could not build the itinerary. Check your connection and try again.' } }
+function mxItinPrint() { const f = $('mxIVf'); try { f.contentWindow.focus(); f.contentWindow.print() } catch (e) { toast('Use your browser’s Share → Print to save it as a PDF') } }
+function mxItinClose() { const o = $('mxIV'); if (!o) return; o.remove(); document.body.style.overflow = ''; if (history.state?.mxIV) history.back() }
+addEventListener('popstate', () => { const o = $('mxIV'); if (o) { o.remove(); document.body.style.overflow = '' } });
+window.mxItinPrint = mxItinPrint; window.mxItinClose = mxItinClose;
+window.r5ItinOpen = mxItinView; window.openPdf = () => mxItinView(1);
+(function () { const st = document.createElement('style'); st.textContent = `#mxIV{position:fixed;inset:0;z-index:9999;background:#F7F2E8;display:flex;flex-direction:column}
+.mxIVbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB}.mxIVbar b{font:700 17px 'Kaisei Decol',serif;color:#28546B}
+#mxIVf{flex:1;width:100%;border:0;background:#fff}#mxIVwait{position:absolute;top:45%;width:100%;text-align:center;font:16px Quicksand,sans-serif}`; document.head.appendChild(st) })();

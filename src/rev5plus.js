@@ -7,8 +7,9 @@ const r5e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 /* ---------- 1) Itinerary page ---------- */
 async function r5ItinHtml() { const t = trip() || {}; const days = [];
-  for (let d = 0; d < DAYS.length; d++) { const r = D.routes[d] || []; let S = null; try { S = r.length ? await buildSched(d) : null } catch (e) { }
-    days.push({ d, label: DAYS[d], r, S, note: (D.notes || {})[d] || '' }) }
+  const TO = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+  const all = await Promise.all(DAYS.map((_, d) => { const r = D.routes[d] || []; return r.length ? TO(buildSched(d).catch(() => null), 8000) : null }));
+  DAYS.forEach((lab, d) => days.push({ d, label: lab, r: D.routes[d] || [], S: all[d], note: (D.notes || {})[d] || '' }));
   const A = p => `${R5ORIG}/art/${p}`; const poses = ['wave', 'map_stand', 'cheer_jump', 'happy_stand_a', 'celebrate'];
   const stamp = (lbl, i) => { const m = String(lbl).match(/(\w+),?\s+(\w+)\s+(\d+)/); return `<div class="st" style="--r:${(i % 3 - 1) * 5}deg"><small>DAY ${i + 1}</small><b>${m ? m[3] : i + 1}</b><small>${m ? m[2].toUpperCase() : ''}</small></div>` };
   const leg = L => !L ? '' : `<div class="leg">${L.mode === 'walk' ? '🚶 walk ' + L.walk + ' min' : '🚇 ~' + L.transit + ' min by transit'}${L.km ? ' · ' + (+L.km).toFixed(1) + ' km' : ''}</div>`;
@@ -56,7 +57,7 @@ function r5TravelerBlock(t) { const b = t.base || {}, ppl = String(t.people || '
    <div><h3>🏨 Accommodation</h3><p><b>${r5e(b.name || '')}</b><br>${r5e(b.addrEn || b.addr || '')}${b.addr && b.addrEn && b.addr !== b.addrEn ? '<br>' + r5e(b.addr) : ''}<br>Check-in ${r5e(t.start || '')} · check-out ${r5e(t.end || '')} · ${t.start && t.end ? Math.round((new Date(t.end) - new Date(t.start)) / 864e5) + ' nights' : ''}<br>Booking ref: ${f('hRef', 'e.g. 1234567890', /plainstay/i.test(b.name || '') ? 'Booking.com 5322400507' : '')} · Phone: ${f('hTel', 'Hotel phone', /plainstay/i.test(b.name || '') ? '+886 968 672 961' : '')}</p></div>
    ${Object.values(D.twNight || {}).length ? `<div class="oth"><h3>🛏 Other accommodation</h3><p class="othL">${Object.values(D.twNight).map(n => `<span><b>${r5e(n.name)}</b>${n.addr ? '<br>' + r5e(n.addr) : ''}${n.in ? `<br>Check-in ${r5e(n.in)} · check-out ${r5e(n.out)}` : ''}${n.ref ? `<br>Booking ref: ${r5e(n.ref)}${n.tel ? ' · ' + r5e(n.tel) : ''}` : ''}</span>`).join('')}</p></div>` : ''}<div><h3>📞 Contacts</h3><p>In ${r5e((() => { const c = b.country || t.cc || b.cc || ''; try { return c.length === 2 ? new Intl.DisplayNames(['en'], { type: 'region' }).of(c.toUpperCase()) : c } catch (e) { return c } })() || 'destination')}: ${f('tel', 'Your phone / roaming number')}<br>Emergency contact (PH): ${f('em', 'Name · relationship · number')}</p></div></div></section>
   <script>document.querySelectorAll('.fx').forEach(e=>e.addEventListener('input',()=>{let K={};try{K=JSON.parse(localStorage.getItem('ak_itin_ids')||'{}')}catch(x){}K[e.dataset.k]=e.textContent.trim();try{localStorage.setItem('ak_itin_ids',JSON.stringify(K))}catch(x){}}))<\/script>` }
-async function r5ItinOpen(print) { const w = open('', '_blank'); if (!w) return toast('Allow pop-ups to open the itinerary'); w.document.write('<p style="font:16px sans-serif;padding:20px">Akari is writing your itinerary… 🌸</p>');
+async function r5ItinOpen(print) { if (typeof mxItinView === 'function') return mxItinView(print); const w = open('', '_blank'); if (!w) return toast('Allow pop-ups to open the itinerary'); w.document.write('<p style="font:16px sans-serif;padding:20px">Akari is writing your itinerary… 🌸</p>');
   try { const h = await r5ItinHtml(); w.document.open(); w.document.write(print === 1 ? h.replace('</body>', '<script>addEventListener("load",()=>setTimeout(()=>print(),700))<\/script></body>') : h); w.document.close() } catch (e) { w.document.body.textContent = 'Could not build the itinerary.' } }
 window.r5ItinOpen = r5ItinOpen;
 /* one design everywhere: the PDF button prints the same themed itinerary */
