@@ -119,11 +119,14 @@ window.r5ItinOpen = mxItinView; window.openPdf = () => mxItinView(1);
 #mxIVf{flex:1;width:100%;border:0;background:#fff}#mxIVwait{position:absolute;top:45%;width:100%;text-align:center;font:16px Quicksand,sans-serif}`; document.head.appendChild(st) })();
 
 /* Immigration copy: PlainStay as the accommodation, other hotels removed, overnight stops read as day trips */
-function mxImm(h) { if (typeof H_PLAIN === 'undefined') return h; const O = [H_MICASA, H_LOOK, H_WATER, H_PAPA], doc = new DOMParser().parseFromString(h, 'text/html');
+function mxImm(h) { if (typeof H_PLAIN === 'undefined') return h; const doc = new DOMParser().parseFromString(h, 'text/html');
   doc.querySelectorAll('.oth').forEach(e => e.remove());
-  const names = O.flatMap(x => [x.name, x.name.replace(/\s*\(.*\)/, ''), x.ref].filter(Boolean));
-  doc.querySelectorAll('li, .st').forEach(e => { if (names.some(n => e.textContent.includes(n))) e.remove() });
-  const w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) O.forEach(x => { [x.name, x.name.replace(/\s*\(.*\)/, '')].forEach(nm => { if (nm && n.nodeValue.includes(nm)) n.nodeValue = n.nodeValue.split(nm).join('day trip to ' + mxCity(x.lat, x.lon)) }) });
+  const refs = [H_MICASA, H_LOOK, H_WATER, H_PAPA].map(x => String(x.ref || '').replace(/^[A-Za-z.]+\s+/, '')).filter(x => x.length > 4);
+  const A = [[/(Hotel\s+)?Pa[Pp]a\s+Whale(\s*\(Kunming\))?(\s*Hotel)?/g, 'Ximending'], [/Micasa(\s+Hotel)?(\s*\(Taichung\))?/g, 'Taichung'], [/Chiayi\s+Look(\s+Hotel)?/g, 'Chiayi'], [/Water\s+House(\s*\(Beitou\))?/g, 'Beitou']];
+  const w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { let v = n.nodeValue, o = v;
+    A.forEach(([re, c]) => { v = v.replace(re, c) }); refs.forEach(r => { v = v.split(r).join('') });
+    v = v.replace(/\b(Taichung|Chiayi|Beitou|Ximending)\s*\((check-in|check-out)\)/g, '$1 (rest stop)').replace(/Breakfast at (Taichung|Chiayi|Beitou|Ximending)/g, 'Breakfast in $1').replace(/Pick up bags at (Ximending)/g, 'Pick up bags in $1').replace(/PlainStay Hostel \(check-out\)/g, 'Leave PlainStay Hostel').replace(/ with luggage/g, '');
+    if (v !== o) n.nodeValue = v }
   return '<!DOCTYPE html>' + doc.documentElement.outerHTML }
 window.mxImm = mxImm;
 
@@ -132,7 +135,7 @@ function mxLoadH2P() { return new Promise((res, rej) => { if (window.html2pdf) r
 async function mxPdf() { const f = $('mxIVf'), b = $('mxIVpdf'); if (!f?.contentDocument?.body) return toast('Itinerary is still loading');
   const name = (window.MXIMM ? 'Immigration-itinerary' : 'Itinerary') + '-' + ((trip()?.name || 'trip').replace(/[^\w]+/g, '-')) + '.pdf';
   b.disabled = true; b.textContent = '⏳ Making PDF…';
-  try { const d = f.contentDocument, fw = f.contentWindow; if (!fw.html2pdf) await new Promise((res, rej) => { const sc = d.createElement('script'); sc.src = location.origin + '/vendor/html2pdf.bundle.min.js'; sc.onload = res; sc.onerror = rej; d.head.appendChild(sc) }); st = d.createElement('style'); st.textContent = '.bar,button{display:none!important}html,body{width:760px!important;max-width:760px!important;margin:0 auto!important;overflow:visible!important}*{box-sizing:border-box}.day,.trv{max-width:100%!important}.day li,.st,.trv p{break-inside:avoid;page-break-inside:avoid}'; d.head.appendChild(st);
+  try { const d = f.contentDocument, fw = f.contentWindow; if (!fw.html2pdf) await new Promise((res, rej) => { const sc = d.createElement('script'); sc.src = location.origin + '/vendor/html2pdf.bundle.min.js'; sc.onload = res; sc.onerror = rej; d.head.appendChild(sc) }); st = d.createElement('style'); st.textContent = '.bar,button,.hint{display:none!important}.fx:empty::before,.fx:empty::after{content:""!important}html,body{width:760px!important;max-width:760px!important;margin:0 auto!important;overflow:visible!important}*{box-sizing:border-box}.day,.trv{max-width:100%!important}.day li,.st,.trv p{break-inside:avoid;page-break-inside:avoid}'; d.head.appendChild(st);
     const opt = fw.JSON.parse(JSON.stringify({ margin: [8, 8, 10, 8], image: { type: 'jpeg', quality: .92 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 760, width: 760 }, jsPDF: { unit: 'mm', format: 'a4' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['li', '.st', '.dh'] } }));
     const blob = await fw.html2pdf().set(opt).from(d.body).outputPdf('blob');
     st.remove(); const file = new File([blob], name, { type: 'application/pdf' });
@@ -142,3 +145,7 @@ async function mxPdf() { const f = $('mxIVf'), b = $('mxIVpdf'); if (!f?.content
   catch (e) { console.warn('mxPdf', e); toast('Could not make the PDF offline. Using the print screen instead.'); mxItinPrint() }
   b.disabled = false; b.textContent = '📥 PDF' }
 window.mxPdf = mxPdf;
+
+/* Plan opens on today's day during the trip (once per session) */
+(function () { let done = 0; const gt = window.goTab; if (!gt) return; window.goTab = function (t) { const o = gt.apply(this, arguments);
+  if (t === 'plan' && !done) { done = 1; try { const i = typeof tripDayIdx === 'function' ? tripDayIdx() : -1; if (i > 0 && i < DAYS.length && curDay === 0) { curDay = i; renderPlan() } } catch (e) { } } return o } })();
