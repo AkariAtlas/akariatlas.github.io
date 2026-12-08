@@ -137,12 +137,14 @@ async function mxPdf() { const f = $('mxIVf'), b = $('mxIVpdf'); if (!f?.content
   if (!matchMedia('(pointer: coarse)').matches) { toast('Choose "Save as PDF" as the printer, then Save'); return mxItinPrint() }
   const name = (window.MXIMM ? 'Immigration-itinerary' : 'Itinerary') + '-' + ((trip()?.name || 'trip').replace(/[^\w]+/g, '-')) + '.pdf';
   b.disabled = true; b.textContent = '⏳ Making PDF…';
-  try { const d = f.contentDocument, fw = f.contentWindow; if (!fw.html2pdf) await new Promise((res, rej) => { const sc = d.createElement('script'); sc.src = location.origin + '/vendor/html2pdf.bundle.min.js'; sc.onload = res; sc.onerror = rej; d.head.appendChild(sc) }); st = d.createElement('style'); st.textContent = '.bar,button,.hint{display:none!important}.fx:empty::before,.fx:empty::after{content:""!important}html,body{width:760px!important;max-width:760px!important;margin:0 auto!important;overflow:visible!important}*{box-sizing:border-box}.day,.trv{max-width:100%!important}.day li,.st,.trv p{break-inside:avoid;page-break-inside:avoid}'; d.head.appendChild(st);
-    const sy = fw.scrollY; fw.scrollTo(0, 0); const H2 = fw.JSON.parse(JSON.stringify({ scale: 2, useCORS: true, backgroundColor: '#F7F2E8', windowWidth: 760, scrollX: 0, scrollY: 0 }));
+  try { const d = f.contentDocument, fw = f.contentWindow; if (!fw.html2pdf) await new Promise((res, rej) => { const sc = d.createElement('script'); sc.src = location.origin + '/vendor/html2pdf.bundle.min.js'; sc.onload = res; sc.onerror = rej; d.head.appendChild(sc) }); st = d.createElement('style'); st.textContent = '.bar,button,.hint{display:none!important}.fx:empty::before,.fx:empty::after{content:""!important}html,body{width:800px!important;max-width:800px!important;padding:0 8px!important;margin:0 auto!important;overflow:visible!important}*{box-sizing:border-box}.day,.trv{max-width:100%!important}.day li,.st,.trv p{break-inside:avoid;page-break-inside:avoid}'; d.head.appendChild(st);
+    const sy = fw.scrollY; fw.scrollTo(0, 0); const H2 = fw.JSON.parse(JSON.stringify({ scale: 2, useCORS: true, backgroundColor: '#F7F2E8', windowWidth: 816, scrollX: 0, scrollY: 0 }));
     const snap = el => fw.html2pdf().set(fw.JSON.parse(JSON.stringify({ margin: 0, html2canvas: H2 }))).from(el).toCanvas().get('canvas');
-    const blocks = [...d.querySelectorAll('body > header, main > section.trv, main > section.day, main > footer')];
-    const pdf0 = await fw.html2pdf().set(fw.JSON.parse(JSON.stringify({ margin: 0, jsPDF: { unit: 'mm', format: 'a4' } }))).from(d.createElement('div')).toPdf().get('pdf');
-    const PW = 210, PH = 297, M = 8, W = PW - 2 * M, TOP = 10, BOT = PH - 10, GAP = 5; let y = TOP;
+    d.body.classList.add('cmp'); const mn = d.querySelector('main'), dys = [...d.querySelectorAll('main > section.day')];
+    for (let i = 0; i < dys.length; i += 2) { const row = d.createElement('div'); row.className = 'r2'; row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;grid-column:1/-1'; dys[i].before(row); row.appendChild(dys[i]); if (dys[i + 1]) row.appendChild(dys[i + 1]) }
+    const blocks = [...d.querySelectorAll('body > header, main > section.trv, main > .r2, main > footer')];
+    const pdf0 = await fw.html2pdf().set(fw.JSON.parse(JSON.stringify({ margin: 0, jsPDF: { unit: 'mm', format: 'letter' } }))).from(d.createElement('div')).toPdf().get('pdf');
+    const PW = 215.9, PH = 279.4, M = 9, W = PW - 2 * M, TOP = 10, BOT = PH - 10, GAP = 5; let y = TOP;
     const pdf = pdf0, bg = () => { pdf.setFillColor(247, 242, 232); pdf.rect(0, 0, PW, PH, 'F') }; bg();
     const blank = c => { try { const x = c.getContext('2d'), D0 = x.getImageData(0, 0, c.width, Math.min(c.height, 600)).data; for (let i = 0; i < D0.length; i += 4 * 97) if (Math.abs(D0[i] - 247) + Math.abs(D0[i + 1] - 242) + Math.abs(D0[i + 2] - 232) > 40) return false; return true } catch (e) { return false } };
     const snap2 = async el => { let c = await snap(el); if (c && c.width && !blank(c)) return c; const box = d.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:760px;z-index:99999;background:#F7F2E8'; box.appendChild(el.cloneNode(true)); d.body.appendChild(box); fw.scrollTo(0, 0); try { c = await snap(box) } finally { box.remove() } return c };
@@ -154,6 +156,7 @@ async function mxPdf() { const f = $('mxIVf'), b = $('mxIVpdf'); if (!f?.content
       else { /* taller than a page: slice it */ const pxPerMm = c.width / W; let off = 0; if (y > TOP) { pdf.addPage(); bg(); y = TOP }
         while (off < c.height) { const sh = Math.min(c.height - off, Math.floor((BOT - y) * pxPerMm)), pc = d.createElement('canvas'); pc.width = c.width; pc.height = sh; pc.getContext('2d').drawImage(c, 0, off, c.width, sh, 0, 0, c.width, sh);
           pdf.addImage(pc.toDataURL('image/jpeg', .9), 'JPEG', M, y, W, sh / pxPerMm); off += sh; y += sh / pxPerMm + GAP; if (off < c.height) { pdf.addPage(); bg(); y = TOP } } } }
+    d.querySelectorAll('main > .r2').forEach(r => { while (r.firstChild) r.before(r.firstChild); r.remove() }); d.body.classList.remove('cmp');
     if (blanks >= blocks.length - 1) throw new Error('blank render'); const blob = pdf.output('blob'); fw.scrollTo(0, sy);
     st.remove(); const file = new File([blob], name, { type: 'application/pdf' });
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

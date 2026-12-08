@@ -6,6 +6,22 @@ const R5ORIG = location.origin;
 const r5e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- 1) Itinerary page ---------- */
+
+/* Compact print layout: US Letter, two columns of days, at least 4 days a page */
+const R5CMP_RULES = `
+header{height:auto!important;min-height:0!important;background:none!important;padding:0 0 4px!important;margin:0!important;border-bottom:2px solid #28546B}
+header img,header .ak,.day img,.day .ak,.day::before,.day::after,.day .st,.day ol::before,.day ol:before,.leg,.sub a,.bar,footer img,.hint{display:none!important}.day ol{position:static!important}
+header h1{font-size:17pt!important;margin:0!important;color:#28546B!important;text-shadow:none!important}header p,header span{font-size:8.5pt!important;color:#28546B!important}
+body{background:#fff!important;font-size:8.5pt!important;line-height:1.25!important}main{max-width:none!important;padding:0!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:3mm 4mm;align-items:start}
+main>.trv,main>footer,main>.bar,main>script{grid-column:1/-1}
+.trv{padding:2.5mm 3.5mm!important;margin:2mm 0 0!important;border-width:1px!important;border-radius:3mm!important;font-size:8pt!important}.trv h2{font-size:10pt!important;margin:0!important}.trv .g{grid-template-columns:repeat(3,1fr)!important;gap:1.5mm 4mm!important;margin-top:1mm!important}.trv .g>div{break-inside:avoid}.trv b,.trv h3,.trv h4{font-size:8pt!important}
+.day{padding:2mm 3mm 2mm 3mm!important;margin:0!important;min-height:0!important;border:1px solid #d9cdb6!important;border-radius:2.5mm!important;box-shadow:none!important;background:#fffdf8!important;break-inside:avoid;page-break-inside:avoid}
+.dh{display:flex;align-items:baseline;gap:2mm;margin:0 0 1mm!important;padding:0!important;border-bottom:1px solid #eadfca}.dh h2{font-size:10pt!important;margin:0!important;color:#c0573e!important}.dh span{font-size:7.5pt!important}
+.day ol{margin:0!important;padding:0!important}.day li{display:grid!important;grid-template-columns:9mm 1fr;gap:1.5mm;padding:.5mm 0!important;margin:0!important;min-height:0!important;break-inside:avoid}.day li .dot{display:none!important}
+.day li .tm{font-weight:700;font-size:8pt!important;color:#28546B;position:static!important;width:auto!important}.day li b{font-size:8.5pt!important}.day li .c{display:block;font-size:7.5pt!important;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day li .sub{font-size:7pt!important;color:#777;margin:0!important}
+footer{font-size:7pt!important;margin-top:2mm!important;text-align:center}`;
+const R5CMP = `@page{size:letter;margin:9mm}@media print{${R5CMP_RULES}}` + R5CMP_RULES.replace(/(^|})\s*([^{}@]+){/g, (m, a, sel) => a + sel.split(',').map(x => 'body.cmp ' + x.trim()).join(',') + '{');
+
 async function r5ItinHtml() { const t = trip() || {}; const days = [];
   const TO = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
   const all = await Promise.all(DAYS.map((_, d) => { const r = D.routes[d] || []; return r.length ? TO(buildSched(d).catch(() => null), 20000) : null }));
@@ -37,7 +53,7 @@ async function r5ItinHtml() { const t = trip() || {}; const days = [];
   @media (max-width:560px){header{padding-right:120px}header h1{font-size:26px}header img{height:110px;right:8px}.day{padding-left:18px;padding-top:92px}.ak{display:none}}`;
   const stay = t.base?.name ? `Staying at ${r5e(t.base.name)}` : '';
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${r5e(t.name || 'My trip')} · Akari Atlas itinerary</title>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet"><style>${css}</style></head><body>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet"><style>${css}</style><style>${R5CMP}</style></head><body>
   <header><div><h1>${r5e(t.name || 'My trip')}</h1><p>${r5e(t.start || '')} → ${r5e(t.end || '')}${stay ? ' · ' + stay : ''}</p></div><img src="${A('master/akari_hd/poses/akari_map_stand.png')}" alt=""></header>
   <main><div class="bar"><button onclick="print()">⬇️ Save as PDF</button><button onclick="(()=>{const b=new Blob(['<!DOCTYPE html>'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/[^\\w.-]+/g,'_')+'.html';a.click()})()">💾 Download page</button></div>${r5TravelerBlock(t)}${body}
   <footer>Made with Akari Atlas · times and fares are estimates — check before you go 🌸</footer></main></body></html>` }
