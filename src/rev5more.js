@@ -133,6 +133,8 @@ window.mxImm = mxImm;
 /* One-tap PDF: builds a real .pdf file. Android/tablets/laptops: saved to Downloads. iPhone: opens Share → Save to Files */
 function mxLoadH2P() { return new Promise((res, rej) => { if (window.html2pdf) return res(); const s = document.createElement('script'); s.src = '/vendor/html2pdf.bundle.min.js'; s.onload = res; s.onerror = () => rej(); document.head.appendChild(s) }) }
 async function mxPdf() { const f = $('mxIVf'), b = $('mxIVpdf'); if (!f?.contentDocument?.body) return toast('Itinerary is still loading');
+  /* Computers: the browser's own Save as PDF is the most reliable (no canvas), and the print layout keeps each day on one page */
+  if (!matchMedia('(pointer: coarse)').matches) { toast('Choose "Save as PDF" as the printer, then Save'); return mxItinPrint() }
   const name = (window.MXIMM ? 'Immigration-itinerary' : 'Itinerary') + '-' + ((trip()?.name || 'trip').replace(/[^\w]+/g, '-')) + '.pdf';
   b.disabled = true; b.textContent = '⏳ Making PDF…';
   try { const d = f.contentDocument, fw = f.contentWindow; if (!fw.html2pdf) await new Promise((res, rej) => { const sc = d.createElement('script'); sc.src = location.origin + '/vendor/html2pdf.bundle.min.js'; sc.onload = res; sc.onerror = rej; d.head.appendChild(sc) }); st = d.createElement('style'); st.textContent = '.bar,button,.hint{display:none!important}.fx:empty::before,.fx:empty::after{content:""!important}html,body{width:760px!important;max-width:760px!important;margin:0 auto!important;overflow:visible!important}*{box-sizing:border-box}.day,.trv{max-width:100%!important}.day li,.st,.trv p{break-inside:avoid;page-break-inside:avoid}'; d.head.appendChild(st);
