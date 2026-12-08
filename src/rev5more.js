@@ -142,14 +142,17 @@ async function mxPdf() { const f = $('mxIVf'), b = $('mxIVpdf'); if (!f?.content
     const pdf0 = await fw.html2pdf().set(fw.JSON.parse(JSON.stringify({ margin: 0, jsPDF: { unit: 'mm', format: 'a4' } }))).from(d.createElement('div')).toPdf().get('pdf');
     const PW = 210, PH = 297, M = 8, W = PW - 2 * M, TOP = 10, BOT = PH - 10, GAP = 5; let y = TOP;
     const pdf = pdf0, bg = () => { pdf.setFillColor(247, 242, 232); pdf.rect(0, 0, PW, PH, 'F') }; bg();
-    for (const el of blocks) { let c = await snap(el); if (!c || !c.width) continue; { const x = c.getContext('2d'), W0 = c.width, D0 = x.getImageData(0, 0, W0, c.height).data, bgc = [247, 242, 232]; let last = 0;
+    const blank = c => { try { const x = c.getContext('2d'), D0 = x.getImageData(0, 0, c.width, Math.min(c.height, 600)).data; for (let i = 0; i < D0.length; i += 4 * 97) if (Math.abs(D0[i] - 247) + Math.abs(D0[i + 1] - 242) + Math.abs(D0[i + 2] - 232) > 40) return false; return true } catch (e) { return false } };
+    const snap2 = async el => { let c = await snap(el); if (c && c.width && !blank(c)) return c; const box = d.createElement('div'); box.style.cssText = 'position:absolute;left:0;top:0;width:760px;z-index:99999;background:#F7F2E8'; box.appendChild(el.cloneNode(true)); d.body.appendChild(box); fw.scrollTo(0, 0); try { c = await snap(box) } finally { box.remove() } return c };
+    let blanks = 0;
+    for (const el of blocks) { let c = await snap2(el); if (!c || !c.width) continue; if (blank(c)) blanks++; { const x = c.getContext('2d'), W0 = c.width, D0 = x.getImageData(0, 0, W0, c.height).data, bgc = [247, 242, 232]; let last = 0;
         for (let yy = c.height - 1; yy > 0; yy -= 2) { let hit = 0; for (let xx = 0; xx < W0; xx += 6) { const i = (yy * W0 + xx) * 4; if (Math.abs(D0[i] - bgc[0]) + Math.abs(D0[i + 1] - bgc[1]) + Math.abs(D0[i + 2] - bgc[2]) > 24) { hit = 1; break } } if (hit) { last = yy + 4; break } }
         if (last > 10 && last < c.height) { const k = d.createElement('canvas'); k.width = W0; k.height = last; k.getContext('2d').drawImage(c, 0, 0); c = k } } const h = c.height * W / c.width;
       if (h <= BOT - TOP) { if (y + h > BOT && y > TOP) { pdf.addPage(); bg(); y = TOP } pdf.addImage(c.toDataURL('image/jpeg', .9), 'JPEG', M, y, W, h); y += h + GAP }
       else { /* taller than a page: slice it */ const pxPerMm = c.width / W; let off = 0; if (y > TOP) { pdf.addPage(); bg(); y = TOP }
         while (off < c.height) { const sh = Math.min(c.height - off, Math.floor((BOT - y) * pxPerMm)), pc = d.createElement('canvas'); pc.width = c.width; pc.height = sh; pc.getContext('2d').drawImage(c, 0, off, c.width, sh, 0, 0, c.width, sh);
           pdf.addImage(pc.toDataURL('image/jpeg', .9), 'JPEG', M, y, W, sh / pxPerMm); off += sh; y += sh / pxPerMm + GAP; if (off < c.height) { pdf.addPage(); bg(); y = TOP } } } }
-    const blob = pdf.output('blob'); fw.scrollTo(0, sy);
+    if (blanks >= blocks.length - 1) throw new Error('blank render'); const blob = pdf.output('blob'); fw.scrollTo(0, sy);
     st.remove(); const file = new File([blob], name, { type: 'application/pdf' });
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (ios && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: name }) } catch (e) { } }
