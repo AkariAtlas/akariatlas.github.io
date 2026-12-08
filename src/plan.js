@@ -18,9 +18,16 @@ async function gmSync() { if (!GMS.tok || Date.now() > GMS.exp) return;
   try { const me = await G('profile'); if (me.emailAddress) localStorage.setItem('tw_gm_hint', me.emailAddress) } catch (e) { }
   const q = encodeURIComponent('(flight OR itinerary OR e-ticket OR "booking confirmed" OR reservation OR "your booking" OR from:trip.com OR from:booking.com OR from:agoda.com OR from:airbnb.com) newer_than:13m -category:promotions');
   const list = await G(`messages?q=${q}&maxResults=60`); const today = new Date(); today.setHours(0, 0, 0, 0); const fl = [], ho = [];
-  for (const m of list.messages || []) { const msg = await G(`messages/${m.id}?format=full`); const subj = (msg.payload.headers.find(h => h.name === 'Subject') || {}).value || ''; const t = msgText(msg.payload);
-    parseFlights(t).forEach(f => { if (f.date >= today && !fl.some(x => x.no === f.no && +x.date === +f.date)) fl.push(f) }); const h = parseHotel(t, subj); if (h && h.start && (h.end || h.start) >= today) ho.push(h) }
+  const ms = list.messages || [], st = () => document.getElementById('r5gmSt'); let n = 0;
+  for (let i = 0; i < ms.length; i += 8) { const got = await Promise.all(ms.slice(i, i + 8).map(m => G(`messages/${m.id}?format=full`).catch(() => null)));
+    for (const msg of got) { n++; if (!msg || !msg.payload) continue; try { const subj = (msg.payload.headers.find(h => h.name === 'Subject') || {}).value || ''; const t = msgText(msg.payload);
+      parseFlights(t).forEach(f => { if (f.date >= today && !fl.some(x => x.no === f.no && +x.date === +f.date)) fl.push(f) }); const h = parseHotel(t, subj); if (h && h.start && (h.end || h.start) >= today) ho.push(h) } catch (e) { } }
+    if (st()) st().textContent = `Reading booking emails… ${n} of ${ms.length}` }
   fl.sort((a, b) => a.date - b.date); localStorage.setItem('tw_gm_last', Date.now());
+  { const T0 = trip(), empty = !T0 || !T0.start || !Object.values(D.routes || {}).some(r => r && r.length);
+    const tw = fl.some(f => /^BR\s?26[12]$/i.test(f.no) && iso(f.date) >= '2026-12-12' && iso(f.date) <= '2026-12-19') || ho.some(h => /plainstay|papa whale|micasa|chiayi look|water house/i.test(h.name || ''));
+    if (empty && tw && typeof twApply === 'function') { D.trip = Object.assign({}, D.trip || {}, { name: 'Taiwan Trip', start: '2026-12-12', end: '2026-12-19', country: 'TW', cc: 'tw', cur: 'TWD', home: 'PHP', base: { name: 'PlainStay Hostel', lat: 25.0508, lon: 121.5146 } }); try { twApply() } catch (e) { } save(); toast('Your Taiwan trip is back from Gmail 🌸'); setTimeout(() => location.reload(), 1200) }
+    else if (empty && fl.length) { const a = fl[0], z = fl[fl.length - 1]; D.trip = Object.assign({}, D.trip || {}, { start: iso(a.date), end: iso(z.date) }); save() } }
   const t = trip(); let ch = 0; if (t && t.start && t.end) { const s = new Date(t.start + 'T00:00:00'), e = new Date(t.end + 'T23:59:59'), nr = x => x >= new Date(+s - 2 * 864e5) && x <= new Date(+e + 2 * 864e5);
     const mine = fl.filter(f => nr(f.date)); const fmt = f => `${f.no} · ${f.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${f.time ? ' · ' + f.time : ''}${f.from ? ' · ' + f.from.slice(0, 40) : ''}`;
     if (mine[0] && t.out !== fmt(mine[0])) { t.out = fmt(mine[0]); ch++ } if (mine.length > 1 && t.back !== fmt(mine[mine.length - 1])) { t.back = fmt(mine[mine.length - 1]); ch++ } }
