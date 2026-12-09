@@ -200,10 +200,13 @@ function mxTpass() { const t = D.tpass || {}, ppl = (typeof people === 'function
   twSheet(`<h2>🎫 TPASS (1200 pass)</h2><p class="muted">Keelung · Taipei · New Taipei · Taoyuan. Unlimited rides for <b>one person</b> for 30 days from the day it was first used.</p>
    <div class="mxCard"><span>✅</span><div><b>Covered</b><p>Taipei & New Taipei MRT, the Airport MRT (incl. express to/from Taoyuan Airport), city buses, TRA trains between Keelung and Xinfu (Taoyuan), the Pingxi Line (Shifen) and Ruifang on the Yilan line, YouBike first 30 min.</p></div></div>
    <div class="mxCard"><span>❌</span><div><b>Not covered</b><p>High Speed Rail (Taichung, Chiayi trips), Maokong Gondola, anything in Taichung, Sun Moon Lake, Chiayi or Alishan. Use your EasyCard balance or buy tickets there.</p></div></div>
-   <label>Valid until (last day)<input type="date" id="mxTpU" value="${esc(t.until || '')}"></label>
+   ${t.from ? `<p><b>Started ${esc(t.from)}</b> → last day <b>${esc(t.until)}</b> (30 days, counting the first day).</p>` : ''}<label>Valid until (last day)<input type="date" id="mxTpU" value="${esc(t.until || '')}"></label>
    <label>How many TPASS cards do you have?<input type="number" id="mxTpN" min="1" max="6" value="${t.n || 1}"></label>
    ${(t.n || 1) < ppl ? `<p class="muted">You're ${ppl} travellers — each person needs their own card. The other person pays with an EasyCard.</p>` : ''}
    <p class="muted" style="font-size:13px">Not sure of the end date? Tap the card on any MRT ticket / add-value machine (or ask at the MRT info desk) — it shows the pass's last day. It's 30 days counted from your friend's first ride, so it may end in mid-December.</p>
-   <button class="act" style="width:100%;margin-top:8px" onclick="D.tpass={until:$('mxTpU').value,n:+$('mxTpN').value||1};save();toast('TPASS saved — Plan shows which rides it covers');closeSheet();try{renderPlan()}catch(e){}">Save</button>
+   <button class="act" style="width:100%;margin-top:8px" onclick="D.tpass=Object.assign({},D.tpass||{},{until:$('mxTpU').value,n:+$('mxTpN').value||1});save();toast('TPASS saved — Plan shows which rides it covers');closeSheet();try{renderPlan()}catch(e){}">Save</button>
    ${t.until ? `<button class="pill" style="width:100%;margin-top:6px" onclick="delete D.tpass;save();closeSheet();try{renderPlan()}catch(e){}">Remove TPASS</button>` : ''}`) }
 window.mxTpass = mxTpass; window.mxTpLeg = mxTpLeg;
+
+/* Nae's borrowed TPASS: started Nov 22, 2026 -> 30 days incl. that day -> last day Dec 21, 2026 (covers the whole trip) */
+setTimeout(() => { try { if (typeof twIsMine === 'function' && twIsMine() && !(D.tpass && D.tpass.from)) { D.tpass = Object.assign({ n: 1 }, D.tpass || {}, { from: '2026-11-22', until: '2026-12-21' }); save() } } catch (e) { } }, 4000);
