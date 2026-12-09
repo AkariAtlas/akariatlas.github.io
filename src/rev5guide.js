@@ -58,11 +58,13 @@ Object.assign(window, { gdOpen, gdRender, gdSay, gdSetDone, GDW });
 function gdStart() { if ($('akOn') || $('akTour') || $('akSplash')?.offsetParent) return setTimeout(gdStart, 1500); if (trip() || $('gdStart') || localStorage.getItem('ak_gd_start') === 'skip') return;
   document.body.insertAdjacentHTML('beforeend', `<div id="gdStart" role="dialog" aria-modal="true" aria-label="Start your trip"><div class="gdS">
    <img src="/art/master/akari_hd/poses/akari_map_stand.png" alt="" width="110"><h2>Let's start your trip</h2><p class="muted">Pick one — you can do the others later.</p>
+   <button class="gdC" style="border:2px solid #28546B" onclick="gdPick('device')"><b>📲 My trip is on another device</b><small>Enter the 4-digit code from Share → My other device on your phone or PC</small></button>
    <button class="gdC" onclick="gdPick('gmail')"><b>📧 Connect Gmail</b><small>Akari finds your flights & hotels from booking emails</small></button>
    <button class="gdC" onclick="gdPick('paste')"><b>📋 Paste a booking</b><small>Copy a confirmation email or text and paste it</small></button>
    <button class="gdC" onclick="gdPick('wizard')"><b>✏️ Plan from scratch</b><small>Type where and when — Akari suggests the rest</small></button>
    <button class="pill" onclick="gdPick('skip')" style="margin-top:6px">Just look around</button></div></div>`) }
 function gdPick(k) { $('gdStart')?.remove(); if (k === 'skip') { localStorage.setItem('ak_gd_start', 'skip'); return }
+  if (k === 'device') { const c = prompt('On your other device open Share → 📲 My other device. Type the 4-digit code shown there:'); if (c && c.trim()) joinFromText(c.trim()); else setTimeout(gdStart, 300); return }
   if (k === 'wizard') openWizard(); else if (k === 'paste') openPasteImport(); else { goTab('docs'); setTimeout(() => { const g = $('r5gm'); g?.scrollIntoView({ block: 'center' }); g?.querySelector('button')?.focus() }, 400) } }
 window.gdPick = gdPick;
 
