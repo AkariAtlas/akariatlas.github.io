@@ -90,7 +90,7 @@ function mxLayers() { if (typeof map === 'undefined' || !map || !window.L || map
 
 /* Entry chips on Today + Help tile */
 function mxChips() { const tl = document.querySelector('#gdNowBox .gdTiles'); if (!tl || $('mxChips')) return;
-  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱150k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button></div>`) }
+  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱150k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button><button onclick="mxTpass()">🎫 TPASS</button></div>`) }
 
 (function () { const st = document.createElement('style'); st.textContent = `
 #sheet{z-index:120!important}#sheet .sheetIn{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}#mxChips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none}#mxChips button{flex:none;border:0;border-radius:999px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB;padding:9px 14px;font:700 14px Quicksand,sans-serif;color:#28546B;cursor:pointer}
@@ -187,3 +187,23 @@ setInterval(() => { const c = $('joinCard'); if (!c || $('mxCloud') || !TRIP.cod
 (function () { const busy = () => !!localStorage.getItem('tw_joinpending') || Date.now() - (+localStorage.getItem('ak_joined') || 0) < 5 * 60e3 || (D && D.manualStops);
   ['autoPlan', 'autoPlanCore'].forEach(n => { const f = window[n]; if (f) window[n] = function (force) { if (busy() && !window.__mxUserSuggest) return Promise.resolve(); return f.apply(this, arguments) } });
   document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && /suggest|re-?plan|build my plan/i.test(b.textContent)) { window.__mxUserSuggest = 1; setTimeout(() => window.__mxUserSuggest = 0, 4000) } }, true) })();
+
+/* TPASS (Keelung–Taipei–New Taipei–Taoyuan 1200 pass): one card per person, 30 days from first use.
+   Covers Taipei/New Taipei MRT, Airport MRT, city buses, TRA Keelung–Xinfu, Pingxi, Shenao and Yilan line Badu–Fulong. Not HSR, not Maokong Gondola, not outside those 4 cities. */
+function mxTpIn(lat, lon) { return lat > 24.55 && lat < 25.32 && lon > 120.95 && lon < 122.05 }
+function mxTpOk(day) { const t = D.tpass; if (!t || !t.until) return false; const d = typeof day === 'number' && trip()?.start ? r5add(trip().start, day) : r5iso(new Date()); return d <= t.until }
+function mxTpLeg(a, b, day, l) { if (!D.tpass?.until || !a || !b || l.mode === 'walk') return ''; const hsr = /HSR|high speed/i.test(b[0] + ' ' + (b[3] || '')), gon = /gondola/i.test(b[0]);
+  if (!mxTpOk(day)) return ` · <span style="color:#b04a33">🎫 TPASS expired by this day</span>`;
+  if (hsr || gon || !mxTpIn(+a[1], +a[2]) || !mxTpIn(+b[1], +b[2])) return ` · <span style="color:#8a6d1a">🎫 not covered by TPASS${hsr ? ' (HSR)' : gon ? ' (gondola)' : ' (outside Taipei area)'}</span>`;
+  return ` · <b style="color:#3d7a4f">🎫 MRT/bus/TRA free with TPASS (${D.tpass.n || 1} card${(D.tpass.n || 1) > 1 ? 's' : ''})</b>` }
+function mxTpass() { const t = D.tpass || {}, ppl = (typeof people === 'function' ? people() : []).length || 2;
+  twSheet(`<h2>🎫 TPASS (1200 pass)</h2><p class="muted">Keelung · Taipei · New Taipei · Taoyuan. Unlimited rides for <b>one person</b> for 30 days from the day it was first used.</p>
+   <div class="mxCard"><span>✅</span><div><b>Covered</b><p>Taipei & New Taipei MRT, the Airport MRT (incl. express to/from Taoyuan Airport), city buses, TRA trains between Keelung and Xinfu (Taoyuan), the Pingxi Line (Shifen) and Ruifang on the Yilan line, YouBike first 30 min.</p></div></div>
+   <div class="mxCard"><span>❌</span><div><b>Not covered</b><p>High Speed Rail (Taichung, Chiayi trips), Maokong Gondola, anything in Taichung, Sun Moon Lake, Chiayi or Alishan. Use your EasyCard balance or buy tickets there.</p></div></div>
+   <label>Valid until (last day)<input type="date" id="mxTpU" value="${esc(t.until || '')}"></label>
+   <label>How many TPASS cards do you have?<input type="number" id="mxTpN" min="1" max="6" value="${t.n || 1}"></label>
+   ${(t.n || 1) < ppl ? `<p class="muted">You're ${ppl} travellers — each person needs their own card. The other person pays with an EasyCard.</p>` : ''}
+   <p class="muted" style="font-size:13px">Not sure of the end date? Tap the card on any MRT ticket / add-value machine (or ask at the MRT info desk) — it shows the pass's last day. It's 30 days counted from your friend's first ride, so it may end in mid-December.</p>
+   <button class="act" style="width:100%;margin-top:8px" onclick="D.tpass={until:$('mxTpU').value,n:+$('mxTpN').value||1};save();toast('TPASS saved — Plan shows which rides it covers');closeSheet();try{renderPlan()}catch(e){}">Save</button>
+   ${t.until ? `<button class="pill" style="width:100%;margin-top:6px" onclick="delete D.tpass;save();closeSheet();try{renderPlan()}catch(e){}">Remove TPASS</button>` : ''}`) }
+window.mxTpass = mxTpass; window.mxTpLeg = mxTpLeg;
