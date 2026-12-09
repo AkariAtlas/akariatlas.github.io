@@ -145,7 +145,7 @@ async function gdNow() { const vt = $('v-today'), t = trip(); if (!vt || !t) ret
   else { const r = D.routes[di] || [], X = i => (D.stopx || {})[di + ':' + i] || {}, lv = get('leave');
     const nxi = r.findIndex((x, i) => itMin(X(i).time) > nm), nx = nxi >= 0 ? r[nxi] : null;
     if (lv && lv.at > nm) { const m = lv.at - nm; lab = `NEXT · IN ${m >= 60 ? Math.floor(m / 60) + ' H ' : ''}${m % 60} MIN`; big = esc(lv.title); sub = esc(lv.body); go = lv.go }
-    else if (nx) { const m = itMin(X(nxi).time) - nm; lab = `NEXT · ${X(nxi).time} · IN ${m >= 60 ? Math.floor(m / 60) + ' H ' : ''}${m % 60} MIN`; big = esc(nx[0]); sub = esc(X(nxi).note || ''); go = [nx[1], nx[2]];
+    else if (nx) { const m = itMin(X(nxi).time) - nm; lab = `NEXT · ${X(nxi).time} · IN ${m >= 60 ? Math.floor(m / 60) + ' H ' : ''}${m % 60} MIN`; big = esc(nx[0]); sub = esc(X(nxi).note || ''); go = [nx[1], nx[2]]; if (D.tpass?.until && typeof mxTpOk === 'function' && mxTpOk(di) && mxTpIn(+nx[1], +nx[2]) && !/HSR|gondola/i.test(nx[0])) sub = (sub ? sub + ' · ' : '') + '🎫 MRT/bus/TRA free with your TPASS';
       const after = r[nxi + 1]; if (after) note = `then ${esc(after[0])}${X(nxi + 1).time ? ' ' + X(nxi + 1).time : ''}` }
     else { const tn = get('tonight'); lab = 'REST OF TODAY'; big = tn ? esc(tn.title) : 'All done for today'; sub = tn ? esc(tn.body) : ''; go = tn?.go }
     tel = get('tonight')?.tel || get('pay')?.tel }
