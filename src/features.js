@@ -126,6 +126,8 @@ async function showTripQR(mode) {
   if ((localStorage.getItem('ak_viewonly') === '1')) return toast('This is a view-only copy — ask the trip owner for an invite');
   mode = mode || window._qrMode || 'edit'; window._qrMode = mode;
   if (!TRIP.code) { toast('Setting up sharing…'); try { if (!document.getElementById('apiUrl')) document.body.insertAdjacentHTML('beforeend', '<input id="apiUrl" type="hidden" value="">'); await createTrip() } catch (e) { } if (!TRIP.code) return toast('Could not create a share code — check your connection') }
+  /* the QR must carry THIS device's current trip: save it to the cloud first so the other device gets exactly what's on screen here */
+  if (mode !== 'view' && mode !== 'app' && TRIP.code && localStorage.getItem('ak_viewonly') !== '1') { try { toast('Saving this trip for your other device…'); D.t = Date.now(); localStorage.setItem('tw_state', JSON.stringify(D)); await api({ action: 'save', code: TRIP.code, key: TRIP.key, json: JSON.stringify(D) }); try { setBase(D) } catch (e) { } } catch (e) { toast('Could not save to the cloud — check your connection, then try again'); return } }
   if (mode === 'view' && !(await makeViewCode())) return toast('Could not make a view-only link — check your connection');
   const dev = mode === 'device', app = mode === 'app'; const url = app ? location.origin + location.pathname : inviteLink(mode === 'view' ? 'view' : 'edit'), view = mode === 'view'; let img = '';
   try { await loadQR(); const q = qrcode(0, 'M'); q.addData(url); q.make(); img = q.createSvgTag({ cellSize: 6, margin: 3, scalable: true }) } catch (e) { img = '<p class="muted">QR unavailable offline — use the link below.</p>' }
