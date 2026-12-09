@@ -156,7 +156,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 $('total').onchange=()=>{D.total=+$('total').value;save();renderMoney()};$('rate').oninput=()=>{D.rate=+$('rate').value;D.rateAt=0;save();renderMoney();renderPlan()};
 
 function renderAll(){applyTheme();buildDays();renderTripCard();renderMoney();renderPlan();renderDocs();renderToday();renderSettings();fxS()}
-renderAll();setTimeout(convert,800);if(!trip()&&!location.hash.includes('join'))setTimeout(openWizard,600);
+renderAll();setTimeout(convert,800);
 try{const v=JSON.parse(localStorage.getItem('tw_view')||'null');if(v){if(v.tab&&v.tab!=='today')document.querySelector(`nav button[data-v=${v.tab}]`)?.click();if(v.place){curPlace=v.place;nearCat=v.cat||nearCat;$('q').value=v.place.name;initMap();setTimeout(()=>{showPlace();setTimeout(()=>scrollTo(0,v.y||0),600)},300);weather(v.place,false)}}}catch(e){}
 weather(curPlace,false);liveRate();pull();setInterval(pull,60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

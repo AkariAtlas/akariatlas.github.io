@@ -4,7 +4,7 @@
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), android = /Android/.test(ua);
   const safari = ios && !/CriOS|FxiOS|EdgiOS/.test(ua);
   const firstVisit = !localStorage.getItem('tw_seen');
-  const showGuide = !standalone && firstVisit && localStorage.getItem('tw_noinstall') !== '1';
+  const showGuide = false; /* install steps no longer block the first screen; the small 📲 Install chip stays */
   const showChip = !standalone && !showGuide && localStorage.getItem('tw_noinstall') !== '1';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   localStorage.setItem('tw_seen', '1');

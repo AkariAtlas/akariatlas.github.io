@@ -110,7 +110,7 @@ ${still ? '#akScene *{animation:none!important;transition:none!important}' : ''}
     document.head.appendChild(st); (document.body || document.documentElement).appendChild(L);
     const end = () => { if (L.classList.contains('out')) return; L.classList.add('out'); setTimeout(() => L.remove(), 900) };
     L.querySelector('#akSkip').onclick = end; addEventListener('keydown', e => { if (e.key === 'Escape') end() });
-    setTimeout(end, J_T * 1000 + 600); return L }
+    setTimeout(end, 3500); return L }
   if (story) { start(storyLayer()); return }
   const find = () => { const el = document.getElementById('akSplash'); if (el) { start(el); return true } };
   if (!find()) { const mo = new MutationObserver(() => { if (find()) mo.disconnect() }); mo.observe(document.documentElement, { childList: true, subtree: true }) }

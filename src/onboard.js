@@ -58,5 +58,5 @@
     [...v.querySelectorAll(':scope > .card')].forEach(c => { const h = c.querySelector('h2')?.textContent || ''; if (!ESSENTIAL.test(h)) box.appendChild(c) }); v.appendChild(box) });
 
   /* first run: after the splash, if this person hasn't been welcomed yet */
-  if (!localStorage.getItem('ak_welcomed')) { const hasTrip = (() => { try { return !!trip()?.start } catch (e) { return false } })(); if (hasTrip) localStorage.setItem('ak_welcomed', '1'); else setTimeout(showWelcome, matchMedia('(display-mode: standalone)').matches ? 1700 : 3200) }
+  if (!localStorage.getItem('ak_welcomed')) { const hasTrip = (() => { try { return !!trip()?.start } catch (e) { return false } })(); if (hasTrip) localStorage.setItem('ak_welcomed', '1'); else localStorage.setItem('ak_welcomed', '1') }
 })();

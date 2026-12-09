@@ -62,8 +62,9 @@ function gdStart() { if ($('akOn') || $('akTour') || $('akSplash')?.offsetParent
    <button class="gdC" onclick="gdPick('gmail')"><b>📧 Connect Gmail</b><small>Akari finds your flights & hotels from booking emails</small></button>
    <button class="gdC" onclick="gdPick('paste')"><b>📋 Paste a booking</b><small>Copy a confirmation email or text and paste it</small></button>
    <button class="gdC" onclick="gdPick('wizard')"><b>✏️ Plan from scratch</b><small>Type where and when — Akari suggests the rest</small></button>
-   <button class="pill" onclick="gdPick('skip')" style="margin-top:6px">Just look around</button></div></div>`) }
+   <div class="row" style="gap:8px;justify-content:center;margin-top:6px"><button class="pill" onclick="gdPick('tour')">👀 Show me around</button><button class="pill" onclick="gdPick('skip')">Just look around</button></div></div></div>`) }
 function gdPick(k) { $('gdStart')?.remove(); if (k === 'skip') { localStorage.setItem('ak_gd_start', 'skip'); return }
+  if (k === 'tour') { localStorage.setItem('ak_gd_start', 'skip'); try { setTimeout(typeof r5TourStart === 'function' ? r5TourStart : startTour, 300) } catch (e) { } return }
   if (k === 'device') { const c = prompt('On your other device open Share → 📲 My other device. Type the 4-digit code shown there:'); if (c && c.trim()) joinFromText(c.trim()); else setTimeout(gdStart, 300); return }
   if (k === 'wizard') openWizard(); else if (k === 'paste') openPasteImport(); else { goTab('docs'); setTimeout(() => { const g = $('r5gm'); g?.scrollIntoView({ block: 'center' }); g?.querySelector('button')?.focus() }, 400) } }
 window.gdPick = gdPick;
@@ -83,7 +84,7 @@ function gdTidy() { const route = $('route'); if (!route) return; const parts = 
   const T = typeof twTrack === 'function' ? twTrack() : {}, ck = Object.keys(T).filter(k => /^ck\d+$/.test(k) && T[k]).length, tot = typeof TW_CHECK !== 'undefined' ? Object.values(TW_CHECK).flat().length : 0;
   const fix = typeof TW_STAYS !== 'undefined' ? TW_STAYS.filter(x => /⚠️/.test(x[2])).length : 0;
   const box = document.createElement('details'); box.id = 'gdSetup'; box.className = 'twsp gdSetup'; if (fix) box.open = true;
-  box.innerHTML = `<summary class="twh">🧭 Trip setup <span class="twpill ${fix ? 'hot' : ''}">${fix ? fix + ' to fix · ' : ''}${ck}/${tot} done</span></summary><div class="gdBar"><i style="width:${tot ? Math.round(ck / tot * 100) : 0}%"></i></div>`;
+  box.innerHTML = `<summary class="twh">🧭 Bookings & checklist <span class="twpill ${fix ? 'hot' : ''}">${fix ? fix + ' to fix · ' : ''}${ck}/${tot} done</span></summary><div class="gdBar"><i style="width:${tot ? Math.round(ck / tot * 100) : 0}%"></i></div>`;
   parts[0].before(box); parts.forEach(p => { p.setAttribute('name', 'gdset'); if (!(fix && /Where you sleep/.test(p.textContent))) p.open = false; box.appendChild(p) }) }
 
 /* ---------- 5) Drag a pin to correct it ---------- */
@@ -140,7 +141,7 @@ async function gdNow() { const vt = $('v-today'), t = trip(); if (!vt || !t) ret
   const get = k => s.find(x => x.k === k || x.k.startsWith(k));
   let lab = '', big = '', sub = '', note = '', go = null, tel = null;
   if (di == null || di < 0) { const d = di == null ? '' : -di; lab = 'COMING UP'; big = d ? `${d} day${d > 1 ? 's' : ''} until ${esc(t.name || 'your trip')}` : esc(t.name || 'Your trip'); sub = `First day ${esc(DAYS[0] || '')}`;
-    const b = get('book'); note = twIsMine() && typeof twTrack === 'function' ? 'Check the bookings still to confirm in Plan → Trip setup' : 'Save the offline pack before you fly' }
+    const b = get('book'); note = twIsMine() && typeof twTrack === 'function' ? 'Check the bookings still to confirm in Plan → Bookings & checklist' : 'Save the offline pack before you fly' }
   else if (di > L) { lab = 'WELCOME HOME'; big = 'Trip complete 🌸'; sub = 'Your diary and photos are still here' }
   else { const r = D.routes[di] || [], X = i => (D.stopx || {})[di + ':' + i] || {}, lv = get('leave');
     const nxi = r.findIndex((x, i) => itMin(X(i).time) > nm), nx = nxi >= 0 ? r[nxi] : null;
