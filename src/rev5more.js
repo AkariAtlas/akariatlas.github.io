@@ -169,3 +169,21 @@ window.mxPdf = mxPdf;
 /* Plan opens on today's day during the trip (once per session) */
 (function () { let done = 0; const gt = window.goTab; if (!gt) return; window.goTab = function (t) { const o = gt.apply(this, arguments);
   if (t === 'plan' && !done) { done = 1; try { const i = typeof tripDayIdx === 'function' ? tripDayIdx() : -1; if (i > 0 && i < DAYS.length && curDay === 0) { curDay = i; renderPlan() } } catch (e) { } } return o } })();
+
+/* Two clear buttons to make devices match: send this device's trip up, or replace this device with the shared copy */
+async function mxCloudUp() { if (!TRIP.code) return toast('This trip isn’t shared yet'); if (!confirm('Make the shared copy exactly match THIS device? Your other devices will get this version.')) return;
+  try { toast('Sending…'); D.t = Date.now(); D.savedBy = mxDev() + ' · ' + new Date().toLocaleString(); localStorage.setItem('tw_state', JSON.stringify(D)); await api({ action: 'save', code: TRIP.code, key: TRIP.key, json: JSON.stringify(D) }); try { setBase(D) } catch (e) { } toast('Sent ✓ Now tap “Get the shared trip” on your other device'); mxCloudInfo() } catch (e) { toast('Could not reach the cloud — check your connection') } }
+async function mxCloudDown() { if (!TRIP.code) return toast('This trip isn’t shared yet'); if (!confirm('Replace the trip on THIS device with the shared copy?')) return;
+  try { toast('Getting the shared trip…'); const j = await api({ action: 'load', code: TRIP.code, key: TRIP.key }), r = JSON.parse(j.json || '{}'); if (!r.trip) return toast('The shared copy is empty — send it from your other device first');
+    try { localStorage.setItem('ak_local_backup', localStorage.getItem('tw_state') || '') } catch (e) { } D = Object.assign({}, DEF, r); localStorage.setItem('tw_state', JSON.stringify(D)); try { setBase(r) } catch (e) { } toast('This device now matches the shared trip ✓'); setTimeout(() => location.reload(), 900) } catch (e) { toast('Could not reach the cloud — check your connection') } }
+function mxDev() { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows PC' : /Mac/.test(u) ? 'Mac' : 'device' }
+async function mxCloudInfo() { const el = $('mxCloudI'); if (!el || !TRIP.code) return; try { const j = await api({ action: 'load', code: TRIP.code, key: TRIP.key }), r = JSON.parse(j.json || '{}'); el.textContent = r.savedBy ? 'Shared copy last sent from: ' + r.savedBy : 'Shared copy last saved: ' + (r.t ? new Date(r.t).toLocaleString() : 'unknown') } catch (e) { el.textContent = '' } }
+window.mxCloudUp = mxCloudUp; window.mxCloudDown = mxCloudDown;
+setInterval(() => { const c = $('joinCard'); if (!c || $('mxCloud') || !TRIP.code) return; c.insertAdjacentHTML('beforeend', `<div id="mxCloud" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><b>Devices showing different plans?</b><p class="muted" style="margin:4px 0 8px">On the device with the right plan, tap ⬆️. Then on the other device, tap ⬇️.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="act" onclick="mxCloudUp()">⬆️ Send this device’s trip</button><button class="pill" onclick="mxCloudDown()">⬇️ Get the shared trip</button></div><p class="muted" id="mxCloudI" style="font-size:13px;margin-top:6px"></p></div>`); mxCloudInfo() }, 1500);
+/* every save stamps which device sent it */
+(function () { const sv = window.save; if (!sv) return; window.save = function () { try { D.savedBy = mxDev() + ' · ' + new Date().toLocaleString() } catch (e) { } return sv.apply(this, arguments) } })();
+
+/* never auto-plan over a trip that was just joined or is being joined */
+(function () { const busy = () => !!localStorage.getItem('tw_joinpending') || Date.now() - (+localStorage.getItem('ak_joined') || 0) < 5 * 60e3 || (D && D.manualStops);
+  ['autoPlan', 'autoPlanCore'].forEach(n => { const f = window[n]; if (f) window[n] = function (force) { if (busy() && !window.__mxUserSuggest) return Promise.resolve(); return f.apply(this, arguments) } });
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && /suggest|re-?plan|build my plan/i.test(b.textContent)) { window.__mxUserSuggest = 1; setTimeout(() => window.__mxUserSuggest = 0, 4000) } }, true) })();
