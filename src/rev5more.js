@@ -90,7 +90,7 @@ function mxLayers() { if (typeof map === 'undefined' || !map || !window.L || map
 
 /* Entry chips on Today + Help tile */
 function mxChips() { const tl = document.querySelector('#gdNowBox .gdTiles'); if (!tl || $('mxChips')) return;
-  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱150k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button><button onclick="mxTpass()">🎫 TPASS</button></div>`) }
+  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱150k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button><button onclick="mxTpass()">🎫 TPASS</button><button onclick="mxPayPop(1)">💳 Payments</button></div>`) }
 
 (function () { const st = document.createElement('style'); st.textContent = `
 #sheet{z-index:120!important}#sheet .sheetIn{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}#mxChips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none}#mxChips button{flex:none;border:0;border-radius:999px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB;padding:9px 14px;font:700 14px Quicksand,sans-serif;color:#28546B;cursor:pointer}
@@ -210,3 +210,26 @@ window.mxTpass = mxTpass; window.mxTpLeg = mxTpLeg;
 
 /* Nae's borrowed TPASS: started Nov 22, 2026 -> 30 days incl. that day -> last day Dec 21, 2026 (covers the whole trip) */
 setTimeout(() => { try { if (typeof twIsMine === 'function' && twIsMine() && !(D.tpass && D.tpass.from)) { D.tpass = Object.assign({ n: 1 }, D.tpass || {}, { from: '2026-11-22', until: '2026-12-21' }); save() } } catch (e) { } }, 4000);
+
+/* Payments pop-up after the loading screen: what to pay, when, how much and which card — so the card can be funded in time.
+   Only card labels / last 4 digits are stored (never full card numbers). */
+function mxPayList() { if (typeof H_PLAIN === 'undefined' || !twIsMine()) return []; const td = r5iso(new Date()), r = typeof R === 'function' ? R() : 0;
+  return [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA].filter(h => h.pay?.on && h.pay.on >= td).sort((a, b) => a.pay.on < b.pay.on ? -1 : 1).map(h => {
+    const a = String(h.pay.amt), nt = a.match(/NT\$([\d,]+)/), ph = a.match(/₱([\d,.]+)/), php = nt ? +nt[1].replace(/,/g, '') * r : ph ? +ph[1].replace(/,/g, '') : 0;
+    const auto = (h.pay.where.match(/ending (\d{4})/) || [])[1], card = (D.payCard || {})[h.name] || (auto ? (/Mastercard/i.test(h.pay.where) ? 'Mastercard' : 'Card') + ' ••' + auto : '');
+    return { h, n: twPayDays(h.pay.on), amt: nt ? 'NT$' + nt[1] : '₱' + (ph ? ph[1] : ''), php, card, auto: !!auto } }) }
+function mxPayPop(force) { const L = mxPayList(); if (!L.length) return force ? toast('No hotel payments left 🌸') : 0; const td = r5iso(new Date());
+  if (!force && localStorage.getItem('mx_paypop') === td) return; localStorage.setItem('mx_paypop', td);
+  const tot = {}; L.forEach(x => { const k = x.card || 'Card not chosen yet'; tot[k] = (tot[k] || 0) + x.php });
+  const when = n => n === 0 ? '<b style="color:#c0573e">TODAY</b>' : n === 1 ? '<b style="color:#c0573e">tomorrow</b>' : `in ${n} days`;
+  twSheet(`<h2>💳 Payments coming up</h2><p class="muted">So you can fund the right card in time. Amounts in NT$ are converted at today's rate.</p>
+   ${L.map(x => `<div class="mxCard"><span>${x.n <= 1 ? '⏰' : '🏨'}</span><div><b>${esc(x.h.name)}</b> · ${new Date(x.h.pay.on + 'T00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} (${when(x.n)})
+     <p><b>${esc(x.amt)}</b>${x.amt.startsWith('NT') && x.php ? ` ≈ ${peso(x.php)}` : ''} · ${esc(x.h.pay.where)}</p>
+     <label style="font-size:13px">Card to use <input list="mxCards" placeholder="e.g. BPI Visa ••1234" value="${esc(x.card)}" ${x.auto ? 'readonly' : ''} onchange="D.payCard=D.payCard||{};D.payCard['${esc(x.h.name).replace(/'/g, "\\'")}']=this.value.replace(/\\d{5,}/g,'');save()"></label>${x.auto ? '<small class="muted">Set by the booking site — this card is charged automatically.</small>' : ''}</div></div>`).join('')}
+   <datalist id="mxCards">${[...new Set(L.map(x => x.card).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+   <div class="mxCard"><span>🧮</span><div><b>Total per card</b><p>${Object.entries(tot).map(([k, v]) => `${esc(k)}: <b>${peso(v)}</b>`).join('<br>')}</p></div></div>
+   <p class="muted" style="font-size:12px">Only a card name or last 4 digits is saved — never the full card number.</p>
+   <button class="act" style="width:100%" onclick="closeSheet()">Got it</button>`) }
+window.mxPayPop = mxPayPop;
+/* show once a day, after the splash/story are gone */
+(function wait(n) { if (n > 40) return; const busy = document.getElementById('akSplash')?.offsetParent || document.getElementById('akStory') || document.getElementById('gdStart') || document.getElementById('akTour') || document.querySelector('#sheet.on'); if (busy || typeof twIsMine !== 'function' || !trip()) return setTimeout(() => wait(n + 1), 1500); setTimeout(() => mxPayPop(), 800) })(0);
