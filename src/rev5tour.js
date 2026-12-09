@@ -44,7 +44,7 @@ function r5TourPlace() { const T = $('r5Tour'); if (!T) return; const el = docum
 function r5TourEnd() { $('r5Tour')?.remove(); r5TourTab('today'); scrollTo(0, 0); R5TI = -1; removeEventListener('resize', r5TourPlace); try { r5React('save', 1500) } catch (e) { } }
 window.r5TourStart = r5TourStart;
 // first visit after the loading screen; replay button in the Docs sheet
-setTimeout(() => { try { if (localStorage.getItem('ak_tour5') !== '2') r5TourStart() } catch (e) { } }, 2500);
+/* the tour is offered on the start screen (👀 Show me around) and in Settings, never forced */
 setInterval(() => { const d = document.querySelector('#r5Docs .r5all'); if (d && !$('r5TourBtn')) d.insertAdjacentHTML('beforebegin', '<button id="r5TourBtn" class="pill" style="width:100%;margin-top:10px">✨ Quick tour with Akari</button>'), $('r5TourBtn').onclick = () => { r5Docs(false); setTimeout(r5TourStart, 300) } }, 1000);
 (function () { const st = document.createElement('style'); st.textContent = `
 #r5Tour{position:fixed;inset:0;z-index:9500}

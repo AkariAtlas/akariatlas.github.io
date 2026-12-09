@@ -7,7 +7,7 @@ async function r5GmConnect() { if (typeof gdAvailable === 'function' && !gdAvail
   try { await loadGIS() } catch (e) { return toast('Couldn’t reach Google — check your connection') }
   const first = !R5G.on, hint = R5G.who;
   const tok = await new Promise(res => { try { google.accounts.oauth2.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/gmail.readonly', prompt: first ? 'select_account' : '', login_hint: hint || undefined, callback: r => res(r.error ? null : r), error_callback: () => res(null) }).requestAccessToken() } catch (e) { res(null) } });
-  if (!tok) { toast('Gmail not connected'); return r5GmRender() }
+  if (!tok) { try { twSheet(`<h2>📧 Gmail couldn't connect</h2><p>Gmail import is still being tested, so Google only lets approved test accounts connect. If Google showed “access blocked” or “app not verified”, that's why.</p><p><b>What works for everyone:</b> open a booking email, copy all of it, and paste it here.</p><button class="act" style="width:100%" onclick="closeSheet();try{gdPick('paste')}catch(e){}">📋 Paste a booking email</button>`) } catch (e) { toast('Gmail not connected — paste a booking email instead') } return r5GmRender() }
   GMS.tok = tok.access_token; GMS.exp = Date.now() + (tok.expires_in || 3600) * 1000; localStorage.setItem('tw_gm_auto', 'yes');
   $('r5gmSt') && ($('r5gmSt').textContent = 'Checking your inbox…'); try { await gmSync(); toast('Bookings checked ✓') } catch (e) { toast('Couldn’t read Gmail — try again') } r5GmRender() }
 function r5GmOff() { localStorage.setItem('tw_gm_auto', 'no'); GMS.tok = null; GMS.exp = 0; try { google?.accounts?.oauth2?.revoke && R5G.tok && google.accounts.oauth2.revoke(R5G.tok) } catch (e) { } toast('Gmail sync turned off'); r5GmRender() }

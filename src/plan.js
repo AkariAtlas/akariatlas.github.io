@@ -1,6 +1,6 @@
 /* Akari Atlas · auto itinerary + background booking sync */
 // ---------- Auto-suggest itinerary from the trip's dates, base and budget ----------
-function planBar() { return `<div class="row" style="margin:6px 0 10px;gap:8px;flex-wrap:wrap"><button class="act" onclick="(Object.values(D.routes||{}).some(r=>r&&r.length)&&typeof openCompare==='function')?openCompare():autoPlan(true)">✨ Suggest itinerary from my budget & dates</button><span class="muted" id="autoSt">${D.autoPlanned ? 'Auto-planned · edit anything.' : ''}</span></div>` }
+function planBar() { return `<div class="row" style="margin:6px 0 10px;gap:8px;flex-wrap:wrap"><button class="act" onclick="(Object.values(D.routes||{}).some(r=>r&&r.length)&&typeof openCompare==='function')?openCompare():autoPlan(true)">✨ Suggest a plan for me (budget & dates)</button><span class="muted" id="autoSt">${D.autoPlanned ? 'Auto-planned · edit anything.' : ''}</span></div>` }
 on('plan:render', function planBarHook() { const r = $('route'); if (r && !document.getElementById('autoSt')) r.insertAdjacentHTML('afterbegin', planBar()) });
 
 // ---------- Keep bookings synced (one-tap Yes, no account picker after the first time) ----------

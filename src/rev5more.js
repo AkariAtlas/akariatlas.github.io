@@ -20,7 +20,7 @@ window.mxBasics = mxBasics;
 function mxItin() { twSheet(`<h2>📄 Itinerary</h2><p class="muted">Same itinerary, two ways to see it.</p>
   <button class="act" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView()">🌸 View on screen</button>
   <button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView(1)">📥 Download PDF</button>
-  ${twIsMine() ? `<button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView(0,1)">🛂 Immigration copy</button><p class="muted" style="font-size:13px">Immigration copy: PlainStay Hostel (Booking.com 5322400507) as your accommodation for Dec 12–19, with your day plans as day trips. The other hotel names are left out. It's a real booking, but bring the other confirmations in case an officer asks.</p>` : ''}`) }
+  <button class="pill" style="width:100%;margin:6px 0;padding:14px" onclick="closeSheet();mxItinView(0,1)">🛂 Immigration copy</button><p class="muted" style="font-size:13px">${twIsMine() ? 'Immigration copy: PlainStay Hostel (Booking.com 5322400507) as your accommodation for Dec 12–19, with your day plans as day trips. The other hotel names are left out. It\'s a real booking, but bring the other confirmations in case an officer asks.' : 'Immigration copy: your main stay only, with every day of your plan — a short printout to show at the airport.'}</p>`) }
 window.mxItin = mxItin;
 function mxItinMerge() { const r = $('route'); if (!r) return; const pdf = r.querySelector('[onclick="openPdf()"]'), it = $('r5itin');
   if (pdf) pdf.style.display = 'none'; if (it) it.style.display = 'none';
@@ -90,7 +90,7 @@ function mxLayers() { if (typeof map === 'undefined' || !map || !window.L || map
 
 /* Entry chips on Today + Help tile */
 function mxChips() { const tl = document.querySelector('#gdNowBox .gdTiles'); if (!tl || $('mxChips')) return;
-  tl.insertAdjacentHTML('afterend', `<div id="mxChips"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱150k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button><button onclick="mxTpass()">🎫 TPASS</button><button onclick="mxPayPop(1)">💳 Payments</button></div>`) }
+  tl.insertAdjacentHTML('afterend', `<button id="mxToolsB" class="pill" style="width:100%;margin:0 0 12px;padding:12px" onclick="mxTools()">🧰 Trip tools · basics, nights, budget, payments, TPASS…</button><div id="mxChips" style="display:none"><button onclick="mxBasics()">📘 Taiwan basics</button><button onclick="mxNights()">📅 Nights & payments</button><button onclick="mxBudget()">💰 ₱150k budget</button><button onclick="mxSprings()">♨️ Hot springs</button><button onclick="mxWish()">⭐ Wishlist</button><button onclick="mxItin()">📄 Itinerary</button><button onclick="mxTpass()">🎫 TPASS</button><button onclick="mxPayPop(1)">💳 Payments</button></div>`) }
 
 (function () { const st = document.createElement('style'); st.textContent = `
 #sheet{z-index:120!important}#sheet .sheetIn{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}#mxChips{display:flex;gap:8px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none}#mxChips button{flex:none;border:0;border-radius:999px;background:#fffdf8;box-shadow:0 2px 0 #E6DCCB;padding:9px 14px;font:700 14px Quicksand,sans-serif;color:#28546B;cursor:pointer}
@@ -119,7 +119,7 @@ window.r5ItinOpen = mxItinView; window.openPdf = () => mxItinView(1);
 #mxIVf{flex:1;width:100%;border:0;background:#fff}#mxIVwait{position:absolute;top:45%;width:100%;text-align:center;font:16px Quicksand,sans-serif}`; document.head.appendChild(st) })();
 
 /* Immigration copy: PlainStay as the accommodation, other hotels removed, overnight stops read as day trips */
-function mxImm(h) { if (typeof H_PLAIN === 'undefined') return h; const doc = new DOMParser().parseFromString(h, 'text/html');
+function mxImm(h) { if (typeof H_PLAIN === 'undefined' || !twIsMine()) { const d2 = new DOMParser().parseFromString(h, 'text/html'); d2.querySelectorAll('.oth').forEach(e => e.remove()); return '<!DOCTYPE html>' + d2.documentElement.outerHTML } const doc = new DOMParser().parseFromString(h, 'text/html');
   doc.querySelectorAll('.oth').forEach(e => e.remove());
   const refs = [H_MICASA, H_LOOK, H_WATER, H_PAPA].map(x => String(x.ref || '').replace(/^[A-Za-z.]+\s+/, '')).filter(x => x.length > 4);
   const A = [[/(Hotel\s+)?Pa[Pp]a\s+Whale(\s*\(Kunming\))?(\s*Hotel)?/g, 'Ximending'], [/Micasa(\s+Hotel)?(\s*\(Taichung\))?/g, 'Taichung'], [/Chiayi\s+Look(\s+Hotel)?/g, 'Chiayi'], [/Water\s+House(\s*\(Beitou\))?/g, 'Beitou']];
@@ -179,7 +179,7 @@ async function mxCloudDown() { if (!TRIP.code) return toast('This trip isn’t s
 function mxDev() { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows PC' : /Mac/.test(u) ? 'Mac' : 'device' }
 async function mxCloudInfo() { const el = $('mxCloudI'); if (!el || !TRIP.code) return; try { const j = await api({ action: 'load', code: TRIP.code, key: TRIP.key }), r = JSON.parse(j.json || '{}'); el.textContent = r.savedBy ? 'Shared copy last sent from: ' + r.savedBy : 'Shared copy last saved: ' + (r.t ? new Date(r.t).toLocaleString() : 'unknown') } catch (e) { el.textContent = '' } }
 window.mxCloudUp = mxCloudUp; window.mxCloudDown = mxCloudDown;
-setInterval(() => { const c = $('joinCard'); if (!c || $('mxCloud') || !TRIP.code) return; c.insertAdjacentHTML('beforeend', `<div id="mxCloud" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><b>Devices showing different plans?</b><p class="muted" style="margin:4px 0 8px">On the device with the right plan, tap ⬆️. Then on the other device, tap ⬇️.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="act" onclick="mxCloudUp()">⬆️ Send this device’s trip</button><button class="pill" onclick="mxCloudDown()">⬇️ Get the shared trip</button></div><p class="muted" id="mxCloudI" style="font-size:13px;margin-top:6px"></p></div>`); mxCloudInfo() }, 1500);
+setInterval(() => { const c = $('joinCard'); if (!c || $('mxCloud') || !TRIP.code || $('mxDevCard')) return; c.insertAdjacentHTML('beforeend', `<div id="mxCloud" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><b>Devices showing different plans?</b><p class="muted" style="margin:4px 0 8px">On the device with the right plan, tap ⬆️. Then on the other device, tap ⬇️.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="act" onclick="mxCloudUp()">⬆️ Send this device’s trip</button><button class="pill" onclick="mxCloudDown()">⬇️ Get the shared trip</button></div><p class="muted" id="mxCloudI" style="font-size:13px;margin-top:6px"></p></div>`); mxCloudInfo() }, 1500);
 /* every save stamps which device sent it */
 (function () { const sv = window.save; if (!sv) return; window.save = function () { try { D.savedBy = mxDev() + ' · ' + new Date().toLocaleString() } catch (e) { } return sv.apply(this, arguments) } })();
 
@@ -213,12 +213,13 @@ setTimeout(() => { try { if (typeof twIsMine === 'function' && twIsMine() && !(D
 
 /* Payments pop-up after the loading screen: what to pay, when, how much and which card — so the card can be funded in time.
    Only card labels / last 4 digits are stored (never full card numbers). */
-function mxPayList() { if (typeof H_PLAIN === 'undefined' || !twIsMine()) return []; const td = r5iso(new Date()), r = typeof R === 'function' ? R() : 0;
-  return [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA].filter(h => h.pay?.on && h.pay.on >= td).sort((a, b) => a.pay.on < b.pay.on ? -1 : 1).map(h => {
+function mxPayList() { const td = r5iso(new Date()), r = typeof R === 'function' ? R() : 0;
+  const own = (D.pays || []).map((p, i) => ({ name: p.name, pay: { on: p.on, amt: p.amt, where: p.where || 'You added this' }, _i: i }));
+  return [...(typeof H_PLAIN !== 'undefined' && twIsMine() ? [H_PLAIN, H_MICASA, H_LOOK, H_WATER, H_PAPA] : []), ...own].filter(h => h.pay?.on && h.pay.on >= td).sort((a, b) => a.pay.on < b.pay.on ? -1 : 1).map(h => {
     const a = String(h.pay.amt), nt = a.match(/NT\$([\d,]+)/), ph = a.match(/₱([\d,.]+)/), php = nt ? +nt[1].replace(/,/g, '') * r : ph ? +ph[1].replace(/,/g, '') : 0;
-    const auto = (h.pay.where.match(/ending (\d{4})/) || [])[1], card = (D.payCard || {})[h.name] || (auto ? (/Mastercard/i.test(h.pay.where) ? 'Mastercard' : 'Card') + ' ••' + auto : '');
-    return { h, n: twPayDays(h.pay.on), amt: nt ? 'NT$' + nt[1] : '₱' + (ph ? ph[1] : ''), php, card, auto: !!auto } }) }
-function mxPayPop(force) { const L = mxPayList(); if (!L.length) return force ? toast('No hotel payments left 🌸') : 0; const td = r5iso(new Date());
+    const auto = (String(h.pay.where).match(/ending (\d{4})/) || [])[1], card = (D.payCard || {})[h.name] || (auto ? (/Mastercard/i.test(h.pay.where) ? 'Mastercard' : 'Card') + ' ••' + auto : '');
+    return { h, n: twPayDays(h.pay.on), amt: nt ? 'NT$' + nt[1] : ph ? '₱' + ph[1] : a, php, card, auto: !!auto } }) }
+function mxPayPop(force) { const L = mxPayList(); if (!L.length && !force) return; const td = r5iso(new Date());
   if (!force && localStorage.getItem('mx_paypop') === td) return; localStorage.setItem('mx_paypop', td);
   const tot = {}; L.forEach(x => { const k = x.card || 'Card not chosen yet'; tot[k] = (tot[k] || 0) + x.php });
   const when = n => n === 0 ? '<b style="color:#c0573e">TODAY</b>' : n === 1 ? '<b style="color:#c0573e">tomorrow</b>' : `in ${n} days`;
@@ -228,8 +229,26 @@ function mxPayPop(force) { const L = mxPayList(); if (!L.length) return force ? 
      <label style="font-size:13px">Card to use <input list="mxCards" placeholder="e.g. BPI Visa ••1234" value="${esc(x.card)}" ${x.auto ? 'readonly' : ''} onchange="D.payCard=D.payCard||{};D.payCard['${esc(x.h.name).replace(/'/g, "\\'")}']=this.value.replace(/\\d{5,}/g,'');save()"></label>${x.auto ? '<small class="muted">Set by the booking site — this card is charged automatically.</small>' : ''}</div></div>`).join('')}
    <datalist id="mxCards">${[...new Set(L.map(x => x.card).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
    <div class="mxCard"><span>🧮</span><div><b>Total per card</b><p>${Object.entries(tot).map(([k, v]) => `${esc(k)}: <b>${peso(v)}</b>`).join('<br>')}</p></div></div>
+   ${L.length ? '' : '<p class="muted">No payments yet. Add your hotel or tour payments below so Akari can remind you.</p>'}
+   <details style="margin:8px 0"><summary><b>+ Add a payment</b> (hotel, tour, rental…)</summary><div style="display:grid;gap:6px;margin-top:6px"><input id="mxPn" placeholder="What (e.g. Hotel Sakura)"><input id="mxPd" type="date"><input id="mxPa" placeholder="Amount (e.g. NT$2,400 or ₱3,000)"><input id="mxPw" placeholder="Where / how (e.g. at check-in)"><button class="act" onclick="if(!$('mxPn').value||!$('mxPd').value)return toast('Add a name and a date');D.pays=D.pays||[];D.pays.push({name:$('mxPn').value,on:$('mxPd').value,amt:$('mxPa').value,where:$('mxPw').value});save();mxPayPop(1)">Add</button></div></details>
+   ${(D.pays || []).length ? `<p class="muted" style="font-size:13px">Your added payments: ${(D.pays || []).map((p, i) => `${esc(p.name)} <a href="#" onclick="event.preventDefault();D.pays.splice(${i},1);save();mxPayPop(1)">remove</a>`).join(' · ')}</p>` : ''}
    <p class="muted" style="font-size:12px">Only a card name or last 4 digits is saved — never the full card number.</p>
    <button class="act" style="width:100%" onclick="closeSheet()">Got it</button>`) }
 window.mxPayPop = mxPayPop;
 /* show once a day, after the splash/story are gone */
 (function wait(n) { if (n > 40) return; const busy = document.getElementById('akSplash')?.offsetParent || document.getElementById('akStory') || document.getElementById('gdStart') || document.getElementById('akTour') || document.querySelector('#sheet.on'); if (busy || typeof twIsMine !== 'function' || !trip()) return setTimeout(() => wait(n + 1), 1500); setTimeout(() => mxPayPop(), 800) })(0);
+
+/* One "Devices & backup" card at the top of Settings: everything for moving / keeping your trip in one place */
+function mxDevCard() { const body = $('setBody'); if (!body || !body.offsetParent) return; const ex = $('mxDevCard'); if (ex) { if (ex.parentNode !== body) ex.remove(); else return } const host = { parentNode: body };
+  const sh = !!TRIP.code;
+  host.parentNode.insertAdjacentHTML('afterbegin', `<div class="card" id="mxDevCard"><h2>📲 Devices & backup</h2>
+   <p class="muted">Each browser — and the app on your home screen — keeps its <b>own copy</b>. To see the same trip on another phone, computer or the home-screen app, join it <b>once</b> with a code. After that they stay in sync when online.</p>
+   ${sh ? `<button class="act" style="width:100%;margin:4px 0" onclick="showTripQR('device')">📲 Show a code for my other device</button>` : `<button class="act" style="width:100%;margin:4px 0" onclick="createTrip()">📲 Turn on sharing for this trip</button>`}
+   <div class="row" style="gap:6px;margin:6px 0"><input id="mxDevIn" placeholder="Got a 4-digit code? Type it here" inputmode="numeric" style="flex:1"><button class="pill" onclick="joinFromText($('mxDevIn').value)">Join</button></div>
+   ${sh ? `<div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0"><button class="pill" onclick="mxCloudUp()">⬆️ Send this device's trip</button><button class="pill" onclick="mxCloudDown()">⬇️ Get the shared trip</button></div><p class="muted" id="mxCloudI" style="font-size:13px;margin:0 0 6px"></p>` : ''}
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="pill" onclick="openBackups()">🛟 Backups</button><button class="pill" onclick="window.closeSettings&&closeSettings();goTab('docs')">📧 Gmail bookings</button></div></div>`);
+  if (sh) mxCloudInfo() }
+setInterval(mxDevCard, 1200);
+
+function mxTools() { const c = $('mxChips'); if (!c) return; twSheet(`<h2>🧰 Trip tools</h2><div class="mxTools">${[...c.querySelectorAll('button')].map(b => `<button class="pill" style="width:100%;text-align:left;margin:4px 0;padding:12px" onclick="closeSheet();${b.getAttribute('onclick')}">${b.innerHTML}</button>`).join('')}</div>`) }
+window.mxTools = mxTools;
